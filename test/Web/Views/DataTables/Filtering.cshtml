@@ -1,0 +1,8 @@
+@{ ViewData["Title"] = "Price filters"; }
+<h1>Price filters</h1>
+<p>Only products priced above 10.50 and below 20.50 are included. Search to narrow the results further.</p>
+@(Html.DataTable<Product>().Name("filtered")
+    .Columns(c => c.Field(p => p.Id).Field(p => p.Name).Field(p => p.Price))
+    .Filters(f => f.Add(p => p.Price).GreaterThan(10.50m).LessThan(20.50m))
+    .DataSource(source => source.URL(Url.Action("Rows")).Method("POST"))
+    .ServerSide(true).Search(s => s.Return(true)).Render())

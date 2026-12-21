@@ -5,7 +5,6 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Authors>Emrah KONDUR</Authors>
     <Description>Fluent Razor HTML helpers for Tom Select, including model binding, remote data, templates and plugins.</Description>
-    <Version>2.0.0</Version>
     <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>rk-logo.png</PackageIcon>
@@ -13,7 +12,6 @@
     <RepositoryUrl>https://github.com/ekondur/RazorKit</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>csharp;htmlhelper;razor;javascript;tomselect</PackageTags>
-	<PackageReleaseNotes>https://github.com/ekondur/RazorKit/releases/tag/v2.0.0</PackageReleaseNotes>
 	<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>

@@ -20,3 +20,21 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+.dt-length select + label {
+  margin-inline-start: .5rem;
+}
+
+@media (max-width: 575px) {
+  #products_wrapper table.dataTable thead th {
+    padding-inline: 4px 20px;
+  }
+
+  #products_wrapper table.dataTable thead th .dt-column-order {
+    right: 4px;
+  }
+
+  #products_wrapper table.dataTable tbody td {
+    padding-inline: 4px;
+  }
+}

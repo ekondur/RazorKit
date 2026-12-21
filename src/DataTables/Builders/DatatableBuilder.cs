@@ -47,6 +47,7 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public DatatableBuilder<T> DataSource(Action<DataSourceBuilder> action)
         {
+            Datatable.Data = null;
             Datatable.Ajax = new AjaxSource();
             var builder = new DataSourceBuilder(Datatable.Ajax);
             action(builder);
@@ -60,6 +61,7 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public DatatableBuilder<T> DataSource(IList<object> data)
         {
+            Datatable.Ajax = null;
             Datatable.Data = data;
             return this;
         }
@@ -435,10 +437,6 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public DatatableBuilder<T> Paging(bool paging)
         {
-            if (paging == false)
-            {
-                Datatable.ServerSide = false;
-            }
             Datatable.Paging = paging;
             return this;
         }

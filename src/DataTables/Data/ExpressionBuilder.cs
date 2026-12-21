@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+using System;
 using System.ComponentModel;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -8,109 +7,126 @@ namespace RazorKit.DataTables.Data
 {
     internal static class ExpressionBuilder
     {
-        private static readonly MethodInfo containsMethod = typeof(string).GetMethod("Contains", new Type[] { typeof(string) });
-        private static readonly MethodInfo startsWithMethod = typeof(string).GetMethod("StartsWith", new Type[] { typeof(string) });
-        private static readonly MethodInfo endsWithMethod = typeof(string).GetMethod("EndsWith", new Type[] { typeof(string) });
-
-        internal static Expression<Func<T, bool>> GetExpression<T>(FilterDef filter)
+        internal static PropertyInfo ColumnProperty<T>(DataColumn column)
         {
-            if (filter == null)
-            {
-                return null;
-            }
-
-            ParameterExpression param = Expression.Parameter(typeof(T), "t");
-            var exp = GetExpression(param, filter);
-            if (exp == null)
-            {
-                return null;
-            }
-            return Expression.Lambda<Func<T, bool>>(exp, param);
+            // Name can be a display alias; Data normally contains the JSON property name.
+            return Property<T>(column.Name) ?? Property<T>(column.Data);
         }
 
-        private static Expression GetExpression(ParameterExpression param, FilterDef filter)
+        private static PropertyInfo Property<T>(string name)
         {
-            MemberExpression member = Expression.Property(param, filter.Field);
-            var converter = TypeDescriptor.GetConverter(member.Type);
-            if (!converter.IsValid(filter.Value))
+            if (string.IsNullOrWhiteSpace(name)) return null;
+
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public;
+            PropertyInfo property;
+            try
+            {
+                property = typeof(T).GetProperty(name, flags) ??
+                    typeof(T).GetProperty(name, flags | BindingFlags.IgnoreCase);
+            }
+            catch (AmbiguousMatchException)
             {
                 return null;
             }
-            var propertyValue = converter.ConvertFromInvariantString(filter.Value);
-            ConstantExpression constant = Expression.Constant(propertyValue, member.Type);
-
-            switch (filter.Operand)
-            {
-                case DataOperand.Equal:
-                    return Expression.Equal(member, constant);
-
-                case DataOperand.NotEqual:
-                    return Expression.NotEqual(member, constant);
-
-                case DataOperand.GreaterThan:
-                    return Expression.GreaterThan(member, constant);
-
-                case DataOperand.GreaterThanOrEqual:
-                    return Expression.GreaterThanOrEqual(member, constant);
-
-                case DataOperand.LessThan:
-                    return Expression.LessThan(member, constant);
-
-                case DataOperand.LessThanOrEqual:
-                    return Expression.LessThanOrEqual(member, constant);
-
-                case DataOperand.Contains:
-                    return Expression.Call(member, containsMethod, constant);
-
-                case DataOperand.StartsWith:
-                    return Expression.Call(member, startsWithMethod, constant);
-
-                case DataOperand.EndsWith:
-                    return Expression.Call(member, endsWithMethod, constant);
-                default:
-                    return null;
-            }
+            return property?.GetGetMethod() != null && property.GetIndexParameters().Length == 0
+                ? property : null;
         }
 
-        internal static Expression<Func<T, bool>> GetExpression<T>(IList<FilterDef> filters)
+        internal static Expression<Func<T, bool>> Predicate<T>(DataRequest request)
         {
-            if (filters.Count == 0)
-            {
-                return null;
-            }
+            var row = Expression.Parameter(typeof(T), "row");
+            Expression required = null;
+            Expression global = null;
 
-            ParameterExpression param = Expression.Parameter(typeof(T), "t");
-            Expression exp = null;
-
-            foreach (var filter in filters)
+            if (request.Filters != null)
             {
-                var isAnd = filter.Operator == DataOperator.And;
-                var expin = GetExpression(param, filter);
-                if (expin != null)
+                foreach (var filter in request.Filters)
                 {
-                    if (exp == null)
-                    {
-                        exp = expin;
-                    }
-                    else
-                    {
-                        exp = isAnd ? Expression.And(exp, expin) : Expression.Or(exp, expin);
-                    }
+                    if (filter == null) continue;
+                    var property = Property<T>(filter.Field);
+                    var condition = Compare(row, property, filter.Operand, filter.Value);
+                    required = required == null ? condition : Expression.AndAlso(required, condition);
                 }
-                else
+            }
+
+            var search = request.Search?.Value;
+            if (request.Columns != null)
+            {
+                foreach (var column in request.Columns)
                 {
-                    if (exp != null)
+                    if (column?.Searchable != true) continue;
+                    if (string.IsNullOrEmpty(search) && string.IsNullOrEmpty(column.Search?.Value)) continue;
+                    var property = ColumnProperty<T>(column);
+                    var operand = property?.PropertyType == typeof(string) ? DataOperand.Contains : DataOperand.Equal;
+                    if (!string.IsNullOrEmpty(search))
                     {
-                        exp = isAnd ? Expression.And(exp, Expression.Constant(false)) : Expression.Or(exp, Expression.Constant(false));
+                        var condition = Compare(row, property, operand, search);
+                        global = global == null ? condition : Expression.OrElse(global, condition);
                     }
-                    else
+                    if (!string.IsNullOrEmpty(column.Search?.Value))
                     {
-                        exp = isAnd ? Expression.And(Expression.Constant(false), Expression.Constant(false)) : Expression.Or(Expression.Constant(false), Expression.Constant(false));
+                        var condition = Compare(row, property, operand, column.Search.Value);
+                        required = required == null ? condition : Expression.AndAlso(required, condition);
                     }
                 }
             }
 
-            return Expression.Lambda<Func<T, bool>>(exp, param);
+            // Global terms match any searchable column; all column and explicit filters must match.
+            var body = global == null ? required : required == null ? global : Expression.AndAlso(global, required);
+            return body == null ? null : Expression.Lambda<Func<T, bool>>(body, row);
+        }
+
+        private static Expression Compare(ParameterExpression row, PropertyInfo property, DataOperand operand, string value)
+        {
+            // An invalid comparison cannot match. Do not silently drop a required filter.
+            if (property == null || value == null) return Expression.Constant(false);
+
+            var member = Expression.Property(row, property);
+            var type = Nullable.GetUnderlyingType(member.Type) ?? member.Type;
+            var converter = TypeDescriptor.GetConverter(type);
+            if (!converter.CanConvertFrom(typeof(string))) return Expression.Constant(false);
+
+            object converted;
+            try
+            {
+                converted = converter.ConvertFromInvariantString(value);
+            }
+            catch (Exception ex) when (ex is FormatException || ex is ArgumentException ||
+                                       ex is OverflowException || ex is NotSupportedException ||
+                                       ex.InnerException is FormatException || ex.InnerException is OverflowException)
+            {
+                return Expression.Constant(false);
+            }
+
+            if (converted == null) return Expression.Constant(false);
+            Expression constant = Expression.Constant(converted, type);
+            if (type != member.Type) constant = Expression.Convert(constant, member.Type);
+
+            try
+            {
+                switch (operand)
+                {
+                    case DataOperand.Equal: return Expression.Equal(member, constant);
+                    case DataOperand.NotEqual: return Expression.NotEqual(member, constant);
+                    case DataOperand.GreaterThan: return Expression.GreaterThan(member, constant);
+                    case DataOperand.GreaterThanOrEqual: return Expression.GreaterThanOrEqual(member, constant);
+                    case DataOperand.LessThan: return Expression.LessThan(member, constant);
+                    case DataOperand.LessThanOrEqual: return Expression.LessThanOrEqual(member, constant);
+                    case DataOperand.Contains:
+                    case DataOperand.StartsWith:
+                    case DataOperand.EndsWith:
+                        if (type != typeof(string)) return Expression.Constant(false);
+                        return Expression.AndAlso(
+                            Expression.NotEqual(member, Expression.Constant(null, typeof(string))),
+                            Expression.Call(member, operand.ToString(), null, constant));
+                    default: return Expression.Constant(false);
+                }
+            }
+            catch (InvalidOperationException)
+            {
+                // The operator is not defined for this property type.
+                return Expression.Constant(false);
+            }
         }
     }
 }

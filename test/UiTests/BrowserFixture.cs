@@ -63,7 +63,8 @@ public sealed class BrowserFixture : IAsyncLifetime
             var browserType = engine switch { "firefox" => _playwright.Firefox, "webkit" => _playwright.Webkit, _ => _playwright.Chromium };
             Browser = await browserType.LaunchAsync(new BrowserTypeLaunchOptions
             {
-                Headless = true, Channel = Environment.GetEnvironmentVariable("PLAYWRIGHT_CHANNEL")
+                Headless = Environment.GetEnvironmentVariable("PLAYWRIGHT_HEADED") != "1",
+                Channel = Environment.GetEnvironmentVariable("PLAYWRIGHT_CHANNEL")
             });
         }
         catch { await DisposeAsync(); throw; }

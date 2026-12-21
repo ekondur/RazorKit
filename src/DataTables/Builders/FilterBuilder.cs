@@ -2,6 +2,7 @@
 using RazorKit.DataTables.Utilities;
 using System;
 using System.Linq.Expressions;
+using System.Globalization;
 
 namespace RazorKit.DataTables.Builders
 {
@@ -11,7 +12,7 @@ namespace RazorKit.DataTables.Builders
     public class FilterBuilder<T>
     {
         private readonly DatatableJs _datatable;
-        private Filter _filter;
+        private string _field;
 
         internal FilterBuilder(DatatableJs datatable)
         {
@@ -26,10 +27,27 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public FilterBuilder<T> Add<TProp>(Expression<Func<T, TProp>> property)
         {
-            _filter = new Filter
-            {
-                Field = ExpressionHelpers<T>.PropertyName(property),
-            };
+            _field = ExpressionHelpers<T>.PropertyName(property);
+            return this;
+        }
+
+        private FilterBuilder<T> Append(Operand operand, object value)
+        {
+            if (_field == null)
+                throw new InvalidOperationException("Call Add before choosing a filter operator.");
+            if (value == null)
+                throw new ArgumentNullException(nameof(value));
+
+            // Preserve precision and the time component across cultures.
+            string text;
+            if (value is DateTime date)
+                text = date.ToString("O", CultureInfo.InvariantCulture);
+            else if (value is DateTimeOffset offset)
+                text = offset.ToString("O", CultureInfo.InvariantCulture);
+            else
+                text = Convert.ToString(value, CultureInfo.InvariantCulture);
+
+            _datatable.Filters.Add(new Filter { Field = _field, Operand = operand, Value = text });
             return this;
         }
 
@@ -40,10 +58,7 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public FilterBuilder<T> Equal(object value)
         {
-            _filter.Operand = Operand.Equal;
-            _filter.Value = value.ToString();
-            _datatable.Filters.Add(_filter);
-            return this;
+            return Append(Operand.Equal, value);
         }
 
         /// <summary>
@@ -53,10 +68,7 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public FilterBuilder<T> NotEqual(object value)
         {
-            _filter.Operand = Operand.NotEqual;
-            _filter.Value = value.ToString();
-            _datatable.Filters.Add(_filter);
-            return this;
+            return Append(Operand.NotEqual, value);
         }
 
         /// <summary>
@@ -66,10 +78,7 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public FilterBuilder<T> GreaterThan(object value)
         {
-            _filter.Operand = Operand.GreaterThan;
-            _filter.Value = value.ToString();
-            _datatable.Filters.Add(_filter);
-            return this;
+            return Append(Operand.GreaterThan, value);
         }
 
         /// <summary>
@@ -79,10 +88,7 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public FilterBuilder<T> Contains(object value)
         {
-            _filter.Operand = Operand.Contains;
-            _filter.Value = value.ToString();
-            _datatable.Filters.Add(_filter);
-            return this;
+            return Append(Operand.Contains, value);
         }
 
         /// <summary>
@@ -92,10 +98,7 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public FilterBuilder<T> EndsWith(object value)
         {
-            _filter.Operand = Operand.EndsWith;
-            _filter.Value = value.ToString();
-            _datatable.Filters.Add(_filter);
-            return this;
+            return Append(Operand.EndsWith, value);
         }
 
         /// <summary>
@@ -105,10 +108,7 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public FilterBuilder<T> GreaterThanOrEqual(object value)
         {
-            _filter.Operand = Operand.GreaterThanOrEqual;
-            _filter.Value = value.ToString();
-            _datatable.Filters.Add(_filter);
-            return this;
+            return Append(Operand.GreaterThanOrEqual, value);
         }
 
         /// <summary>
@@ -118,10 +118,7 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public FilterBuilder<T> LessThan(object value)
         {
-            _filter.Operand = Operand.LessThan;
-            _filter.Value = value.ToString();
-            _datatable.Filters.Add(_filter);
-            return this;
+            return Append(Operand.LessThan, value);
         }
 
         /// <summary>
@@ -131,10 +128,7 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public FilterBuilder<T> LessThanOrEqual(object value)
         {
-            _filter.Operand = Operand.LessThanOrEqual;
-            _filter.Value = value.ToString();
-            _datatable.Filters.Add(_filter);
-            return this;
+            return Append(Operand.LessThanOrEqual, value);
         }
 
         /// <summary>
@@ -144,10 +138,7 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public FilterBuilder<T> StartsWith(object value)
         {
-            _filter.Operand = Operand.StartsWith;
-            _filter.Value = value.ToString();
-            _datatable.Filters.Add(_filter);
-            return this;
+            return Append(Operand.StartsWith, value);
         }
     }
 }

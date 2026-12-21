@@ -2,33 +2,16 @@ using Microsoft.Playwright;
 using Xunit;
 using static Microsoft.Playwright.Assertions;
 
-namespace RazorKit.UiTests;
+namespace RazorKit.UiTests.TomSelect;
 
-public class TomSelectTests(BrowserFixture fixture) : IClassFixture<BrowserFixture>, IAsyncLifetime
+[Collection("Browser")]
+public class TomSelectTests(BrowserFixture fixture) : BrowserTest(fixture)
 {
-    private IBrowserContext _context = null!;
-    private IPage _page = null!;
-    private readonly List<string> _errors = [];
-
-    public async Task InitializeAsync()
+    public override async Task InitializeAsync()
     {
-        _context = await fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 } });
-        _context.SetDefaultTimeout(10000);
-        await _context.Tracing.StartAsync(new() { Screenshots = true, Snapshots = true, Sources = true });
-        _page = await _context.NewPageAsync();
-        _page.PageError += (_, error) => _errors.Add(error);
-        var response = await _page.GotoAsync(fixture.BaseUrl + "/TomSelect");
-        Assert.True(response?.Ok, "Example page did not load.");
+        await base.InitializeAsync();
+        await OpenAsync("/TomSelect");
         await _page.WaitForFunctionAsync("() => document.getElementById('Country')?.tomselect");
-    }
-
-    public async Task DisposeAsync()
-    {
-        var output = Path.Combine(fixture.Root, "artifacts", "playwright");
-        Directory.CreateDirectory(output);
-        await _context.Tracing.StopAsync(new() { Path = Path.Combine(output, Guid.NewGuid() + ".zip") });
-        await _context.CloseAsync();
-        Assert.Empty(_errors);
     }
 
     private ILocator Input(string id) => _page.Locator($"#{id}-ts-control");
@@ -38,16 +21,6 @@ public class TomSelectTests(BrowserFixture fixture) : IClassFixture<BrowserFixtu
     {
         if (!await Option(id, value).IsVisibleAsync()) await Wrapper(id).Locator(".ts-control").ClickAsync();
         await Option(id, value).ClickAsync();
-    }
-
-    [Fact]
-    public async Task HomeLinksToEveryLibraryAndChartExample()
-    {
-        await _page.GotoAsync(fixture.BaseUrl);
-        foreach (var path in new[] { "/Home/DataTables", "/ChartJs", "/Home/SweetAlert2", "/TomSelect" })
-            Assert.True(await _page.Locator($"main a[href='{path}']").CountAsync() > 0, path);
-        await _page.Locator("main a[href='/ChartJs']").ClickAsync();
-        await Expect(_page.Locator("main li a")).ToHaveCountAsync(10);
     }
 
     [Fact]
@@ -61,7 +34,7 @@ public class TomSelectTests(BrowserFixture fixture) : IClassFixture<BrowserFixtu
         await Expect(Wrapper("Remote").Locator(".item")).ToHaveTextAsync("Person 42");
         await Expect(_page.Locator("#Address_Country")).ToHaveAttributeAsync("name", "Address.Country");
         await Expect(_page.Locator("#Country")).ToHaveAttributeAsync("data-val-required", "Choose a country.");
-        await _page.ScreenshotAsync(new() { Path = Path.Combine(fixture.Root, "artifacts", "tom-select.png"), FullPage = true });
+        await _page.ScreenshotAsync(new() { Path = Path.Combine(Fixture.Root, "artifacts", "tom-select.png"), FullPage = true });
     }
 
     [Fact]
@@ -185,7 +158,7 @@ public class TomSelectTests(BrowserFixture fixture) : IClassFixture<BrowserFixtu
     [InlineData(true)]
     public async Task FailedOrMalformedRemoteResponsesAllowRetryingTheSameQuery(bool malformed)
     {
-        var requestUrl = fixture.BaseUrl + "/TomSelect/Failure?q=retry";
+        var requestUrl = Fixture.BaseUrl + "/TomSelect/Failure?q=retry";
         var input = Input("remote-error");
         if (malformed) await _page.RouteAsync(requestUrl, route => route.FulfillAsync(new() { ContentType = "application/json", Body = "{\"bad\":true}" }));
         await input.FillAsync("retry");
@@ -248,7 +221,7 @@ public class TomSelectTests(BrowserFixture fixture) : IClassFixture<BrowserFixtu
     [Fact]
     public async Task NumericEnumRemoteAndEditorPrefixBindingSurvivePost()
     {
-        await _page.GotoAsync(fixture.BaseUrl + "/TomSelect/Binding");
+        await _page.GotoAsync(Fixture.BaseUrl + "/TomSelect/Binding");
         await Expect(_page.Locator("#Number")).ToHaveValueAsync("2");
         await Expect(_page.Locator("#Numbers")).ToHaveValuesAsync(["1", "3"]);
         await Expect(_page.Locator("#Choice")).ToHaveValueAsync("2");
@@ -281,48 +254,5 @@ public class TomSelectTests(BrowserFixture fixture) : IClassFixture<BrowserFixtu
         await Input("plugin-restore_on_backspace").PressAsync("Backspace");
         await Expect(Input("plugin-restore_on_backspace")).ToHaveValueAsync("JavaScript");
         await Expect(_page.Locator("#plugin-restore_on_backspace")).ToHaveValuesAsync(["cs"]);
-    }
-
-    [Theory]
-    [InlineData("Line")]
-    [InlineData("Bar")]
-    [InlineData("Bubble")]
-    [InlineData("Doughnut")]
-    [InlineData("Pie")]
-    [InlineData("Mixed")]
-    [InlineData("PolarArea")]
-    [InlineData("Radar")]
-    [InlineData("Scatter")]
-    [InlineData("Animation")]
-    public async Task MigratedChartsRender(string action)
-    {
-        var response = await _page.GotoAsync(fixture.BaseUrl + "/ChartJs/" + action);
-        Assert.True(response?.Ok);
-        await _page.WaitForFunctionAsync("() => typeof Chart !== 'undefined' && !!Chart.getChart('canvasId')");
-        await Expect(_page.Locator("#canvasId")).ToBeVisibleAsync();
-    }
-
-    [Fact]
-    public async Task MigratedSweetAlertExampleOpensAndCloses()
-    {
-        await _page.GotoAsync(fixture.BaseUrl + "/Home/SweetAlert2");
-        await _page.Locator("#run-alert").ClickAsync();
-        await Expect(_page.Locator(".swal2-title")).ToHaveTextAsync("Export complete");
-        await _page.Locator(".swal2-confirm").ClickAsync();
-        await Expect(_page.Locator(".swal2-popup")).ToHaveCountAsync(0);
-        await Expect(_page.Locator("#result-alert")).ToHaveTextAsync("Export acknowledged.");
-    }
-
-    [Fact]
-    public async Task MigratedDataTableLoadsAndSearchesServerData()
-    {
-        await _page.GotoAsync(fixture.BaseUrl + "/Home/DataTables");
-        await Expect(_page.Locator("#DataTableId tbody")).ToContainTextAsync("Jon Snow");
-        await Expect(_page.Locator("#DataTableId tbody")).ToContainTextAsync("Arya Stark");
-        var search = _page.Locator(".dt-search input");
-        await search.FillAsync("Arya");
-        await search.PressAsync("Enter");
-        await Expect(_page.Locator("#DataTableId tbody")).ToContainTextAsync("Arya Stark");
-        await Expect(_page.Locator("#DataTableId tbody")).Not.ToContainTextAsync("Jon Snow");
     }
 }

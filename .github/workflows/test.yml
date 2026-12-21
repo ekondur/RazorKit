@@ -22,6 +22,11 @@ jobs:
           dotnet-version: |
             8.0.x
             10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: test/Web/package-lock.json
       - name: Build solution
         run: dotnet build RazorKit.sln -c Release -p:GeneratePackageOnBuild=false
       - name: Unit tests on all target frameworks
