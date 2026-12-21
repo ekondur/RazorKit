@@ -14,4 +14,25 @@
     <ProjectReference Include="..\..\src\TomSelect\RazorKit.TomSelect.csproj" />
   </ItemGroup>
 
+  <!-- Only the example application needs npm. Keep browser tests independent of CDNs. -->
+  <Target Name="RestoreBrowserPackages" BeforeTargets="PrepareForBuild"
+          Inputs="package.json;package-lock.json" Outputs="node_modules/.package-lock.json">
+    <Exec Command="npm ci --ignore-scripts --no-audit --no-fund" />
+  </Target>
+
+  <Target Name="CopyBrowserAssets" BeforeTargets="PrepareForBuild" DependsOnTargets="RestoreBrowserPackages">
+    <ItemGroup>
+      <BrowserAsset Include="node_modules/datatables.net*/css/*.min.css;node_modules/datatables.net*/js/*.min.js" />
+      <BrowserAsset Include="node_modules/bootstrap-icons/font/bootstrap-icons.min.css;node_modules/moment/min/moment.min.js" />
+      <BrowserAsset Include="node_modules/pdfmake/build/pdfmake.min.js;node_modules/pdfmake/build/vfs_fonts.js;node_modules/jszip/dist/jszip.min.js" />
+      <BrowserAsset Include="node_modules/chart.js/dist/chart.umd.min.js;node_modules/sweetalert2/dist/sweetalert2.all.min.js" />
+      <IconFont Include="node_modules/bootstrap-icons/font/fonts/*.woff*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(BrowserAsset)" DestinationFolder="wwwroot/vendor" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(IconFont)" DestinationFolder="wwwroot/vendor/fonts" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <Content Remove="wwwroot/vendor/**" />
+      <Content Include="wwwroot/vendor/**" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
 </Project>

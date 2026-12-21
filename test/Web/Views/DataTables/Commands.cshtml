@@ -1,0 +1,23 @@
+@model Product[]
+@{ ViewData["Title"] = "Row commands"; }
+<h1>Row commands</h1>
+<p>Inspect a product or open the report menu.</p>
+<output id="command-result" class="fw-bold" aria-live="polite"></output>
+<script>
+    function inspectProduct(button) {
+        const product = $("#commands").DataTable().row(button.closest("tr")).data();
+        document.getElementById("command-result").textContent = product.name + " • Stock " + product.stock;
+    }
+    function reportSelection() {
+        document.getElementById("command-result").textContent = "Stock report selected";
+    }
+</script>
+@(Html.DataTable<Product>().Name("commands")
+    .Columns(c => {
+        c.Field(p => p.Name);
+        c.Field(p => p.Stock);
+        c.Command(b => b.Text("Inspect").OnClick("inspectProduct").BtnClass("btn btn-primary btn-sm"));
+        c.CommandGroup(g => g.Text("Reports").BtnClass("btn btn-outline-secondary btn-sm")
+            .Item("Stock report", "reportSelection"));
+    })
+    .DataSource(Model).Render())

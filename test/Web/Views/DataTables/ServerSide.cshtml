@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Server-side products";
+    var products = Html.DataTable<Product>()
+        .Name("products")
+        .Columns(c => {
+            c.Field(p => p.Id);
+            c.Field(p => p.Name).Name("ProductName");
+            c.Field(p => p.Category).DefaultContent("Unassigned");
+            c.Field(p => p.Price);
+            c.Field(p => p.Stock);
+        })
+        .DataSource(source => source.URL(Url.Action("Rows")).Method("POST"))
+        .ServerSide(true)
+        .Processing(true)
+        .PageLength(3)
+        .LengthMenu(menu => menu.Items(3, 5).ShowAll())
+        .Search(search => search.Return(true))
+        .ScrollX(true);
+}
+<h1>Server-side products</h1>
+<p>Press Enter to search. Hold Shift while selecting another heading to sort by multiple columns.</p>
+<div id="load-error" role="alert" class="alert alert-warning" hidden>
+    Products could not be loaded. <button type="button" class="btn btn-outline-dark">Retry</button>
+</div>
+@products.RenderHtml()
+<script>
+    const warning = document.getElementById("load-error");
+    $("#products").on("xhr.dt", function (event, settings, json) {
+        warning.hidden = json !== null;
+        if (json === null) return true;
+    });
+    warning.querySelector("button").onclick = () => $("#products").DataTable().ajax.reload();
+</script>
+@products.RenderScript()

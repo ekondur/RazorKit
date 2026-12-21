@@ -1,0 +1,9 @@
+@model Product[]
+@{ ViewData["Title"] = "Column controls"; }
+<h1>Column controls</h1>
+<p>Drag a header to move its column or use Columns to hide and show fields.</p>
+@(Html.DataTable<Product>().Name("columns")
+    .Columns(c => c.Field(p => p.Id).Field(p => p.Name).Field(p => p.Price).Field(p => p.Stock))
+    .DataSource(Model).ColReorder(true)
+    .Layout(l => l.Position("topStart", top => top.Button(b => b.Text("Columns").Extend("colvis"))))
+    .Render())

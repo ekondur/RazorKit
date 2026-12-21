@@ -1,0 +1,17 @@
+@model Product[]
+@{ ViewData["Title"] = "Local product tables"; }
+<h1>Local product tables</h1>
+<p>Each table has its own search field. No requests are needed to filter these rows.</p>
+<h2>Catalog</h2>
+@(Html.DataTable<Product>().Name("catalog")
+    .Columns(c => c.Field(p => p.Name).Field(p => p.Category).DefaultContent("Unassigned"))
+    .DataSource(Model).Paging(false).Render())
+<h2>Stock</h2>
+@(Html.DataTable<Product>().Name("inventory")
+    .Columns(c => c.Field(p => p.Name).Field(p => p.Stock))
+    .DataSource(Model).Paging(false).Render())
+<h2>Out of stock</h2>
+@(Html.DataTable<Product>().Name("unavailable")
+    .Columns(c => c.Field(p => p.Name).Field(p => p.Stock))
+    .DataSource(Model.Where(p => p.Stock == 0).ToArray())
+    .Language(l => l.EmptyTable("All products are in stock")).Render())

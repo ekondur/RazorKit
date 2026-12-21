@@ -1,0 +1,13 @@
+@{ ViewData["Title"] = "Ürün arama"; }
+<section lang="tr">
+    <h1>Ürün arama</h1>
+    <p>İzmir veya Şile yazıp Enter tuşuna basın.</p>
+    @(Html.DataTable<Product>().Name("turkish")
+        .Columns(c => c.Field(p => p.Id).Title("Kod").Field(p => p.Name).Title("Ürün"))
+        .DataSource(source => source.URL(Url.Action("Rows")).Method("POST"))
+        .ServerSide(true).Search(s => s.Return(true))
+        .Language(l => l.Search("Ara").ZeroRecords("Eşleşen kayıt bulunamadı")
+            .LengthMenu("Sayfa başına _MENU_ ürün").Info("_TOTAL_ üründen _START_ - _END_ arası")
+            .InfoEmpty("Kayıt yok").InfoFiltered("(_MAX_ ürün içinde)").Paginate("İlk", "Son", "Sonraki", "Önceki"))
+        .Render())
+</section>

@@ -47,3 +47,22 @@ Set naming convention strategy. If not set uses default.
 .Naming(Convention.CamelCase)
 ```
 
+
+## Local data
+
+Pass an object list to render the rows with the table. The last call to `DataSource` selects either local rows or Ajax.
+
+```csharp
+.Columns(c => c.Field(p => p.Name))
+.DataSource(new object[] { new Person { Name = "Ada" } })
+.Render()
+```
+
+## Server-side requests
+
+`ToDataResult` applies explicit filters and column searches together with the global search, then sorts and pages the matches. The global term can match any searchable column. Null strings do not match text searches. An invalid filter value matches no rows.
+
+- Use a nonnegative `Start` and `Length`, or `Length = -1` for all matches. Negative offsets and lengths below -1 throw `ArgumentOutOfRangeException`.
+- A positive page size applies even when `Draw` is zero. An explicit zero length returns an empty page. Client-side Ajax calls can omit all paging fields.
+- Invalid order entries are skipped. With no usable order, the first sortable model column is used when available. A column alias can use its `Data` property to identify the model field.
+- Scope the query to records the user may access before calling `ToDataResult`. Project only the fields the client needs and enforce application-specific limits before running the query.

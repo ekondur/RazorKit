@@ -1,0 +1,13 @@
+@model Product[]
+@{ ViewData["Title"] = "Product exports"; }
+<h1>Product exports</h1>
+<p>Downloads include all matching local rows. Use search to limit the export.</p>
+@(Html.DataTable<Product>().Name("exports")
+    .Columns(c => c.Field(p => p.Id).Field(p => p.Name).Field(p => p.Price))
+    .DataSource(Model).PageLength(3)
+    .Layout(l => l.Position("topStart", top => {
+        top.Button(b => b.Text("CSV").Extend("csvHtml5"));
+        top.Button(b => b.Text("Excel").Extend("excelHtml5"));
+        top.Button(b => b.Text("PDF").Extend("pdfHtml5"));
+    }))
+    .Render())

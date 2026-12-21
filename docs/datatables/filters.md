@@ -72,3 +72,11 @@ Startses the with.
 .StartsWith("Jon")
 ```
 
+
+## Multiple conditions on one field
+
+Each operator adds a separate condition. Pass typed values so the builder can serialize them using invariant culture.
+
+```csharp
+.Filters(f => f.Add(x => x.Price).GreaterThan(10.5m).LessThan(19.5m))
+```

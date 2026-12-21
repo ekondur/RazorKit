@@ -1,11 +1,21 @@
 ﻿using Newtonsoft.Json;
 using RazorKit.DataTables.Converters;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RazorKit.DataTables.Models
 {
     internal class DatatableJs
     {
+        internal DatatableJs CopyForRender()
+        {
+            // Rendering only modifies the Ajax callback and the column list.
+            var copy = (DatatableJs)MemberwiseClone();
+            copy.Ajax = Ajax?.Copy();
+            copy.Columns = Columns.Select(column => column.Copy()).ToList();
+            return copy;
+        }
+
         public bool? Processing { get; set; }
         public bool? ScrollX { get; set; }
         public bool? StateSave { get; set; }

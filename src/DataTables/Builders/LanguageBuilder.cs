@@ -157,6 +157,7 @@ namespace RazorKit.DataTables.Builders
         /// <returns></returns>
         public LanguageBuilder Paginate(string first, string last, string next, string previous)
         {
+            _language.Paginate = new LanguagePaginate();
             _language.Paginate.First = first;
             _language.Paginate.Last = last;
             _language.Paginate.Next = next;

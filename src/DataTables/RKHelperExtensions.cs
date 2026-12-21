@@ -46,10 +46,12 @@ namespace RazorKit
         public static MvcHtmlString Render<T>(this DatatableBuilder<T> builder)
 #endif
         {
+            var table = PrepareTable(builder.Datatable);
+            var output = RenderHtmlString(table) + "\n" + RenderScriptString(table);
 #if NETCOREAPP
-            return new HtmlString(RenderHtmlString(builder)+ "\n" + RenderScriptString(builder));
+            return new HtmlString(output);
 #else
-            return new MvcHtmlString(RenderHtmlString(builder) + "\n" + RenderScriptString(builder));
+            return new MvcHtmlString(output);
 #endif
         }
 
@@ -66,7 +68,7 @@ namespace RazorKit
         public static MvcHtmlString RenderScript<T>(this DatatableBuilder<T> builder)
 #endif
         {
-            var script = RenderScriptString(builder);
+            var script = RenderScriptString(PrepareTable(builder.Datatable));
 #if NETCOREAPP
             return new HtmlString(script);
 #else
@@ -87,7 +89,7 @@ namespace RazorKit
         public static MvcHtmlString RenderHtml<T>(this DatatableBuilder<T> builder)
 #endif
         {
-            var html = RenderHtmlString(builder);
+            var html = RenderHtmlString(PrepareTable(builder.Datatable));
 #if NETCOREAPP
             return new HtmlString(html);
 #else
@@ -95,60 +97,59 @@ namespace RazorKit
 #endif
         }
 
-        private static string RenderHtmlString<T>(DatatableBuilder<T> builder)
+        private static DatatableJs PrepareTable(DatatableJs source)
         {
-            //var tfoot = datatable._columnSearching ?
-            //    $@"<tfoot style=""display: table-header-group;"">
-            //                <tr class=""filters"">
-            //                    {string.Join("\n", datatable._columns.Select(a => string.Format("<th>{0}</th>", a.Searchable ? $"<input type=\"{((a.Type == typeof(DateTime?) || a.Type == typeof(DateTime)) && datatable._serverSide ? "date" : "text")}\" style=\"width:100%\" placeholder=\"{a.Title}\" class=\"{datatable._columnSearchingCss}\" />" : "<input style=\"display:none\" />")))}
-            //                </tr>
-            //            </tfoot>"
-            //    : string.Empty;
+            var table = source.CopyForRender();
+            RenderCommands(table);
+            RenderCommandGroup(table);
+            RenderDataNames(table);
+            return table;
+        }
 
+        private static string RenderHtmlString(DatatableJs table)
+        {
             return $@"
-                    <table id=""{builder.Datatable.Name}"" class=""{builder.Datatable.Style}"" style=""width:100%"">
+                    <table id=""{table.Name}"" class=""{table.Style}"" style=""width:100%"">
                         <thead>
                             <tr>
-                                {string.Join("\n", builder.Datatable.Columns.Select(a => string.Format("<th>{0}</th>", a.Title)))}
+                                {string.Join("\n", table.Columns.Select(a => string.Format("<th>{0}</th>", a.Title)))}
                             </tr>
                         </thead>
                     </table>";
         }
 
-        private static string RenderScriptString<T>(DatatableBuilder<T> builder)
+        private static string RenderScriptString(DatatableJs table)
         {
-            builder.Datatable.Ajax.Data = GetDataStr(builder.Datatable);
-            RenderCommands(builder.Datatable);
-            RenderCommandGroup(builder.Datatable);
-            RenderDataNames(builder.Datatable);
+            if (table.Ajax != null)
+                table.Ajax.Data = GetDataStr(table);
 
-            var contractResolver = new DefaultContractResolver
+            var settings = new JsonSerializerSettings
             {
-                NamingStrategy = new CamelCaseNamingStrategy()
+                NullValueHandling = NullValueHandling.Ignore,
+                ContractResolver = new DefaultContractResolver { NamingStrategy = new CamelCaseNamingStrategy() },
+                StringEscapeHandling = StringEscapeHandling.EscapeHtml
             };
 
             return $@"
             <script>
-                $('#{builder.Datatable.Name}').DataTable(
-                        {JsonConvert.SerializeObject(builder.Datatable, Formatting.Indented,
-                            new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore, ContractResolver = contractResolver })}
+                $('#{table.Name}').DataTable(
+                        {JsonConvert.SerializeObject(table, Formatting.Indented, settings)}
                 );
             </script>";
         }
 
-        private static string GetDataStr(DatatableJs datatable)
+        private static string GetDataStr(DatatableJs table)
         {
-            if (datatable.Filters.Count == 0 && string.IsNullOrEmpty(datatable.Ajax.Data))
-            {
-                return null;
-            }
+            var callback = table.Ajax.Data;
+            if (table.Filters.Count == 0 && string.IsNullOrEmpty(callback)) return null;
 
-            var filters = string.Format("d.filters = {0}{1}", JsonConvert.SerializeObject(datatable.Filters), string.IsNullOrEmpty(datatable.Ajax.Data) ? string.Empty : ",");
-
-            return $@"function (d) {{
-                    {(datatable.Filters.Count > 0 ? filters : string.Empty)}
-                    {(string.IsNullOrEmpty(datatable.Ajax.Data) ? string.Empty : string.Format("d.data = {0}()", datatable.Ajax.Data))}
-                    }}";
+            var filters = table.Filters.Count == 0 ? string.Empty : "d.filters = " +
+                JsonConvert.SerializeObject(table.Filters, new JsonSerializerSettings
+                {
+                    StringEscapeHandling = StringEscapeHandling.EscapeHtml
+                }) + ";";
+            var data = string.IsNullOrEmpty(callback) ? string.Empty : $"d.data = {callback}();";
+            return $"function (d) {{ {filters} {data} }}";
         }
 
         private static void RenderCommands(DatatableJs datatable)
@@ -191,12 +192,13 @@ namespace RazorKit
 
         private static void RenderDataNames(DatatableJs datatable)
         {
-            foreach (var column in datatable.Columns.Where(x => x.Data != null))
+            var camelCase = new CamelCaseNamingStrategy();
+            foreach (var column in datatable.Columns.Where(x => !string.IsNullOrEmpty(x.Data)))
             {
-                switch (datatable.Ajax.Convention)
+                switch (datatable.Ajax?.Convention ?? Convention.CamelCase)
                 {
                     case Convention.CamelCase:
-                        column.Data = char.ToLowerInvariant(column.Data[0]) + column.Data.Substring(1);
+                        column.Data = camelCase.GetPropertyName(column.Data, false);
                         break;
                     case Convention.PascalCase:
                         column.Data = char.ToUpperInvariant(column.Data[0]) + column.Data.Substring(1);

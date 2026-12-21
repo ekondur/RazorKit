@@ -27,8 +27,11 @@ namespace RazorKit.Web.Test.Controllers
         }
 
         [HttpPost]
-        public JsonResult GetDataResult(DataRequest request, AddData data)
+        public IActionResult GetDataResult(DataRequest request, AddData data)
         {
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+            if (request.Start < 0 || request.Length < -1) return BadRequest("Invalid page bounds.");
+
             var list = new List<Person>
             {
                 new Person { Id = 1, Name = "Jon Snow", Age = 29, Title = "Warrior", BirthDate = new DateOnly(2000, 1, 1) },
@@ -48,7 +51,7 @@ namespace RazorKit.Web.Test.Controllers
 
         public class AddData
         {
-            public string Param1 { get; set; }
+            public string? Param1 { get; set; }
         }
     }
 }

@@ -1,12 +1,12 @@
 # RazorKit test application and tests
 
-All interactive examples are in **one** ASP.NET Core web project:
+All interactive examples share one ASP.NET Core web project. Install Node.js 22 with npm to build the web project or the full solution. The first build and changes to the lockfile trigger `npm ci` in `test/Web`. Library builds and unit tests only need .NET.
 
 ```powershell
 dotnet run --project test/Web --launch-profile http
 ```
 
-Open http://localhost:5161. The home page links to DataTables, Chart.js (all ten existing examples), SweetAlert2 and Tom Select. Tom Select 2.6.2 assets are vendored with their license, so its UI tests do not depend on a CDN. The existing examples for other libraries retain their CDN assets.
+Open http://localhost:5161. The home page links to DataTables, Chart.js (all ten existing examples), SweetAlert2 and Tom Select. Tom Select 2.6.2 assets are vendored with their license. The build copies the other examples’ JavaScript, CSS and fonts from locked npm dependencies to the ignored `wwwroot/vendor` directory. Browser tests block requests outside the application origin.
 
 ## Unit tests
 
@@ -27,7 +27,7 @@ pwsh test/UiTests/bin/Debug/net8.0/playwright.ps1 install chromium firefox
 dotnet test test/UiTests --no-build
 ```
 
-No Node.js installation or separately started web server is needed. The fixture starts the shared web app on a dynamic loopback port and shuts it down afterward. Each test gets a fresh browser context.
+No separately started web server is needed. The fixture starts the shared web app on a dynamic loopback port and shuts it down afterward. Each test gets a fresh browser context.
 
 To use an installed Chrome instead of downloading Chromium:
 
@@ -39,3 +39,32 @@ dotnet test test/UiTests --no-build
 For Firefox, remove `PLAYWRIGHT_CHANNEL` and set `PLAYWRIGHT_BROWSER=firefox`. `RAZORKIT_TEST_URL` optionally points to an already running instance. Browser traces are saved under `artifacts/playwright`; the examples screenshot is `artifacts/tom-select.png`. Open a trace with the generated `playwright.ps1 show-trace <path>` command.
 
 The CI workflow runs unit tests on all three frameworks and browser tests in Chromium and Firefox. UI tests cover navigation, initialization, keyboard selection, scalar/collection/nested binding, ModelState and validation, tags, grouping, disabled controls, custom rendering and escaping, search, limits, remote GET/POST, errors, virtual scrolling, plugins and a mobile viewport.
+
+### DataTables scenarios
+
+Open **DataTables → Explore DataTables examples** in the web app or go to `/DataTables`. The combined example remains at `/Home/DataTables`. The individual pages use a fixed set of eight products.
+
+| Route | What to check |
+| --- | --- |
+| `/DataTables/ServerSide` | Search with Enter, Shift-click multiple headers, change page size and navigate to the last page. The UI test also simulates one failed request and retries against the real server. |
+| `/DataTables/LocalData` | Filter two tables independently and check the empty state of a third. |
+| `/DataTables/Filtering` | Combine a strict decimal price range with global search. |
+| `/DataTables/Localization` | Search for İzmir and Şile and check the Turkish labels. |
+| `/DataTables/Commands` | Inspect a filtered row and use its menu. |
+| `/DataTables/Extensions` | Hide a column and drag a header to reorder it. |
+| `/DataTables/Export` | Download CSV, Excel and PDF files from local data. |
+
+After building and installing Chromium as above, run only the DataTables tests. Set `PLAYWRIGHT_HEADED` to see the browser on a machine with a desktop.
+
+```powershell
+$env:PLAYWRIGHT_HEADED = '1'
+dotnet test test/UiTests --no-build --filter "FullyQualifiedName~RazorKit.UiTests.DataTables"
+Remove-Item Env:PLAYWRIGHT_HEADED
+```
+
+The default is headless. The tests save Playwright traces, desktop and mobile screenshots, and downloaded files in `artifacts/playwright/<browser>/`. To inspect a recent trace in PowerShell, run
+
+```powershell
+$trace = Get-ChildItem artifacts/playwright/chromium/*.zip | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+pwsh test/UiTests/bin/Debug/net8.0/playwright.ps1 show-trace $trace.FullName
+```
