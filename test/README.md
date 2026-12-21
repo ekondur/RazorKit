@@ -1,12 +1,12 @@
 # RazorKit test application and tests
 
-All interactive examples share one ASP.NET Core web project. Install Node.js 22 with npm to build the web project or the full solution. The first build and changes to the lockfile trigger `npm ci` in `test/Web`. Library builds and unit tests only need .NET.
+All interactive examples share one ASP.NET Core web project. The solution builds with the .NET SDK without a separate Node.js or npm installation.
 
 ```powershell
 dotnet run --project test/Web --launch-profile http
 ```
 
-Open http://localhost:5161. The home page links to DataTables, Chart.js (all ten existing examples), SweetAlert2 and Tom Select. Tom Select 2.6.2 assets are vendored with their license. The build copies the other examples’ JavaScript, CSS and fonts from locked npm dependencies to the ignored `wwwroot/vendor` directory. Browser tests block requests outside the application origin.
+Open http://localhost:5161. The home page links to DataTables, Chart.js, SweetAlert2 and Tom Select. The web project serves the checked-in scripts, styles and fonts from `wwwroot/lib` and `wwwroot/vendor`. See [third-party notices](Web/wwwroot/vendor/THIRD-PARTY-NOTICES.txt) for package versions and licenses. Browser tests block requests outside the application origin.
 
 ## Unit tests
 

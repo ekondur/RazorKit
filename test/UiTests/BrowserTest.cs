@@ -17,7 +17,12 @@ public abstract class BrowserTest(BrowserFixture fixture) : IAsyncLifetime
     public virtual async Task InitializeAsync()
     {
         Directory.CreateDirectory(ArtifactDirectory);
-        _context = await Fixture.Browser.NewContextAsync(new() { ViewportSize = new() { Width = 1280, Height = 900 } });
+        _context = await Fixture.Browser.NewContextAsync(new()
+        {
+            // DataTables passes the browser locale to localeCompare when sorting non-ASCII names.
+            Locale = "en-US",
+            ViewportSize = new() { Width = 1280, Height = 900 }
+        });
         _context.SetDefaultTimeout(10000);
         var origin = new Uri(Fixture.BaseUrl).GetLeftPart(UriPartial.Authority);
         await _context.RouteAsync("**/*", route =>

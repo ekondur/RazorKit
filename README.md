@@ -19,7 +19,7 @@ Supports multiple selection, option creation, remote search, custom templates, c
 
 ## Running examples and tests
 
-With Node.js 22 and npm installed for the example assets, run `dotnet run --project test/Web --launch-profile http` and open http://localhost:5161. The shared application's home page links to **DataTables, Chart.js, SweetAlert2 and Tom Select**. See [test instructions](test/README.md) for unit tests and automated Playwright browser tests.
+Run `dotnet run --project test/Web --launch-profile http` and open http://localhost:5161. The shared application's home page links to **DataTables, Chart.js, SweetAlert2 and Tom Select**. See [test instructions](test/README.md) for unit tests and automated Playwright browser tests.
 
 ## Using DataTables
 
