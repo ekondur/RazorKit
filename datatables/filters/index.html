@@ -907,6 +907,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#multiple-conditions-on-one-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple conditions on one field
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3268,6 +3279,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#multiple-conditions-on-one-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple conditions on one field
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3337,6 +3359,10 @@
 <p>Startses the with.
 <div class="language-csharp highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">.</span><span class="n">StartsWith</span><span class="p">(</span><span class="s">"Jon"</span><span class="p">)</span>
 </span></code></pre></div></p>
+<h2 id="multiple-conditions-on-one-field">Multiple conditions on one field<a class="headerlink" href="#multiple-conditions-on-one-field" title="Permanent link">&para;</a></h2>
+<p>Each operator adds a separate condition. Pass typed values so the builder can serialize them using invariant culture.</p>
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">.</span><span class="n">Filters</span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">Price</span><span class="p">).</span><span class="n">GreaterThan</span><span class="p">(</span><span class="mf">10.5m</span><span class="p">).</span><span class="n">LessThan</span><span class="p">(</span><span class="mf">19.5m</span><span class="p">))</span>
+</span></code></pre></div>
 
 
 
