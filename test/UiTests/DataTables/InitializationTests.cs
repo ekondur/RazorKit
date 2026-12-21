@@ -45,6 +45,8 @@ public class InitializationTests(BrowserFixture fixture) : BrowserTest(fixture)
         var inventory = _page.Locator("#inventory tbody tr");
         await Expect(catalog).ToHaveCountAsync(8);
         await Expect(inventory).ToHaveCountAsync(8);
+        await Expect(catalog.Locator("td:first-child")).ToHaveTextAsync(
+            new[] { "Atlas", "Bursa", "Ceviz", "Deniz", "Ege", "Fener", "İzmir", "Şile" });
         await Expect(_page.Locator("#unavailable .dt-empty")).ToHaveTextAsync("All products are in stock");
         await _page.Locator("#catalog_wrapper .dt-search input").FillAsync("Ceviz");
         await Expect(catalog).ToHaveCountAsync(1);
