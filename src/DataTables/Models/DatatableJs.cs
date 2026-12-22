@@ -21,6 +21,8 @@ namespace RazorKit.DataTables.Models
         public bool? StateSave { get; set; }
         public bool? ServerSide { get; set; }
         public bool? Ordering { get; set; }
+        public int? SearchDelay { get; set; }
+        internal string ClearFiltersText { get; set; } = "Clear all filters";
         public bool? Searching { get; set; }
         public object Search { get; set; }
         public bool? Paging { get; set; }

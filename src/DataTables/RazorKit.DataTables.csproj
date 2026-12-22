@@ -20,6 +20,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+        <EmbeddedResource Include="ColumnFilters.js" LogicalName="RazorKit.DataTables.ColumnFilters.js" />
 		<!-- Add framework-agnostic NuGet packages here -->
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
 	</ItemGroup>

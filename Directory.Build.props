@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <Version>2.1.2</Version>
+    <Version>2.2.0</Version>
     <PackageReleaseNotes>https://github.com/ekondur/RazorKit/releases/tag/v$(Version)</PackageReleaseNotes>
   </PropertyGroup>
 </Project>

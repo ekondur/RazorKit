@@ -20,6 +20,18 @@ namespace RazorKit.DataTables.Builders
             _dataTable = dataTable;
         }
 
+        /// <summary>Attach a filter to the current field.</summary>
+        public ColumnBuilder<T> Filter(Action<ColumnFilterBuilder> configure)
+        {
+            if (_column == null) throw new InvalidOperationException("Call Field before Filter.");
+            if (configure == null) throw new ArgumentNullException(nameof(configure));
+            var filter = new ColumnFilterBuilder();
+            configure(filter);
+            if (filter.Kind == null) throw new InvalidOperationException("Choose a filter type.");
+            _column.Filter = filter;
+            return this;
+        }
+
         /// <summary>
         /// Make a column with defined type properties.
         /// </summary>

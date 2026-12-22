@@ -26,8 +26,8 @@ public class InitializationTests(BrowserFixture fixture) : BrowserTest(fixture)
         await OpenAsync("/Home/DataTables");
         await _page.GetByRole(AriaRole.Link, new() { Name = "Explore DataTables examples" }).ClickAsync();
         var links = _page.Locator("main li a");
-        await Expect(links).ToHaveCountAsync(7);
-        foreach (var path in new[] { "ServerSide", "LocalData", "Filtering", "Commands", "Export", "Extensions", "Localization" })
+        await Expect(links).ToHaveCountAsync(8);
+        foreach (var path in new[] { "ServerSide", "LocalData", "Filtering", "ColumnFilters", "Commands", "Export", "Extensions", "Localization" })
             await Expect(_page.Locator($"main a[href='/DataTables/{path}']")).ToBeVisibleAsync();
     }
 

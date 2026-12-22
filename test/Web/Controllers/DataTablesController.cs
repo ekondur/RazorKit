@@ -18,6 +18,15 @@ public class DataTablesController : Controller
         new(8, "Şile", "Travel", 41.00m, 1)
     ];
 
+    private static readonly CatalogItem[] Catalog = Products.Select(p => new CatalogItem(
+        p.Name, p.Price, new DateTime(2026, 1, p.Id, 15, 30, 0), p.Stock >= 5,
+        p.Id % 2 == 0 ? Shipping.Express : Shipping.Standard, p.Category ?? "Other", p.Stock)).ToArray();
+
+    public IActionResult ColumnFilters() => View(Catalog);
+
+    [HttpPost]
+    public IActionResult CatalogRows(DataRequest request) => Json(Catalog.AsQueryable().ToDataResult(request));
+
     public IActionResult Index() => View();
     public IActionResult ServerSide() => View();
     public IActionResult Filtering() => View();

@@ -77,7 +77,15 @@ namespace RazorKit
         LessThanOrEqual,
         Contains,
         StartsWith,
-        EndsWith
+        EndsWith,
+        /// <summary>Include both endpoints of the range.</summary>
+        Between,
+        /// <summary>Match any member of a set.</summary>
+        In,
+        /// <summary>Exclude all members of a set.</summary>
+        NotIn,
+        /// <summary>Match a null field.</summary>
+        IsNull
     }
 
     public enum Convention
