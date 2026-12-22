@@ -1,0 +1,46 @@
+@model CatalogItem[]
+@using RazorKit.TomSelect
+@{
+    ViewData["Title"] = "Column filters";
+    var categories = Model.Select(p => p.Category).Distinct().Select(value => new { value, text = value }).ToArray();
+}
+@section Styles {
+    <link rel="stylesheet" href="~/lib/tom-select/tom-select.default.min.css" />
+    <style>
+        .rk-column-filters { display:flex; gap:1rem; flex-wrap:wrap; align-items:end; margin:1rem 0 }
+        .rk-column-filters label { display:grid; gap:.25rem }
+        .rk-column-filters input { max-width:10rem }
+        .ts-wrapper { max-width:24rem }
+    </style>
+}
+<script src="~/lib/tom-select/tom-select.complete.min.js"></script>
+<h1>Column filters</h1>
+<p>Combine filters to narrow each table independently. Dates include the entire last day.</p>
+@foreach (var server in new[] { true, false })
+{
+    var id = server ? "remote" : "local";
+    var categoryId = id + "Category";
+    var grid = Html.DataTable<CatalogItem>().Name(id).SearchDelay(200)
+        .Columns(c => c.Field(p => p.Name).Filter(f => f.Text())
+            .Field(p => p.Price).Filter(f => f.NumberRange())
+            .Field(p => p.Listed).Filter(f => f.DateRange())
+            .Field(p => p.Available).Filter(f => f.Boolean())
+            .Field(p => p.Shipping).Filter(f => f.Enum<Shipping>())
+            .Field(p => p.Category).Filter(f => f.TomSelect(categoryId))
+            .Field(p => p.Stock).Filter(f => f.MultiSelect("1", "2", "4", "5", "7", "9")));
+    if (server)
+    {
+        grid.DataSource(ds => ds.URL(Url.Action("CatalogRows")).Method("POST")).ServerSide(true)
+            .Filters(f => f.Add(p => p.Price).Between(10m, 40m));
+    }
+    else
+    {
+        grid.DataSource(Model);
+    }
+    <section id="@(id)Example">
+        <h2>@(server ? "Server-side (prices from 10 to 40)" : "Local data")</h2>
+        <label for="@categoryId">Category</label>
+        @(Html.TomSelect(categoryId).Multiple().Options(categories).Plugins(p => p.RemoveButton()).Render())
+        @grid.Render()
+    </section>
+}

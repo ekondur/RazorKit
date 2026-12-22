@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel;
 using System.Linq.Expressions;
+using System.Linq;
 using System.Reflection;
 
 namespace RazorKit.DataTables.Data
@@ -44,7 +45,7 @@ namespace RazorKit.DataTables.Data
                 {
                     if (filter == null) continue;
                     var property = Property<T>(filter.Field);
-                    var condition = Compare(row, property, filter.Operand, filter.Value);
+                    var condition = Compare(row, property, filter.Operand, filter.Value, filter.Values);
                     required = required == null ? condition : Expression.AndAlso(required, condition);
                 }
             }
@@ -76,28 +77,59 @@ namespace RazorKit.DataTables.Data
             return body == null ? null : Expression.Lambda<Func<T, bool>>(body, row);
         }
 
-        private static Expression Compare(ParameterExpression row, PropertyInfo property, DataOperand operand, string value)
+        private static object ConvertValue(Type type, string value)
         {
-            // An invalid comparison cannot match. Do not silently drop a required filter.
-            if (property == null || value == null) return Expression.Constant(false);
-
-            var member = Expression.Property(row, property);
-            var type = Nullable.GetUnderlyingType(member.Type) ?? member.Type;
+            if (value == null) return null;
             var converter = TypeDescriptor.GetConverter(type);
-            if (!converter.CanConvertFrom(typeof(string))) return Expression.Constant(false);
+            if (!converter.CanConvertFrom(typeof(string))) return null;
 
-            object converted;
             try
             {
-                converted = converter.ConvertFromInvariantString(value);
+                return converter.ConvertFromInvariantString(value);
             }
             catch (Exception ex) when (ex is FormatException || ex is ArgumentException ||
                                        ex is OverflowException || ex is NotSupportedException ||
                                        ex.InnerException is FormatException || ex.InnerException is OverflowException)
             {
-                return Expression.Constant(false);
+                return null;
+            }
+        }
+
+        private static Expression Compare(ParameterExpression row, PropertyInfo property, DataOperand operand,
+            string value, string[] values = null)
+        {
+            // An invalid comparison cannot match, even for a negative filter.
+            if (property == null) return Expression.Constant(false);
+            var member = Expression.Property(row, property);
+            var type = Nullable.GetUnderlyingType(member.Type) ?? member.Type;
+            if (operand == DataOperand.IsNull)
+            {
+                if (type == member.Type && type.IsValueType) return Expression.Constant(false);
+                return Expression.Equal(member, Expression.Constant(null, member.Type));
+            }
+            if (operand == DataOperand.Between)
+            {
+                if (values?.Length != 2) return Expression.Constant(false);
+                return Expression.AndAlso(
+                    Compare(row, property, DataOperand.GreaterThanOrEqual, values[0]),
+                    Compare(row, property, DataOperand.LessThanOrEqual, values[1]));
+            }
+            if (operand == DataOperand.In || operand == DataOperand.NotIn)
+            {
+                if (values == null || values.Length == 0) return Expression.Constant(false);
+                var set = Array.CreateInstance(member.Type, values.Length);
+                for (int i = 0; i < values.Length; i++)
+                {
+                    var item = ConvertValue(type, values[i]);
+                    if (item == null) return Expression.Constant(false);
+                    set.SetValue(item, i);
+                }
+                Expression contains = Expression.Call(typeof(Enumerable), nameof(Enumerable.Contains),
+                    new[] { member.Type }, Expression.Constant(set), member);
+                return operand == DataOperand.In ? contains : Expression.Not(contains);
             }
 
+            var converted = ConvertValue(type, value);
             if (converted == null) return Expression.Constant(false);
             Expression constant = Expression.Constant(converted, type);
             if (type != member.Type) constant = Expression.Convert(constant, member.Type);

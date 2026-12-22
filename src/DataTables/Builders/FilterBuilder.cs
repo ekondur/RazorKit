@@ -2,6 +2,7 @@
 using RazorKit.DataTables.Utilities;
 using System;
 using System.Linq.Expressions;
+using System.Linq;
 using System.Globalization;
 
 namespace RazorKit.DataTables.Builders
@@ -31,25 +32,46 @@ namespace RazorKit.DataTables.Builders
             return this;
         }
 
-        private FilterBuilder<T> Append(Operand operand, object value)
+        private static string Format(object value)
+        {
+            if (value == null) throw new ArgumentNullException(nameof(value));
+            if (value is DateTime date) return date.ToString("O", CultureInfo.InvariantCulture);
+            if (value is DateTimeOffset offset) return offset.ToString("O", CultureInfo.InvariantCulture);
+            return Convert.ToString(value, CultureInfo.InvariantCulture);
+        }
+
+        private FilterBuilder<T> Append(Operand operand, object value = null, string[] values = null)
         {
             if (_field == null)
                 throw new InvalidOperationException("Call Add before choosing a filter operator.");
-            if (value == null)
-                throw new ArgumentNullException(nameof(value));
 
-            // Preserve precision and the time component across cultures.
-            string text;
-            if (value is DateTime date)
-                text = date.ToString("O", CultureInfo.InvariantCulture);
-            else if (value is DateTimeOffset offset)
-                text = offset.ToString("O", CultureInfo.InvariantCulture);
-            else
-                text = Convert.ToString(value, CultureInfo.InvariantCulture);
-
-            _datatable.Filters.Add(new Filter { Field = _field, Operand = operand, Value = text });
+            _datatable.Filters.Add(new Filter
+            {
+                Field = _field, Operand = operand, Values = values,
+                Value = values == null && operand != Operand.IsNull ? Format(value) : null
+            });
             return this;
         }
+
+        /// <summary>Include both endpoints of the range.</summary>
+        public FilterBuilder<T> Between(object lower, object upper) =>
+            Append(Operand.Between, values: new[] { Format(lower), Format(upper) });
+
+        /// <summary>Match any of the supplied values.</summary>
+        public FilterBuilder<T> In<TValue>(params TValue[] values) => Set(Operand.In, values);
+
+        /// <summary>Exclude the supplied values.</summary>
+        public FilterBuilder<T> NotIn<TValue>(params TValue[] values) => Set(Operand.NotIn, values);
+
+        private FilterBuilder<T> Set<TValue>(Operand operand, TValue[] values)
+        {
+            if (values == null || values.Length == 0)
+                throw new ArgumentException("Supply at least one value.", nameof(values));
+            return Append(operand, values: values.Select(v => Format(v)).ToArray());
+        }
+
+        /// <summary>Match null fields.</summary>
+        public FilterBuilder<T> IsNull() => Append(Operand.IsNull);
 
         /// <summary>
         /// Equals the specified value.

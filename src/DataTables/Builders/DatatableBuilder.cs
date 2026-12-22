@@ -17,6 +17,22 @@ namespace RazorKit.DataTables.Builders
             Datatable = new DatatableJs();
         }
 
+        /// <summary>Debounce global and column input searches in milliseconds.</summary>
+        public DatatableBuilder<T> SearchDelay(int milliseconds)
+        {
+            if (milliseconds < 0) throw new ArgumentOutOfRangeException(nameof(milliseconds));
+            Datatable.SearchDelay = milliseconds;
+            return this;
+        }
+
+        /// <summary>Customize the reset button displayed with column filters.</summary>
+        public DatatableBuilder<T> ClearFiltersText(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) throw new ArgumentException(nameof(text));
+            Datatable.ClearFiltersText = text;
+            return this;
+        }
+
         /// <summary>
         /// Default name/id is "DataTableId".
         /// </summary>

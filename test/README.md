@@ -49,6 +49,7 @@ Open **DataTables → Explore DataTables examples** in the web app or go to `/Da
 | `/DataTables/ServerSide` | Search with Enter, Shift-click multiple headers, change page size and navigate to the last page. The UI test also simulates one failed request and retries against the real server. |
 | `/DataTables/LocalData` | Filter two tables independently and check the empty state of a third. |
 | `/DataTables/Filtering` | Combine a strict decimal price range with global search. |
+| `/DataTables/ColumnFilters` | Combine column filters and Tom Select on local and remote rows. Clear the controls and verify the fixed server price range remains active. |
 | `/DataTables/Localization` | Search for İzmir and Şile and check the Turkish labels. |
 | `/DataTables/Commands` | Inspect a filtered row and use its menu. |
 | `/DataTables/Extensions` | Hide a column and drag a header to reorder it. |

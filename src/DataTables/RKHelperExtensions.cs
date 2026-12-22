@@ -118,6 +118,13 @@ namespace RazorKit
                     </table>";
         }
 
+        private static readonly Lazy<string> ColumnFiltersScript = new Lazy<string>(() =>
+        {
+            using (var reader = new System.IO.StreamReader(typeof(DatatableJs).Assembly
+                .GetManifestResourceStream("RazorKit.DataTables.ColumnFilters.js")))
+                return reader.ReadToEnd();
+        });
+
         private static string RenderScriptString(DatatableJs table)
         {
             if (table.Ajax != null)
@@ -130,10 +137,23 @@ namespace RazorKit
                 StringEscapeHandling = StringEscapeHandling.EscapeHtml
             };
 
+            var options = JsonConvert.SerializeObject(table, Formatting.Indented, settings);
+            var controls = table.Columns.Where(c => c.Filter != null).Select(c => new
+            {
+                c.Data, c.Title, c.Filter.Kind, c.Filter.Options, c.Filter.ElementId
+            }).ToArray();
+            if (controls.Length > 0)
+            {
+                if (table.Searching == false && table.ServerSide != true)
+                    throw new InvalidOperationException("Local column filters require DataTables searching.");
+                var config = JsonConvert.SerializeObject(new { table.Name, table.ClearFiltersText, controls }, settings);
+                return $"<script>({ColumnFiltersScript.Value})({config}, {options});</script>";
+            }
+
             return $@"
             <script>
                 $('#{table.Name}').DataTable(
-                        {JsonConvert.SerializeObject(table, Formatting.Indented, settings)}
+                        {options}
                 );
             </script>";
         }
