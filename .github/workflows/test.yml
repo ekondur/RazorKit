@@ -3,11 +3,27 @@ name: Tests
 on:
   push:
     branches: [main]
+    paths: &inputs
+      - 'src/**'
+      - 'test/**'
+      - '*.sln'
+      - '*.slnx'
+      - '*.props'
+      - '*.targets'
+      - 'global.json'
+      - '[Nn]u[Gg]et.[Cc]onfig'
+      - '.github/workflows/test.yml'
   pull_request:
+    paths: *inputs
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# Supersede older commits only within the same PR and workflow.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -22,6 +38,11 @@ jobs:
           dotnet-version: |
             8.0.x
             10.0.x
+      - name: Cache NuGet packages
+        uses: actions/cache@v5
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.csproj', '**/*.props', '**/*.targets', '**/packages.lock.json', '**/[Nn]u[Gg]et.[Cc]onfig', 'global.json') }}
       - name: Build solution
         run: dotnet build RazorKit.sln -c Release -p:GeneratePackageOnBuild=false
       - name: Unit tests on all target frameworks

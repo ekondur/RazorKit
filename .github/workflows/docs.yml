@@ -1,9 +1,21 @@
 name: Documentation
 
 on:
-  pull_request:
   push:
     branches: [main]
+    paths: &inputs
+      - 'docs/**'
+      - 'includes/**'
+      - 'tools/docs/**'
+      - 'release-notes/**'
+      - 'mkdocs.yml'
+      - 'requirements-docs.txt'
+      - 'Directory.Build.props'
+      - 'src/**'
+      - 'test/Web/wwwroot/**'
+      - '.github/workflows/docs.yml'
+  pull_request:
+    paths: *inputs
   workflow_dispatch:
   workflow_run:
     workflows: ["Publish NuGet packages"]
@@ -11,6 +23,11 @@ on:
 
 permissions:
   contents: read
+
+# Supersede older commits only within the same PR and workflow.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -27,7 +44,9 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: requirements-docs.txt
+          cache-dependency-path: |
+            requirements-docs.txt
+            tools/docs/requirements-browser.txt
       - run: python -m pip install -r requirements-docs.txt
       - run: python -m mkdocs build --strict
       - run: python tools/docs/versions.py
