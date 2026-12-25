@@ -3050,6 +3050,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#chart-defaults-in-221" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chart defaults in 2.2.1
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3086,7 +3097,7 @@ Or via the NuGet Package Manager:
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>PM&gt;<span class="w"> </span>Install-Package<span class="w"> </span>RazorKit.ChartJs
 </span></code></pre></div></p>
 <p>Add needed script and style links to layout: <a href="https://www.chartjs.org/docs/latest/getting-started/installation.html">Reference:</a></p>
-<div class="language-html highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/chart.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<div class="language-html highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 </span></code></pre></div>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <p>It is easy to implement with html helper:</p>
@@ -3116,6 +3127,22 @@ Or via the NuGet Package Manager:
 </span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="w">    </span><span class="p">.</span><span class="n">Render</span><span class="p">()</span>
 </span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
+<h2 id="chart-defaults-in-221">Chart defaults in 2.2.1<a class="headerlink" href="#chart-defaults-in-221" title="Permanent link">&para;</a></h2>
+<p>RazorKit infers the root chart type when every dataset uses the same type. Pie, doughnut and polar area charts now use Chart.js defaults for category legends and aspect ratio. Mixed charts keep per-dataset defaults. Use <code>.Type(ChartType.Bar)</code> to select root defaults explicitly without changing individual dataset types.</p>
+<p>When every dataset specifies the same index axis, RazorKit also uses it for named scales. Set <code>.Options(o =&gt; o.IndexAxis(IndexAxis.Y))</code> to choose an explicit default.</p>
+<p>The following horizontal bar example uses index interaction on the category axis.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>@using RazorKit
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>@(Html.Chart("sales")
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    .Type(ChartType.Bar)
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    .Data(d =&gt; d.Labels("January", "February")
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>        .Datasets(ds =&gt; ds.Bar().IndexAxis(IndexAxis.Y).Data(65, 59)))
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    .Options(o =&gt; o
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        .Interaction(i =&gt; i.Mode(InteractionMode.Index).Axis(Axis.Y))
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>        .Plugins(p =&gt; p.Tooltip(t =&gt; t.BackgroundColor("#243450").BorderColor("#88bbef").BorderWidth(1))))
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    .Render())
+</span></code></pre></div>
+<p>Canvas IDs and chart data are encoded during rendering. Callback and segment expressions are executable JavaScript. Supply only trusted application code to those methods. A literal closing script tag inside an expression is rejected.</p>
 
 
 
