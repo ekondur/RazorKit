@@ -29,7 +29,7 @@ PM> Install-Package RazorKit.SweetAlert2
 Add needed script and style links to layout: [Reference:](https://sweetalert2.github.io/#download)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@{{version:sweetalert2}}"></script>
 ```
 
 ## Usage

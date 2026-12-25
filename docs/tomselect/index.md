@@ -4,9 +4,15 @@ icon: material/form-dropdown
 
 # Tom Select
 
-RazorKit.TomSelect brings fluent C# configuration and Razor model binding to [Tom Select](https://tom-select.js.org/). It targets MVC 5 on .NET Framework 4.8 and ASP.NET Core MVC on .NET 8 and .NET 10. Examples and browser tests use Tom Select **2.6.2**.
+RazorKit.TomSelect brings fluent C# configuration and Razor model binding to [Tom Select](https://tom-select.js.org/). It targets MVC 5 on .NET Framework 4.8 and ASP.NET Core MVC on .NET 8 and .NET 10. Examples and browser tests use Tom Select **{{version:tomselect}}**.
 
 ## Installation
+
+```bash
+dotnet add package RazorKit.TomSelect
+```
+
+Or use the NuGet Package Manager Console.
 
 ```powershell
 Install-Package RazorKit.TomSelect
@@ -15,8 +21,8 @@ Install-Package RazorKit.TomSelect
 Load assets in your layout before the generated initialization runs:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.6.2/dist/css/tom-select.default.min.css" />
-<script src="https://cdn.jsdelivr.net/npm/tom-select@2.6.2/dist/js/tom-select.complete.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@{{version:tomselect}}/dist/css/tom-select.default.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/tom-select@{{version:tomselect}}/dist/js/tom-select.complete.min.js"></script>
 ```
 
 The complete bundle includes all bundled plugins. Assets are not injected automatically by the helper.

@@ -45,3 +45,16 @@ With RazorKit, you can quickly implement features from libraries like [Chart.js]
     [:octicons-arrow-right-24: Getting started](tomselect/index.md)
 
 </div>
+
+## Compatibility
+
+RazorKit **{{version:razorkit}}** supports MVC 5 on .NET Framework 4.8 and ASP.NET Core MVC on .NET 8 and .NET 10. The table lists the browser libraries used by the [sample app](https://github.com/ekondur/RazorKit/tree/main/test/Web). Load the scripts and styles separately from the NuGet packages.
+
+| NuGet package | Tested JavaScript dependencies | Setup |
+| --- | --- | --- |
+| [RazorKit.DataTables](https://www.nuget.org/packages/RazorKit.DataTables/{{version:razorkit}}) | jQuery {{version:jquery}} and DataTables {{version:datatables}} | [Tables and extensions](datatables/index.md#setup) |
+| [RazorKit.ChartJs](https://www.nuget.org/packages/RazorKit.ChartJs/{{version:razorkit}}) | Chart.js {{version:chartjs}} | [Charts](chartjs/index.md#setup) |
+| [RazorKit.SweetAlert2](https://www.nuget.org/packages/RazorKit.SweetAlert2/{{version:razorkit}}) | SweetAlert2 {{version:sweetalert2}} | [Alerts](sweetalert2/index.md#setup) |
+| [RazorKit.TomSelect](https://www.nuget.org/packages/RazorKit.TomSelect/{{version:razorkit}}) | Tom Select {{version:tomselect}} | [Select controls](tomselect/index.md#installation) |
+
+[Third-party licenses](assets/vendor/THIRD-PARTY-NOTICES.txt)

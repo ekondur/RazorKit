@@ -6,41 +6,11 @@ icon: material/chart-donut-variant
 	Polar area charts are similar to pie charts, but each segment has the same angle - the radius of the segment differs depending on the value.
 	This type of chart is often useful when we want to show a comparison data similar to a pie chart, but also show a scale of values for context.
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- chartjs-runtime -->
+
 <canvas id="canvasId"></canvas>
 <script>
-new Chart(document.getElementById('canvasId'),
-    {
-	  "data": {
-		"labels": [
-		  "Red",
-		  "Green",
-		  "Yellow",
-		  "Grey",
-		  "Blue"
-		],
-		"datasets": [
-		  {
-			"data": [
-			  11,
-			  16,
-			  7,
-			  3,
-			  14
-			],
-			"label": "Polar Area Dataset",
-			"type": "polarArea",
-			"backgroundColor": [
-			  "rgb(255, 99, 132)",
-			  "rgb(75, 192, 192)",
-			  "rgb(255, 205, 86)",
-			  "rgb(201, 203, 207)",
-			  "rgb(54, 162, 235)"
-			]
-		  }
-		]
-	  }
-	});
+--8<-- "charts/polar-area.js"
 </script>
 
 === "helper"
@@ -57,38 +27,7 @@ new Chart(document.getElementById('canvasId'),
 	```
 === "js output"
 	```js linenums="1"
-	new Chart(document.getElementById('canvasId'),
-    {
-	  "data": {
-		"labels": [
-		  "Red",
-		  "Green",
-		  "Yellow",
-		  "Grey",
-		  "Blue"
-		],
-		"datasets": [
-		  {
-			"data": [
-			  11,
-			  16,
-			  7,
-			  3,
-			  14
-			],
-			"label": "Polar Area Dataset",
-			"type": "polarArea",
-			"backgroundColor": [
-			  "rgb(255, 99, 132)",
-			  "rgb(75, 192, 192)",
-			  "rgb(255, 205, 86)",
-			  "rgb(201, 203, 207)",
-			  "rgb(54, 162, 235)"
-			]
-		  }
-		]
-	  }
-	});
+	--8<-- "charts/polar-area.js"
 	```
 
 ## Common Dataset Options

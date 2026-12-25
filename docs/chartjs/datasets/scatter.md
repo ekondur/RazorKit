@@ -6,47 +6,11 @@ icon: material/chart-scatter-plot
 	Scatter charts are based on basic line charts with the x-axis changed to a linear axis. 
 	To use a scatter chart, data must be passed as objects containing X and Y properties. The example below creates a scatter chart with 4 points.
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- chartjs-runtime -->
+
 <canvas id="canvasId"></canvas>
 <script>
-new Chart(document.getElementById('canvasId'),
-	{
-	  "data": {
-		"datasets": [
-		  {
-			"data": [
-			  {
-				"x": -10,
-				"y": 0
-			  },
-			  {
-				"x": 0,
-				"y": 10
-			  },
-			  {
-				"x": 10,
-				"y": 5
-			  },
-			  {
-				"x": 0.5,
-				"y": 5.5
-			  }
-			],
-			"label": "Scatter Dataset",
-			"type": "scatter",
-			"backgroundColor": "rgb(255, 99, 132)"
-		  }
-		]
-	  },
-	  "options": {
-		"scales": {
-		  "y": {
-			"type": "linear",
-			"position": "bottom"
-		  }
-		}
-	  }
-	});
+--8<-- "charts/scatter.js"
 </script>
 
 === "helper"
@@ -63,7 +27,7 @@ new Chart(document.getElementById('canvasId'),
 			.Data(data)
 			.BackgroundColor("rgb(255, 99, 132)")))
 	.Options(x => x.Scales(s => s
-		.AxisId("x")
+		.ScaleId("x")
 		.Type("linear")
 		.Position(AxisPosition.Bottom)
 	))
@@ -71,44 +35,7 @@ new Chart(document.getElementById('canvasId'),
 	```
 === "js output"
 	```js linenums="1"
-	new Chart(document.getElementById('canvasId'),
-	{
-	  "data": {
-		"datasets": [
-		  {
-			"data": [
-			  {
-				"x": -10,
-				"y": 0
-			  },
-			  {
-				"x": 0,
-				"y": 10
-			  },
-			  {
-				"x": 10,
-				"y": 5
-			  },
-			  {
-				"x": 0.5,
-				"y": 5.5
-			  }
-			],
-			"label": "Scatter Dataset",
-			"type": "scatter",
-			"backgroundColor": "rgb(255, 99, 132)"
-		  }
-		]
-	  },
-	  "options": {
-		"scales": {
-		  "y": {
-			"type": "linear",
-			"position": "bottom"
-		  }
-		}
-	  }
-	});
+	--8<-- "charts/scatter.js"
 	```
 
 ## Dataset Properties

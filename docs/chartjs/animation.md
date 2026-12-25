@@ -7,58 +7,11 @@ icon: material/menu-right
 	
 	Namespace: ```options.animation``` or ```options.animations[animation]```
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- chartjs-runtime -->
+
 <canvas id="canvasId"></canvas>
 <script>
-    new Chart(document.getElementById('canvasId'),
-            {
-  "data": {
-    "labels": [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July"
-    ],
-    "datasets": [
-      {
-        "fill": false,
-        "data": [
-          65.0,
-          59.0,
-          80.0,
-          81.0,
-          26.0,
-          55.0,
-          40.0
-        ],
-        "label": "Looping tension",
-        "type": "line",
-        "borderColor": "rgb(75, 192, 192)"
-      }
-    ]
-  },
-  "options": {
-    "scales": {
-      "y": {
-        "min": 0,
-        "max": 100
-      }
-    },
-    "animations": {
-      "tension": {
-        "duration": 1000,
-        "easing": "linear",
-        "loop": true,
-        "from": 1,
-        "to": 0
-      }
-    }
-  }
-}
-    );
+    --8<-- "charts/animation.js"
 </script>	
 
 === "helper"
@@ -80,54 +33,7 @@ icon: material/menu-right
 	```
 === "js output"
 	```js linenums="1"
-	new Chart(document.getElementById('canvasId'),
-    {
-	  "data": {
-		"labels": [
-		  "January",
-		  "February",
-		  "March",
-		  "April",
-		  "May",
-		  "June",
-		  "July"
-		],
-		"datasets": [
-		  {
-			"fill": false,
-			"data": [
-			  65.0,
-			  59.0,
-			  80.0,
-			  81.0,
-			  26.0,
-			  55.0,
-			  40.0
-			],
-			"label": "Looping tension",
-			"type": "line",
-			"borderColor": "rgb(75, 192, 192)"
-		  }
-		]
-	  },
-	  "options": {
-		"scales": {
-		  "y": {
-			"min": 0,
-			"max": 100
-		  }
-		},
-		"animations": {
-		  "tension": {
-			"duration": 1000,
-			"easing": "linear",
-			"loop": true,
-			"from": 1,
-			"to": 0
-		  }
-		}
-	  }
-	});
+	--8<-- "charts/animation.js"
 	```
 
 ## Animation

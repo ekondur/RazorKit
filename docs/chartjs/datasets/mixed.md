@@ -6,42 +6,11 @@ icon: material/chart-box-multiple
 	With Chart.js, it is possible to create mixed charts that are a combination of two or more different chart types. A common example is a bar chart that also includes a line dataset.
 	When creating a mixed chart, we specify the chart type on each dataset.
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- chartjs-runtime -->
+
 <canvas id="canvasId"></canvas>
 <script>
-new Chart(document.getElementById('canvasId'),
-{
-  "data": {
-    "labels": [
-      "January",
-      "February",
-      "March",
-      "April"
-    ],
-    "datasets": [
-      {
-        "data": [
-          10.0,
-          20.0,
-          30.0,
-          40.0
-        ],
-        "label": "Bar Dataset",
-        "type": "bar"
-      },
-      {
-        "data": [
-          50.0,
-          40.0,
-          45.0,
-          50.0
-        ],
-        "label": "Line Dataset",
-        "type": "line"
-      }
-    ]
-  }
-});
+--8<-- "charts/mixed.js"
 </script>
 
 === "helper"
@@ -65,39 +34,7 @@ new Chart(document.getElementById('canvasId'),
 
 === "js output"
 	```js linenums="1"
-	new Chart(document.getElementById('canvasId'),
-	{
-	  "data": {
-		"labels": [
-		  "January",
-		  "February",
-		  "March",
-		  "April"
-		],
-		"datasets": [
-		  {
-			"data": [
-			  10.0,
-			  20.0,
-			  30.0,
-			  40.0
-			],
-			"label": "My First Dataset",
-			"type": "bar"
-		  },
-		  {
-			"data": [
-			  50.0,
-			  40.0,
-			  45.0,
-			  50.0
-			],
-			"label": "Line Dataset",
-			"type": "line"
-		  }
-		]
-	  }
-	});
+	--8<-- "charts/mixed.js"
 	```
 
 By default, datasets are drawn such that the first one is top-most. This can be altered by specifying ```order``` option to datasets. ```order``` defaults to ```0```. 

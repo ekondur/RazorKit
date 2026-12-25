@@ -6,50 +6,11 @@ icon: material/chart-bar
 	A bar chart provides a way of showing data values represented as vertical bars. 
 	It is sometimes used to show trend data, and the comparison of multiple data sets side by side.
 	
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- chartjs-runtime -->
+
 <canvas id="canvasId"></canvas>
 <script>
-new Chart(document.getElementById('canvasId'),
-{
-  "data": {
-    "labels": [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July"
-    ],
-    "datasets": [
-      {
-        "borderWidth": 1,
-        "data": [
-          65.0,
-          59.0,
-          80.0,
-          81.0,
-          56.0,
-          55.0,
-          40.0
-        ],
-        "label": "Bar Chart",
-        "type": "bar",
-        "backgroundColor": [
-          "rgba(255, 99, 132, 0.2)",
-          "rgba(255, 159, 64, 0.2)"
-        ]
-      }
-    ]
-  },
-  "options": {
-    "scales": {
-      "y": {
-        "beginAtZero": true
-      }
-    }
-  }
-});
+--8<-- "charts/bar.js"
 </script>
 
 === "helper"
@@ -65,53 +26,13 @@ new Chart(document.getElementById('canvasId'),
 			.BorderWidth(1)
 		))
 	.Options(o => o
-		.Scales(s => s.AxisId("y").BeginAtZero(true)))
+		.Scales(s => s.ScaleId("y").BeginAtZero(true)))
 	.Render())
 	```
 
 === "js output"
 	```js linenums="1"
-	new Chart(document.getElementById('canvasId'),
-	{
-	  "data": {
-		"labels": [
-		  "January",
-		  "February",
-		  "March",
-		  "April",
-		  "May",
-		  "June",
-		  "July"
-		],
-		"datasets": [
-		  {
-			"borderWidth": 1,
-			"data": [
-			  65.0,
-			  59.0,
-			  80.0,
-			  81.0,
-			  56.0,
-			  55.0,
-			  40.0
-			],
-			"label": "Bar Chart",
-			"type": "bar",
-			"backgroundColor": [
-			  "rgba(255, 99, 132, 0.2)",
-			  "rgba(255, 159, 64, 0.2)"
-			]
-		  }
-		]
-	  },
-	  "options": {
-		"scales": {
-		  "y": {
-			"beginAtZero": true
-		  }
-		}
-	  }
-	});
+	--8<-- "charts/bar.js"
 	```
 
 ## Common Dataset Options

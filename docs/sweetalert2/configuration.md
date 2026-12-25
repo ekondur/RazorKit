@@ -35,7 +35,6 @@ A previously prepared alert configuration can be called within the desired funct
 	  "title": "Good job!",
 	  "text": "You clicked the button!",
 	  "icon": "info",
-	  "position": "top",
 	  "confirmButtonText": "Cool"
 	});
 	```
