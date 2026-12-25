@@ -6,6 +6,14 @@ icon: material/puzzle-outline
 
 Load `tom-select.complete` or explicitly load each plugin you enable. RazorKit configures plugins; it does not download their scripts.
 
+## Try checkboxes and tags
+
+Choose several labels, or type a new label using letters A–Z and press Enter. Remove a new label to drop it from the list.
+
+<!-- demo:select-tags -->
+
+## Configure plugins
+
 ```csharp
 .Plugins(plugins => plugins
     .RemoveButton(options => options.Title("Remove item"))

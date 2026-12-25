@@ -9,7 +9,13 @@ python tools/docs/check.py
 python -m mkdocs serve
 ```
 
-The build reads the shared package version from `Directory.Build.props`. Set browser library versions in `extra.libraries` in `mkdocs.yml`. Use `{{version:chartjs}}` or the corresponding library key in Markdown. The hook copies the test application's Chart.js bundle and license notices into the site and checks the bundle version.
+The build reads the shared package version from `Directory.Build.props`. Set browser library versions in `extra.libraries` in `mkdocs.yml`. Use `{{version:chartjs}}` or the corresponding library key in Markdown. The hook copies the test application's browser assets and license notices into the site and checks the Chart.js bundle version.
+
+## Live examples
+
+Add matching `.html`, `.js` and `.cshtml` files to `includes/demos`. Start each name with its bundle key (`table`, `chart`, `alert` or `select`). Use unique element IDs across examples on the same page.
+
+Use `<!-- demo:table-filter -->` for Preview, Razor, HTML and JavaScript tabs or `<!-- preview:table-filter -->` for the interactive example alone. The hook loads dependencies once per page and runs the JavaScript shown in the tab. Use sample data and keep all actions local to the page.
 
 Put chart initializers in `includes/charts`. Include the same snippet in the demo and its JavaScript tab. Place `<!-- chartjs-runtime -->` before the first demo on each page. Keep executable script blocks outside Markdown tabs.
 

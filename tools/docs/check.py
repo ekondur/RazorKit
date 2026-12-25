@@ -1,4 +1,4 @@
-"""Check generated local links, fragments and the inline scripts of chart demos."""
+"""Check generated local links, fragments and the inline scripts of live demos."""
 from html.parser import HTMLParser
 from pathlib import Path
 import subprocess
@@ -14,6 +14,7 @@ class Page(HTMLParser):
         self.scripts = []
         self.canvases = 0
         self.inline = False
+        self.demo = False
         html = path.read_text(encoding="utf-8")
         if "{{version:" in html:
             raise ValueError(f"Unresolved version in {path}")
@@ -28,7 +29,10 @@ class Page(HTMLParser):
             self.links.append(attrs["href"])
         if tag == "canvas":
             self.canvases += 1
+        if tag == "link" and attrs.get("rel") == "stylesheet":
+            self.links.append(attrs["href"])
         if tag == "script":
+            self.demo = "data-rk-demo" in attrs
             self.inline = "src" not in attrs
             if not self.inline:
                 self.links.append(attrs["src"])
@@ -38,7 +42,7 @@ class Page(HTMLParser):
             self.inline = False
 
     def handle_data(self, data):
-        if self.inline and "new Chart(" in data:
+        if self.inline and (self.demo or "new Chart(" in data):
             self.scripts.append(data)
 
 
@@ -74,7 +78,7 @@ def check(root):
         errors.append("Expected documentation pages and chart demos")
     if errors:
         raise SystemExit("\n".join(sorted(set(errors))))
-    print(f"Checked local links and anchors on {len(pages)} pages and {charts} chart initializers.")
+    print(f"Checked local links and anchors on {len(pages)} pages and {sum(len(p.scripts) for p in pages.values())} demo scripts ({charts} charts).")
 
 
 if __name__ == "__main__":

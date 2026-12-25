@@ -1,0 +1,25 @@
+@using RazorKit
+@{
+    var success = Html.Swal().Title("Export complete").Text("Your report is ready.").Icon("success");
+    var toast = Html.Swal().Title("Preferences saved").Icon("success").Toast(true)
+        .Position("top-end").ShowConfirmButton(false).ShowCloseButton(true)
+        .Timer(3000).TimerProgressBar(true);
+    var rename = Html.Swal().Title("Rename project").Input("text").InputLabel("Project name")
+        .ShowCancelButton(true).ConfirmButtonText("Rename").InputValidator("validateName");
+}
+<button type="button" id="success">Show success</button>
+<button type="button" id="notify">Show toast</button>
+<button type="button" id="rename">Rename project</button>
+<output id="project" aria-live="polite">Project name: Atlas</output>
+<script>
+    function validateName(value) {
+        if (value.trim().length < 3) return "Enter at least three characters";
+    }
+    document.getElementById("success").onclick = () => { @success.Fire() };
+    document.getElementById("notify").onclick = () => { @toast.Fire() };
+    document.getElementById("rename").onclick = async () => {
+        const result = await Swal.fire(@rename.Render());
+        if (result.isConfirmed)
+            document.getElementById("project").textContent = "Project name: " + result.value.trim();
+    };
+</script>

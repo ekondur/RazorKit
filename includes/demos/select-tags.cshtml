@@ -1,0 +1,10 @@
+@using RazorKit
+
+<label for="tags">Issue labels</label>
+@(Html.TomSelect("tags").Multiple()
+    .Options(o => o.Add("Bug", "Bug").Add("Design", "Design")
+        .Add("Testing", "Testing").Add("Documentation", "Documentation"))
+    .Create().CreateFilter("^[A-Za-z]+$").Persist(false)
+    .Placeholder("Select or type a label").HideSelected(false)
+    .CloseAfterSelect(false).Plugins(p => p.CheckboxOptions().RemoveButton())
+    .Render())

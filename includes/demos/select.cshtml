@@ -1,0 +1,12 @@
+@using RazorKit
+
+<label for="languages">Project languages</label>
+@(Html.TomSelect("languages").Multiple()
+    .Options(o => o.Add("C#", "C#").Add("JavaScript", "JavaScript")
+        .Add("Python", "Python").Add("Rust", "Rust")
+        .Add("Go", "Go").Add("Swift", "Swift"))
+    .Items("C#", "JavaScript")
+    .MaxItems(4)
+    .Placeholder("Find a language")
+    .Plugins(p => p.RemoveButton().ClearButton())
+    .Render())

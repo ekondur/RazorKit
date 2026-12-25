@@ -41,6 +41,8 @@ theme:
         - navigation.tabs
         - search.share
         - search.suggest
+extra_css:
+    - stylesheets/examples.css
 markdown_extensions:
     - def_list
     - admonition

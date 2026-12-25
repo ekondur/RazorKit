@@ -1,6 +1,7 @@
-"""Keep the install examples and live charts on the versions tested by RazorKit."""
+"""Build live previews from the same assets and snippets as their code tabs."""
 import re
 from pathlib import Path
+from textwrap import indent
 from xml.etree import ElementTree
 
 from mkdocs.exceptions import PluginError
@@ -8,24 +9,63 @@ from mkdocs.structure.files import File
 from mkdocs.utils import get_relative_url
 
 ROOT = Path(__file__).resolve().parents[2]
-VENDOR = ROOT / "test/Web/wwwroot/vendor"
-CHART = "assets/vendor/chart.umd.min.js"
+WEB = ROOT / "test/Web/wwwroot"
+DEMOS = ROOT / "includes/demos"
+BUNDLES = {
+    "chart": ["vendor/chart.umd.min.js", "javascripts/charts.js"],
+    "table": ["lib/jquery/dist/jquery.min.js", "vendor/dataTables.dataTables.min.css",
+              "vendor/dataTables.min.js"],
+    "select": ["lib/tom-select/tom-select.default.min.css", "lib/tom-select/tom-select.complete.min.js"],
+    "alert": ["vendor/sweetalert2.all.min.js"],
+}
+LICENSES = ["vendor/THIRD-PARTY-NOTICES.txt", "lib/jquery/LICENSE.txt", "lib/tom-select/LICENSE"]
 
 
 def on_files(files, config):
-    script = (VENDOR / "chart.umd.min.js").read_bytes()
-    version = config.extra["libraries"]["chartjs"]
-    if f"Chart.js v{version}\n".encode() not in script[:120].replace(b"\r\n", b"\n"):
-        raise PluginError("Update extra.libraries.chartjs to match the test app")
-    files.append(File.generated(config, CHART, content=script))
-    files.append(File.generated(config, "assets/vendor/THIRD-PARTY-NOTICES.txt",
-                                content=(VENDOR / "THIRD-PARTY-NOTICES.txt").read_bytes()))
+    assets = {path for paths in BUNDLES.values() for path in paths if not path.startswith("javascripts/")}
+    for path in sorted(assets.union(LICENSES)):
+        content = (WEB / path).read_bytes()
+        if path == "vendor/chart.umd.min.js":
+            version = config.extra["libraries"]["chartjs"]
+            if f"Chart.js v{version}\n".encode() not in content[:120].replace(b"\r\n", b"\n"):
+                raise PluginError("Update extra.libraries.chartjs to match the test app")
+        files.append(File.generated(config, "assets/" + path, content=content))
+
+
+def runtime(bundle, page):
+    tags = []
+    for path in BUNDLES[bundle]:
+        url = get_relative_url(path if path.startswith("javascripts/") else "assets/" + path, page.url)
+        if path.endswith(".css"):
+            tags.append(f'<link rel="stylesheet" href="{url}">')
+        else:
+            tags.append(f'<script src="{url}"></script>')
+    return "\n".join(tags)
 
 
 def on_page_markdown(markdown, page, config, files):
     versions = dict(config.extra["libraries"])
     versions["razorkit"] = ElementTree.parse(ROOT / "Directory.Build.props").findtext(".//Version")
     markdown = re.sub(r"\{\{version:(\w+)\}\}", lambda match: versions[match[1]], markdown)
-    # Load the local UMD bundle before the inline examples, only on demo pages.
-    url = get_relative_url(CHART, page.url)
-    return markdown.replace("<!-- chartjs-runtime -->", f'<script src="{url}"></script>')
+    # Existing chart guides initialize their charts inline.
+    markdown = markdown.replace("<!-- chartjs-runtime -->", runtime("chart", page))
+    bundles = {}
+    scripts = []
+
+    def demo(match):
+        mode, name = match.groups()
+        bundle = name.split("-")[0]
+        bundles[bundle] = runtime(bundle, page)
+        markup = (DEMOS / f"{name}.html").read_text(encoding="utf-8").strip()
+        scripts.append(f'<script data-rk-demo="{name}">\n--8<-- "demos/{name}.js"\n</script>')
+        preview = f'<div class="rk-demo rk-{bundle}">{markup}</div>'
+        if mode == "preview":
+            return preview
+        tabs = ['=== "Preview"\n\n' + indent(preview, "    ")]
+        for label, suffix, lang in [("Razor", "cshtml", "cshtml"), ("HTML", "html", "html"),
+                                    ("JavaScript", "js", "javascript")]:
+            tabs.append(f'=== "{label}"\n\n    ```{lang}\n    --8<-- "demos/{name}.{suffix}"\n    ```')
+        return "\n\n".join(tabs)
+
+    markdown = re.sub(r"<!-- (preview|demo):([a-z-]+) -->", demo, markdown)
+    return "\n\n".join([markdown, *bundles.values(), *scripts])

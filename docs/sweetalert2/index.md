@@ -7,6 +7,12 @@ icon: material/message-alert-outline
 [RazorKit.SweetAlert2](https://www.nuget.org/packages/RazorKit.SweetAlert2) is a lightweight and intuitive library that allows developers to create and configure beautiful 
 [SweetAlert2](https://sweetalert2.github.io/) alerts directly in Razor views using a fluent builder style. Simplify the process of creating highly customizable and interactive alerts in your ASP.NET MVC projects!
 
+## Live example
+
+Open the dialog and choose an action. The status changes locally without saving any data. Use the Razor tab in an MVC view or combine the HTML and JavaScript tabs for a standalone example. Load the dependencies in the [setup instructions](#setup) first.
+
+<!-- demo:alert -->
+
 ## Features
 - **Fluent Builder API:** Easily chain methods to configure alerts with minimal code.
 - **SweetAlert2 Integration:** Supports the full range of SweetAlert2 features, including icons, animations, input fields, and more.
@@ -55,3 +61,9 @@ It is easy to implement with html helper:
     });
 </script>
 ```
+
+## Try more alerts
+
+Show a success message or a timed toast. To test input validation, rename the sample project with fewer than three characters and then try a longer name.
+
+<!-- demo:alert-try -->

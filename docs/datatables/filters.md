@@ -6,6 +6,12 @@ search:
 
 # Filters
 
+## Try a column search
+
+Choose a department and search for a name. Select All departments and empty the search field to reset the table. This local example uses the DataTables column search API. The built-in RazorKit filters below generate the controls for you.
+
+<!-- demo:table-filter -->
+
 ## Interactive column filters
 
 See the [ColumnFilters example](https://github.com/ekondur/RazorKit/blob/main/test/Web/Views/DataTables/ColumnFilters.cshtml) for local and server-side tables.

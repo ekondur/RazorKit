@@ -6,6 +6,12 @@ icon: material/table-large
 
 [RazorKit.DataTables](https://www.nuget.org/packages/RazorKit.DataTables) is a powerful library that simplifies the integration of the [jQuery DataTables](https://datatables.net/) library into Razor views. With a fluent builder style, developers can effortlessly create highly functional and customizable data tables.
 
+## Live example
+
+Sort any column, search for Office or move to the next page. The table uses six local records. Use the Razor tab in an MVC view or combine the HTML and JavaScript tabs for a standalone example. Load the dependencies in the [setup instructions](#setup) first.
+
+<!-- demo:table -->
+
 ## Features
 - **Fluent API:** Create tables using an intuitive builder pattern.
 - **Customization:** Easily configure columns, data sources, and advanced features.
