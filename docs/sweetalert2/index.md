@@ -13,7 +13,7 @@ Open the dialog and choose an action. The status changes locally without saving 
 
 <!-- demo:alert -->
 
-[API reference](../api/sweetalert2.md) · [Use this helper in a dashboard](../guides/dashboard.md) · [Troubleshoot SweetAlert2](../guides/troubleshooting.md#sweetalert2)
+[Playground](../playground/index.md?package=sweetalert2) · [API reference](../api/sweetalert2.md) · [Use this helper in a dashboard](../guides/dashboard.md) · [Troubleshoot SweetAlert2](../guides/troubleshooting.md#sweetalert2)
 
 ## Features
 - **Fluent Builder API:** Easily chain methods to configure alerts with minimal code.

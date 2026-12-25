@@ -1,0 +1,11 @@
+@using RazorKit
+
+<label for="department">Department</label>
+<select id="department"><option>Office</option><option>Travel</option><option>Home</option></select>
+<label for="item">Product</label>
+@(Html.TomSelect("item").Placeholder("Choose a product").Render())
+<output id="load-status" aria-live="polite"></output>
+<script>
+    const productsUrl = '@Url.Content("~/products.json")';
+    --8<-- "demos/load-products.js"
+</script>

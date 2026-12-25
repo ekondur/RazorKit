@@ -1,0 +1,11 @@
+<form id="editor">
+    <label>Record <select id="record"><option value="">New product</option></select></label>
+    <label>Product <input id="product" required maxlength="32" pattern="[A-Za-z0-9 ]+" /></label>
+    <label>Group <select id="group"><option>Office</option><option>Travel</option><option>Home</option></select></label>
+    <label>Units <input id="units" type="number" min="0" max="9999" required value="1" /></label>
+    <div class="rk-demo rk-alert">
+        <button id="save" type="submit">Add product</button>
+        <button id="delete" type="button" disabled>Delete</button>
+        <output id="feedback" aria-live="polite"></output>
+    </div>
+</form>

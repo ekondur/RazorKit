@@ -1,0 +1,25 @@
+<div class="rk-lab">
+  <noscript>Enable JavaScript for the interactive preview.</noscript>
+  <div class="rk-switch" role="group" aria-label="Package">
+    <button type="button" data-package="datatables">DataTables</button>
+    <button type="button" data-package="chartjs">Chart.js</button>
+    <button type="button" data-package="sweetalert2">SweetAlert2</button>
+    <button type="button" data-package="tomselect">Tom Select</button>
+  </div>
+  <div class="rk-workbench">
+    <form id="settings">
+      <div class="rk-toolbar"><strong>Settings</strong><button type="reset">Reset</button></div>
+      <div id="options"></div>
+    </form>
+    <section aria-label="Preview">
+      <div class="rk-toolbar"><strong>Live preview</strong><span id="preview-name"></span></div>
+      <div id="preview" class="rk-demo"></div>
+    </section>
+  </div>
+  <div class="rk-toolbar">
+    <strong>Razor · .cshtml</strong>
+    <output id="copy-status" aria-live="polite"></output>
+    <button type="button" id="copy-razor">Copy Razor</button>
+  </div>
+  <pre id="razor-source" tabindex="0" aria-label="Generated Razor code"></pre>
+</div>

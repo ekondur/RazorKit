@@ -221,3 +221,85 @@ body.swal2-shown .swal2-container { z-index: 1000; font-size: 16px; }
 .md-typeset .rk-api li code { background: transparent; overflow-wrap: anywhere; min-width: 0; }
 .rk-api li a:last-child { margin-left: auto; }
 .rk-filter[hidden], .md-typeset .rk-api li[hidden] { display: none; }
+
+/* Playground */
+.rk-lab { font-size: .78rem; }
+.rk-switch, .rk-toolbar, .rk-lab #options label {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  flex-wrap: wrap;
+}
+.rk-switch { margin: 1rem 0; }
+.rk-toolbar, .rk-lab #options label { justify-content: space-between; }
+.rk-switch button, .rk-toolbar button, .rk-lab #options select {
+  padding: .38rem .7rem;
+  border: 1px solid var(--rk-rule);
+  border-radius: .45rem;
+  color: var(--rk-brand);
+  background: var(--rk-surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+.rk-switch button[aria-pressed="true"], .rk-toolbar #copy-razor {
+  background: #5143c2;
+  border-color: transparent;
+  color: white;
+}
+.rk-lab :focus-visible { outline: 2px solid var(--rk-brand); outline-offset: 2px; }
+.rk-workbench {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.rk-workbench > * {
+  background: var(--rk-surface);
+  border: 1px solid var(--rk-rule);
+  border-radius: .7rem;
+  padding: 1rem;
+  min-width: 0;
+}
+.rk-workbench #settings { background: var(--rk-tint); }
+.rk-workbench .rk-toolbar { border-bottom: 1px solid var(--rk-rule); padding-bottom: .6rem; margin-bottom: .8rem; }
+.rk-lab #options label { min-height: 2.2rem; cursor: pointer; }
+.rk-lab #options input { accent-color: #5143c2; width: .9rem; height: .9rem; }
+.rk-lab #preview-name, .rk-lab output { color: var(--rk-muted); }
+.rk-lab #copy-status { margin-left: auto; }
+.md-typeset #razor-source {
+  font: .7rem/1.6 var(--md-code-font-family), monospace;
+  background: #161c34;
+  color: #e3e8ff;
+  overflow: auto;
+  padding: 1rem;
+  border-radius: .55rem;
+  white-space: pre;
+}
+@media (max-width: 48rem) {
+  .rk-workbench { grid-template-columns: minmax(0, 1fr); }
+  .rk-switch { display: grid; grid-template-columns: 1fr 1fr; }
+  .rk-switch button { padding-inline: .2rem; }
+  .rk-workbench > * { padding: .7rem; }
+}
+.rk-dashboard #editor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .6rem;
+  border-bottom: 1px solid var(--rk-rule);
+  margin-bottom: .9rem;
+}
+.rk-dashboard #editor .rk-alert { grid-column: 1 / -1; padding-block: .4rem .8rem; }
+.rk-dashboard #editor :is(input, select) {
+  display: block;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .45rem;
+  background: var(--rk-surface);
+  color: inherit;
+  border: 1px solid var(--rk-muted);
+  border-radius: .4rem;
+  font-size: 16px;
+}
+.rk-dashboard #editor button:disabled { opacity: .5; cursor: default; }
+.rk-lab #preview > .rk-select { min-height: 14rem; }
+.rk-lab #preview .ts-dropdown-content { max-height: 9rem; }
