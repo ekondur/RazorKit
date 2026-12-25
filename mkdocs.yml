@@ -8,6 +8,7 @@ edit_uri: edit/main/docs/
 hooks:
     - tools/docs/dependencies.py
     - tools/docs/reference.py
+    - tools/docs/releases.py
 theme:
     name: material
     logo: rk-logo-m.png
@@ -166,3 +167,6 @@ nav:
     - Chart.js: api/chartjs.md
     - SweetAlert2: api/sweetalert2.md
     - Tom Select: api/tomselect.md
+  - Releases:
+    - Changelog: releases/index.md
+    - Migration guide: releases/migration.md

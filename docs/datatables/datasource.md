@@ -60,6 +60,8 @@ Pass an object list to render the rows with the table. The last call to `DataSou
 
 ## Server-side requests
 
+[Updated in 2.1.2](../releases/index.md#v2-1-2){ .rk-version-badge }
+
 `ToDataResult` applies explicit filters and column searches together with the global search, then sorts and pages the matches. The global term can match any searchable column. Null strings do not match text searches. An invalid filter value matches no rows.
 
 - Use a nonnegative `Start` and `Length`, or `Length = -1` for all matches. Negative offsets and lengths below -1 throw `ArgumentOutOfRangeException`.

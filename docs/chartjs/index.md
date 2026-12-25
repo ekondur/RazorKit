@@ -58,6 +58,8 @@ It is easy to implement with html helper:
 
 ## Chart defaults in 2.2.1
 
+[Updated in 2.2.1](../releases/index.md#v2-2-1){ .rk-version-badge }
+
 RazorKit infers the root chart type when every dataset uses the same type. Pie, doughnut and polar area charts now use Chart.js defaults for category legends and aspect ratio. Mixed charts keep per-dataset defaults. Use `.Type(ChartType.Bar)` to select root defaults explicitly without changing individual dataset types.
 
 When every dataset specifies the same index axis, RazorKit also uses it for named scales. Set `.Options(o => o.IndexAxis(IndexAxis.Y))` to choose an explicit default.

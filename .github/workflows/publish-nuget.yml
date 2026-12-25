@@ -84,3 +84,22 @@ jobs:
               --api-key $env:NUGET_API_KEY --skip-duplicate
             if ($LASTEXITCODE -ne 0) { throw "Publishing failed: $($package.Name)" }
           }
+
+  release-notes:
+    needs: publish
+    if: "!contains(github.ref_name, '-')"
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Generate Markdown for the GitHub release
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: python3 tools/docs/releases.py "$RELEASE_TAG" release.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-notes-${{ github.ref_name }}
+          path: release.md
+          if-no-files-found: error
