@@ -12,7 +12,7 @@ Sort any column, search for Office or move to the next page. The table uses six 
 
 <!-- demo:table -->
 
-[Use this helper in a dashboard](../guides/dashboard.md) · [Troubleshoot DataTables](../guides/troubleshooting.md#datatables)
+[API reference](../api/datatables.md) · [Use this helper in a dashboard](../guides/dashboard.md) · [Troubleshoot DataTables](../guides/troubleshooting.md#datatables)
 
 ## Features
 - **Fluent API:** Create tables using an intuitive builder pattern.

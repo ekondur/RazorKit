@@ -7,6 +7,7 @@ repo_url: https://github.com/ekondur/RazorKit
 edit_uri: edit/main/docs/
 hooks:
     - tools/docs/dependencies.py
+    - tools/docs/reference.py
 theme:
     name: material
     logo: rk-logo-m.png
@@ -153,3 +154,9 @@ nav:
     - Configuration: tomselect/configuration.md
     - Remote data: tomselect/remote-data.md
     - Plugins and templates: tomselect/plugins.md
+  - API reference:
+    - Overview: api/index.md
+    - DataTables: api/datatables.md
+    - Chart.js: api/chartjs.md
+    - SweetAlert2: api/sweetalert2.md
+    - Tom Select: api/tomselect.md
