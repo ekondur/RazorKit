@@ -122,6 +122,8 @@ Search and select up to four languages.
 
 ## Compatibility
 
+[Changelog](releases/index.md) · [Migration guide](releases/migration.md)
+
 RazorKit **{{version:razorkit}}** supports MVC 5 on .NET Framework 4.8 and ASP.NET Core MVC on .NET 8 and .NET 10. The table lists the browser libraries used by the [sample app](https://github.com/ekondur/RazorKit/tree/main/test/Web). Load the scripts and styles separately from the NuGet packages.
 
 | NuGet package | Tested JavaScript dependencies | Setup |

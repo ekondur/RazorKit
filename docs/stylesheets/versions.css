@@ -1,0 +1,20 @@
+.md-header #rk-version {
+  flex: none;
+  margin-inline: .25rem;
+  padding: .22rem .35rem;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+  background-color: transparent;
+  cursor: pointer;
+  font-size: .68rem;
+}
+.md-header #rk-version option { background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.md-header #rk-version:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.md-typeset .rk-archive {
+  padding: .6rem .8rem;
+  margin-bottom: 1rem;
+  border-inline-start: .2rem solid #e79d32;
+  background-color: #e79d321a;
+  font-size: .75rem;
+}

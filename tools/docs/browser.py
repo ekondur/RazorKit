@@ -140,6 +140,26 @@ def availability(page):
     expect(page.locator("#availability")).to_have_text("Maple is available.")
 
 
+def versions(page):
+    page.goto(BASE + "datatables/")
+    selector = page.get_by_role("combobox", name="Documentation version")
+    expect(selector).to_be_visible()
+    for version in ("2.1.2", "2.2.0", "2.2.1"):
+        selector.select_option(label=version)
+        page.wait_for_url(BASE + version + "/datatables/")
+        expect(page.locator(".rk-archive")).to_contain_text(version)
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    page.locator(".rk-archive a").click()
+    page.wait_for_url(BASE + "datatables/")
+    page.goto(BASE + "playground/")
+    selector.select_option(label="2.1.2")
+    page.wait_for_url(BASE + "2.1.2/")
+    selector.select_option(label="Current")
+    page.wait_for_url(BASE)
+    page.goto(BASE + "releases/")
+    expect(page.locator("#v2-2-1")).to_be_visible()
+
+
 def check(root):
     errors = []
     with sync_playwright() as playwright:
@@ -186,6 +206,9 @@ def check(root):
         page.goto(BASE + "recipes/remote/")
         dependent(page)
         availability(page)
+        if (root / "versions.json").exists():
+            versions(page)
+            print("Chromium passed version navigation and missing-page fallback checks.")
         browser.close()
     if errors:
         raise RuntimeError("\n".join(errors))

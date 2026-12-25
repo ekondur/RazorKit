@@ -46,3 +46,25 @@ Edit the page introductions under `docs/api`. Method lists are generated on each
 The `<!-- playground -->` marker loads the four local browser libraries, `includes/demos/playground.html` and `docs/javascripts/playground.js`. Package links accept `?package=datatables`, `chartjs`, `sweetalert2` or `tomselect`. Each renderer returns the Razor snippet for the options it previews. Keep values restricted to the configured choices, destroy the previous widget on redraw and use text content for generated code.
 
 The stock editor extends the dashboard via nested snippets. The remote recipes read `docs/recipes/products.json` from the built site. The server-side example needs an ASP.NET Core MVC app. The browser checks exercise the generated site, not the MVC server.
+
+## Versioned GitHub Pages build
+
+The ordinary MkDocs build serves the current guides at their existing paths. To reproduce the Pages artifact, use a full Git checkout with release tags and an activated Python 3.12 environment. Run these steps from the repository root after installing the dependencies above.
+
+```sh
+git fetch origin --tags
+python -m mkdocs build --strict
+python tools/docs/versions.py
+python tools/docs/check.py
+python tools/docs/browser.py
+```
+
+The packaging step rebuilds stable `vX.Y.Z` tags reachable from HEAD starting at `v2.1.2`, the first release with a shared version in `Directory.Build.props`. It runs mike in a temporary Git repository, reads its `versions.json` and adds the selector to the generated pages. It never pushes an archive branch. Use a clean MkDocs build before each packaging run. The selector preserves the page path when possible and falls back to the selected version's home page. Archived content reflects the tagged sources, so features introduced by later documentation updates may be absent.
+
+## Prepare a release
+
+1. Update the shared package version and add `release-notes/X.Y.Z.md` before the stable tag. Start with level-three headings and include upgrade checks. Use absolute URLs so links work in both GitHub and the documentation. Add migration instructions to `docs/releases/migration.md`.
+2. The changelog hook reads stable tags and their notes. When a file is absent, it generates a list of commits since the preceding stable tag. The first comparison starts at `v2.1.1`. To inspect an existing release locally, run `python tools/docs/releases.py v2.2.1 /tmp/release.md`.
+3. After publishing a stable tag, the NuGet workflow uploads `release.md` as a workflow artifact for use in a GitHub release. GitHub release creation remains a separate step. A successful NuGet workflow triggers a fresh Pages build from the default branch. Prereleases have no archive entry or notes artifact.
+
+The archive is tag-based. A tag remains eligible for later builds while reachable, even if its original package publication failed. Check the NuGet workflow before announcing a release.

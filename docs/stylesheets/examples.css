@@ -303,3 +303,13 @@ body.swal2-shown .swal2-container { z-index: 1000; font-size: 16px; }
 .rk-dashboard #editor button:disabled { opacity: .5; cursor: default; }
 .rk-lab #preview > .rk-select { min-height: 14rem; }
 .rk-lab #preview .ts-dropdown-content { max-height: 9rem; }
+.md-typeset a.rk-version-badge {
+  display: inline-block;
+  padding: .15rem .55rem;
+  border: 1px solid var(--rk-rule);
+  color: var(--rk-brand);
+  background: var(--rk-tint);
+  border-radius: 1rem;
+  font-size: .68rem;
+  font-weight: 600;
+}
