@@ -6,53 +6,11 @@ icon: material/chart-line-stacked
 	A radar chart is a way of showing multiple data points and the variation between them.
 	They are often useful for comparing the points of two or more different data sets.
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- chartjs-runtime -->
+
 <canvas id="canvasId"></canvas>
 <script>
-new Chart(document.getElementById('canvasId'),
-    {
-	  "data": {
-		"labels": [
-		  "Eating",
-		  "Drinking",
-		  "Sleeping",
-		  "Designing",
-		  "Coding",
-		  "Cycling",
-		  "Running"
-		],
-		"datasets": [
-		  {
-			"data": [
-			  65.0,
-			  59.0,
-			  90.0,
-			  81.0,
-			  56.0,
-			  55.0,
-			  40.0
-			],
-			"fill": true,
-			"label": "My First Dataset",
-			"type": "radar"
-		  },
-		  {
-			"data": [
-			  28.0,
-			  48.0,
-			  40.0,
-			  19.0,
-			  96.0,
-			  27.0,
-			  100.0
-			],
-			"fill": true,
-			"label": "My Second Dataset",
-			"type": "radar"
-		  }
-		]
-	  }
-	});
+--8<-- "charts/radar.js"
 </script>
 
 === "helper"
@@ -76,50 +34,7 @@ new Chart(document.getElementById('canvasId'),
 	```
 === "js output"
 	```js linenums="1"
-	new Chart(document.getElementById('canvasId'),
-    {
-	  "data": {
-		"labels": [
-		  "Eating",
-		  "Drinking",
-		  "Sleeping",
-		  "Designing",
-		  "Coding",
-		  "Cycling",
-		  "Running"
-		],
-		"datasets": [
-		  {
-			"data": [
-			  65.0,
-			  59.0,
-			  90.0,
-			  81.0,
-			  56.0,
-			  55.0,
-			  40.0
-			],
-			"fill": true,
-			"label": "My First Dataset",
-			"type": "radar"
-		  },
-		  {
-			"data": [
-			  28.0,
-			  48.0,
-			  40.0,
-			  19.0,
-			  96.0,
-			  27.0,
-			  100.0
-			],
-			"fill": true,
-			"label": "My Second Dataset",
-			"type": "radar"
-		  }
-		]
-	  }
-	});
+	--8<-- "charts/radar.js"
 	```
 
 ## Common Dataset Options

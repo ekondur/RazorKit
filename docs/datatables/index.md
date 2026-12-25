@@ -25,12 +25,27 @@ Or via the NuGet Package Manager:
 PM> Install-Package RazorKit.DataTables
 ```
 
-Add needed script and style links to layout: [Configuration:](https://datatables.net/download/index)
+Load jQuery before DataTables and both scripts before calling `Render()`. If your layout already includes jQuery, use that instance. Loading it twice can remove the registered DataTables plugin.
 
 ```html
-<link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
-<script src="//cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/{{version:datatables}}/css/dataTables.dataTables.min.css" />
+<script src="https://code.jquery.com/jquery-{{version:jquery}}.min.js"></script>
+<script src="https://cdn.datatables.net/{{version:datatables}}/js/dataTables.min.js"></script>
 ```
+
+### Optional dependencies
+
+Use the [DataTables download builder](https://datatables.net/download/) to select matching CSS and JavaScript files. Load each extension after DataTables and before the table script.
+
+| Feature | Additional files |
+| --- | --- |
+| [Export buttons](extensions/buttons.md) | Buttons core, HTML5 export module for CSV, Excel and PDF, print module for printing |
+| Excel and PDF | Load JSZip for Excel and pdfmake with its font bundle for PDF before the HTML5 export module |
+| [Responsive](extensions/responsive.md), [FixedHeader](extensions/fixedheader.md), [ColReorder](extensions/colreorder.md) | Include the matching extension scripts and styles |
+| [Date display formats](columns.md#displayformat) | Moment.js |
+| [Tom Select filters](filters.md#razorkittomselect) | [Tom Select assets](../tomselect/index.md#installation) and a select rendered before the table |
+
+See the [sample layout](https://github.com/ekondur/RazorKit/blob/main/test/Web/Views/Shared/_Layout.cshtml) for a local setup.
 
 ## Usage
 It is easy to implement with html helper:

@@ -5,6 +5,9 @@ icon: material/cloud-download-outline
 # Remote data
 
 ```cshtml
+@using RazorKit
+@using RazorKit.TomSelect
+
 @(Html.TomSelectFor(m => m.PersonId)
     .ValueField("id").LabelField("name").SearchField("name")
     .Options(Model.SelectedPeople)
@@ -21,7 +24,12 @@ The GET endpoint receives `q` and returns `{ "results": [{ "id": "42", "name": "
 
 Provide initial selected records in `Options` so their labels appear before searching. If an initial selection has no matching option, the helper renders the value as a fallback label. Option names/casing must match the configured value and label fields.
 
+The [sample controller](https://github.com/ekondur/RazorKit/blob/main/test/Web/Controllers/TomSelectController.cs) includes GET, POST and paged search actions. Adapt the action and controller names to your routes.
+
 ## Request options
+
+Import `@using RazorKit.TomSelect` for `JavaScript`. The example assumes that the view has already obtained an antiforgery token.
+
 
 ```csharp
 .DataSource(ds => ds

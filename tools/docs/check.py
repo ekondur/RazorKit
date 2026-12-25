@@ -1,0 +1,81 @@
+"""Check generated local links, fragments and the inline scripts of chart demos."""
+from html.parser import HTMLParser
+from pathlib import Path
+import subprocess
+import sys
+from urllib.parse import unquote, urljoin, urlsplit
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.links = []
+        self.ids = set()
+        self.scripts = []
+        self.canvases = 0
+        self.inline = False
+        html = path.read_text(encoding="utf-8")
+        if "{{version:" in html:
+            raise ValueError(f"Unresolved version in {path}")
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        if tag == "a" and "href" in attrs:
+            self.links.append(attrs["href"])
+        if tag == "canvas":
+            self.canvases += 1
+        if tag == "script":
+            self.inline = "src" not in attrs
+            if not self.inline:
+                self.links.append(attrs["src"])
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.inline = False
+
+    def handle_data(self, data):
+        if self.inline and "new Chart(" in data:
+            self.scripts.append(data)
+
+
+def check(root):
+    pages = {}
+    for path in root.rglob("index.html"):
+        url = "/" + path.relative_to(root).as_posix().removesuffix("index.html")
+        pages[url] = Page(path)
+
+    errors = []
+    charts = 0
+    for url, page in pages.items():
+        for link in page.links:
+            dest = urlsplit(urljoin(url, link))
+            if dest.scheme or dest.netloc:
+                continue
+            target = unquote(dest.path)
+            if target in pages:
+                if dest.fragment and unquote(dest.fragment) not in pages[target].ids:
+                    errors.append(f"{url} missing anchor {link}")
+            elif not (root / target.lstrip("/")).is_file():
+                errors.append(f"{url} missing file {link}")
+
+        charts += page.canvases
+        if sum(s.count("new Chart(") for s in page.scripts) != page.canvases:
+            errors.append(f"{url} expected one initializer per chart")
+        for script in page.scripts:
+            result = subprocess.run(["node", "--check"], input=script, text=True, capture_output=True)
+            if result.returncode:
+                errors.append(f"{url} {result.stderr}")
+
+    if not pages or not charts:
+        errors.append("Expected documentation pages and chart demos")
+    if errors:
+        raise SystemExit("\n".join(sorted(set(errors))))
+    print(f"Checked local links and anchors on {len(pages)} pages and {charts} chart initializers.")
+
+
+if __name__ == "__main__":
+    check(Path(sys.argv[1] if len(sys.argv) > 1 else "site"))

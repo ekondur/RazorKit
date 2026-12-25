@@ -5,11 +5,11 @@ icon: material/code-json
 ## Chart
 The Chart method is typically invoked through the ```@Html``` helper in an MVC Razor view. It initializes the Chart control and allows you to configure its options, datasets, plugins, and other features using a fluent API.
 ```csharp
-@(Html.Chart("canvasId"))
+@(Html.Chart("canvasId").Render())
 ```
 Chart method produces script and canvas. It is possible to render only script.
 ```csharp
-@(Html.Chart("canvasId", useCanvas: false))
+@(Html.Chart("canvasId", useCanvas: false).Render())
 ```
 
 ## Labels

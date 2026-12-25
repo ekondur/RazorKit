@@ -4,6 +4,9 @@ site_author: Emrah KONDUR
 site_description: RazorKit is a collection of lightweight, fluent-style Razor HTML helpers that make it easy for developers to integrate popular JavaScript libraries into their ASP.NET applications. With RazorKit, you can quickly implement features from libraries like Chart.js and DataTables, without the hassle of writing complex JavaScript or HTML code manually.
 repo_name: ekondur/RazorKit
 repo_url: https://github.com/ekondur/RazorKit
+edit_uri: edit/main/docs/
+hooks:
+    - tools/docs/dependencies.py
 theme:
     name: material
     logo: rk-logo-m.png
@@ -24,6 +27,14 @@ theme:
         - content.code.select
         - content.code.annotate
         - content.tooltips
+        - content.action.edit
+        - content.action.view
+        - navigation.path
+        - navigation.top
+        - navigation.tracking
+        - navigation.tabs.sticky
+        - toc.follow
+        - search.highlight
         - navigation.footer
         - navigation.indexes
         - navigation.sections
@@ -38,12 +49,13 @@ markdown_extensions:
         line_spans: __span
         pygments_lang_class: true
     - pymdownx.inlinehilite
-    - pymdownx.snippets
+    - pymdownx.snippets:
+        base_path: [includes]
+        check_paths: true
     - pymdownx.superfences
     - attr_list
     - pymdownx.tabbed:
         alternate_style: true
-    - attr_list
     - md_in_html
     - pymdownx.emoji:
         emoji_index: !!python/name:material.extensions.emoji.twemoji
@@ -51,6 +63,12 @@ markdown_extensions:
     - toc:
         permalink: true
 extra:
+  libraries:
+    jquery: "3.6.0"
+    datatables: "2.1.8"
+    chartjs: "4.6.4"
+    sweetalert2: "11.26.3"
+    tomselect: "2.6.2"
   analytics:
     provider: google
     property: G-SNHZZKGMSL

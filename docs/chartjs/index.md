@@ -26,7 +26,7 @@ PM> Install-Package RazorKit.ChartJs
 Add needed script and style links to layout: [Reference:](https://www.chartjs.org/docs/latest/getting-started/installation.html)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@{{version:chartjs}}/dist/chart.umd.min.js"></script>
 ```
 
 ## Usage

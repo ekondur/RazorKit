@@ -83,7 +83,7 @@ CSS classes for animations when showing a popup (fade in).
 CSS classes for animations when hiding a popup (fade out).
 [:octicons-link-external-16:](https://sweetalert2.github.io/#hideClass)
 ```csharp
-.ShowClass(sc => sc
+.HideClass(sc => sc
     .Popup("swal2-hide")
     .Backdrop("swal2-backdrop-hide")
     .Icon("swal2-icon-hide"))
@@ -244,7 +244,7 @@ Set ```keydownListenerCapture``` to ```true``` to fix that behavior. Default ```
 Use this to change the HTML content of the loader.
 [:octicons-link-external-16:](https://sweetalert2.github.io/#loaderHtml)
 ```csharp
-.LoaderHtml("<div class="custom-loader">Loading...</div>")
+.LoaderHtml("<div class='custom-loader'>Loading...</div>")
 ```
 
 ## ShowLoaderOnConfirm
@@ -328,7 +328,7 @@ You can also provide plain object or Map as values that will represented a group
 Finally, you can also provide a Promise that resolves with one of those types.
 [:octicons-link-external-16:](https://sweetalert2.github.io/#inputOptions)
 ```csharp
-.InputOptions(Viewbag.MyOptions)
+.InputOptions(ViewBag.MyOptions)
 ```
 
 ## InputAutoFocus

@@ -77,7 +77,7 @@ This parameter can be used to define the width of a column, and may take any CSS
 Set css class of column.
 [:octicons-link-external-16:](https://datatables.net/reference/option/columns.className)
 ```csharp
-.Class("text-danger")
+.ClassName("text-danger")
 ```
 
 ## DefaultContent

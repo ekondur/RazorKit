@@ -1,10 +1,14 @@
 ---
 icon: material/filter-outline
+search:
+  boost: 2
 ---
 
 # Filters
 
 ## Interactive column filters
+
+See the [ColumnFilters example](https://github.com/ekondur/RazorKit/blob/main/test/Web/Views/DataTables/ColumnFilters.cshtml) for local and server-side tables.
 
 Starting in 2.2.0, call `Filter` after `Field` to add a control above a DataTables 2 table. The controls are scoped to that table. You can use the same column configuration with local objects and server-side processing.
 
