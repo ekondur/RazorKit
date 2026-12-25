@@ -4,7 +4,8 @@
     {
         public object Data { get; set; }
         public string Label { get; set; }
-        public string Type { get; set; }
+        public ChartType Type { get; set; }
+        public IndexAxis? IndexAxis { get; set; }
         public object BackgroundColor { get; set; }
         public object BorderColor { get; set; }
         public int? BorderWidth { get; set; }

@@ -14,6 +14,7 @@ On Windows with the .NET 10 SDK, .NET 8 runtime and .NET Framework 4.8:
 
 ```powershell
 dotnet test test/TomSelect.UnitTests -p:GeneratePackageOnBuild=false
+dotnet test test/ChartJs.UnitTests -p:GeneratePackageOnBuild=false
 dotnet test test/DataTables.UnitTests -p:GeneratePackageOnBuild=false
 ```
 

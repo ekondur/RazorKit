@@ -4,6 +4,36 @@ using System.Runtime.Serialization;
 
 namespace RazorKit
 {
+    /// <summary>Chart.js chart types for root defaults and datasets.</summary>
+    [JsonConverter(typeof(StringEnumConverter))]
+    public enum ChartType
+    {
+        /// <summary>Line chart.</summary>
+        [EnumMember(Value = "line")]
+        Line,
+        /// <summary>Radar chart.</summary>
+        [EnumMember(Value = "radar")]
+        Radar,
+        /// <summary>Bar chart.</summary>
+        [EnumMember(Value = "bar")]
+        Bar,
+        /// <summary>Bubble chart.</summary>
+        [EnumMember(Value = "bubble")]
+        Bubble,
+        /// <summary>Doughnut chart.</summary>
+        [EnumMember(Value = "doughnut")]
+        Doughnut,
+        /// <summary>Pie chart.</summary>
+        [EnumMember(Value = "pie")]
+        Pie,
+        /// <summary>PolarArea chart.</summary>
+        [EnumMember(Value = "polarArea")]
+        PolarArea,
+        /// <summary>Scatter chart.</summary>
+        [EnumMember(Value = "scatter")]
+        Scatter,
+    }
+
     /// <summary>
     /// There are three possible values for this property: "round", "bevel", and "miter". 
     /// The default is "miter".
@@ -333,19 +363,26 @@ namespace RazorKit
     /// <summary>
     /// Mode
     /// </summary>
+    [JsonConverter(typeof(StringEnumConverter))]
     public enum InteractionMode
     {
         /// <summary>Selects elements that intersect the pointer.</summary>
+        [EnumMember(Value = "point")]
         Point,
         /// <summary>Finds the element nearest the pointer.</summary>
+        [EnumMember(Value = "nearest")]
         Nearest,
         /// <summary>Selects elements at the same data index.</summary>
+        [EnumMember(Value = "index")]
         Index,
         /// <summary>Selects elements from the same dataset.</summary>
+        [EnumMember(Value = "dataset")]
         Dataset,
         /// <summary>Selects elements that intersect the pointer along the x-axis.</summary>
+        [EnumMember(Value = "x")]
         X,
         /// <summary>Selects elements that intersect the pointer along the y-axis.</summary>
+        [EnumMember(Value = "y")]
         Y
     }
 
@@ -555,11 +592,13 @@ namespace RazorKit
         /// <summary>
         /// x axis
         /// </summary>
+        [EnumMember(Value = "x")]
         X,
 
         /// <summary>
         /// y axis
         /// </summary>
+        [EnumMember(Value = "y")]
         Y
     }
 
@@ -591,6 +630,7 @@ namespace RazorKit
     /// <summary>
     /// The tick alignment along the axis.
     /// </summary>
+    [JsonConverter(typeof(StringEnumConverter))]
     public enum TicksAlign
     {
         /// <summary>Aligns the label to the start of the tick.</summary>
@@ -613,6 +653,7 @@ namespace RazorKit
     /// <summary>
     /// The tick alignment perpendicular to the axis.
     /// </summary>
+    [JsonConverter(typeof(StringEnumConverter))]
     public enum TicksCrossAlign
     {
         /// <summary>Places tick labels nearest the axis.</summary>

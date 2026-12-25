@@ -67,7 +67,7 @@ namespace RazorKit.ChartJs.Builders
         /// <returns></returns>
         public TooltipBuilder Position(TooltipPosition position)
         {
-            _toolTip.Position = position.ToString().ToLower();
+            _toolTip.Position = position.ToString().ToLowerInvariant();
             return this;
         }
 
@@ -124,7 +124,7 @@ namespace RazorKit.ChartJs.Builders
         /// <returns></returns>
         public TooltipBuilder BackgroundColor(string color)
         {
-            _toolTip.BorderColor = color;
+            _toolTip.BackgroundColor = color;
             return this;
         }
 

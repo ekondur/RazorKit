@@ -17,7 +17,6 @@ namespace RazorKit.ChartJs.Models
         public double? CategoryPercentage { get; set; }
         public bool? Grouped { get; set; }
         public int? HoverBorderRadius { get; set; }
-        public IndexAxis? IndexAxis { get; set; }
         public int? Order { get; set; }
         public object PointStyle { get; set; }
         public bool? SkipNull { get; set; }
