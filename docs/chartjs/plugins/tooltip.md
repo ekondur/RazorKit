@@ -1,4 +1,5 @@
 ---
+description: Customize Chart.js tooltip content, interaction modes, colors and external rendering with RazorKit.
 icon: material/menu-right
 ---
 

@@ -1,4 +1,5 @@
 ---
+description: Configure DataTables ordering, paging, searching and server-side processing with fluent C# options.
 icon: material/code-json
 ---
 

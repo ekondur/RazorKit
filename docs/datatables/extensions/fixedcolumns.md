@@ -1,4 +1,5 @@
 ---
+description: Keep selected columns in view when scrolling horizontally with the DataTables FixedColumns extension.
 icon: material/menu-right
 ---
 

@@ -1,4 +1,5 @@
 ---
+description: Bind local rows or an Ajax endpoint to DataTables and apply server-side filtering, ordering and paging with ToDataResult.
 icon: material/database-cog
 ---
 

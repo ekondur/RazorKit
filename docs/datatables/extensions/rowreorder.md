@@ -1,4 +1,5 @@
 ---
+description: Enable drag-and-drop row ordering with DataTables RowReorder and configure the data source and drag handle.
 icon: material/menu-right
 ---
 

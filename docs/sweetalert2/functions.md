@@ -1,4 +1,5 @@
 ---
+description: Validate SweetAlert2 input, run asynchronous confirmation logic and handle popup lifecycle events with JavaScript callbacks.
 icon: material/function
 ---
 

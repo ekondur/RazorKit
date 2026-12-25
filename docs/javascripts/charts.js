@@ -11,7 +11,7 @@
     Chart.register({
         id: "razorkitPreview",
         beforeInit(chart) {
-            if (motion.matches) chart.options.animation = false;
+            if (motion.matches || chart.canvas.closest(".rk-home")) chart.options.animation = false;
         },
         afterInit(chart) {
             const canvas = chart.canvas;

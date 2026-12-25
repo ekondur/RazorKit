@@ -1,4 +1,5 @@
 ---
+description: Build bar charts with RazorKit.ChartJs. Preview a dataset and configure bar width, spacing, borders and grouping.
 icon: material/chart-bar
 ---
 

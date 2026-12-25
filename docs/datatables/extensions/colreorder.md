@@ -1,4 +1,5 @@
 ---
+description: Allow users to reorder DataTables columns and configure the initial column order with ColReorder.
 icon: material/menu-right
 ---
 

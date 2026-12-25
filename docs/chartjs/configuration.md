@@ -1,4 +1,5 @@
 ---
+description: Create a Chart.js canvas in Razor, assign labels and datasets, and configure responsive resizing and aspect ratio.
 icon: material/code-json
 ---
 

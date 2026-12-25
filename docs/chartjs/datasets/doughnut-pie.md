@@ -1,4 +1,5 @@
 ---
+description: Compare interactive doughnut and pie charts and set arc colors, borders and spacing with the Chart.js Razor helper.
 icon: material/chart-pie
 ---
 

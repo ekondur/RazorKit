@@ -1,4 +1,5 @@
 ---
+description: Keep table headings or footers visible while scrolling and adjust offsets with DataTables FixedHeader.
 icon: material/menu-right
 ---
 

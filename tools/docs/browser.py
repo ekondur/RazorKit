@@ -72,6 +72,7 @@ def playground(page):
     page.goto(BASE + "playground/")
     code = page.locator("#razor-source")
     expect(page.locator("#stock tbody tr")).to_have_count(3)
+    assert page.evaluate("!window.Chart && !window.Swal && !window.TomSelect")
     page.select_option('[name="pageLength"]', "5")
     expect(page.locator("#stock tbody tr")).to_have_count(5)
     expect(code).to_contain_text(".PageLength(5)")
@@ -184,6 +185,10 @@ def check(root):
         expect(page.locator("body")).to_have_attribute("data-md-color-scheme", "slate")
         page.wait_for_function(f"previous => {ticks} !== previous", arg=light)
 
+        search = page.locator('[data-md-component="search-query"]')
+        search.click()
+        search.press_sequentially("ColumnFilters", delay=40)
+        page.locator('.md-search-result__link[href*="datatables/filters/"]').first.wait_for()
         page.set_viewport_size({"width": 360, "height": 800})
         for path in ("datatables", "chartjs", "tomselect", "sweetalert2", "guides/dashboard"):
             page.goto(BASE + path + "/")

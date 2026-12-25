@@ -1,4 +1,5 @@
 ---
+description: Enable the DataTables AutoFill extension and choose which columns users can fill by dragging.
 icon: material/menu-right
 ---
 

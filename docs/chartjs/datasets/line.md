@@ -1,4 +1,5 @@
 ---
+description: Plot trends with a Chart.js line dataset in an MVC view. Configure points, curves, fill and line styles.
 icon: material/chart-line
 ---
 

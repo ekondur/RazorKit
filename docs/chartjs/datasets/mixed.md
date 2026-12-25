@@ -1,4 +1,5 @@
 ---
+description: Combine bar and line datasets in a single Chart.js visualization using RazorKit and inspect the generated JavaScript.
 icon: material/chart-box-multiple
 ---
 

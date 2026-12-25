@@ -1,4 +1,5 @@
 ---
+description: Build text, range, enum and Tom Select column filters for DataTables and combine them with static query filters.
 icon: material/filter-outline
 search:
   boost: 2

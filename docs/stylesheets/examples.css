@@ -313,3 +313,26 @@ body.swal2-shown .swal2-container { z-index: 1000; font-size: 16px; }
   font-size: .68rem;
   font-weight: 600;
 }
+
+/* Keep navigation, inline links and code readable in both Material palettes. */
+.md-tabs .md-tabs__link { opacity: .92; }
+.md-tabs .md-tabs__item--active .md-tabs__link {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+.md-footer-meta .md-copyright { color: #bfc4d0; }
+.md-typeset :is(p, li, td) a:not(.md-button, .headerlink) {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+[data-md-color-scheme="default"] .md-typeset .highlight :is(.na, .linenos a, .linenos, .c, .c1, .cm) { color: #585e70; }
+[data-md-color-scheme="slate"] .md-typeset .highlight :is(.na, .linenos a, .linenos, .c, .c1, .cm) { color: #bcc2d6; }
+[data-md-color-scheme="slate"] .md-typeset .highlight {
+  --md-code-hl-number-color: #ff9083;
+  --md-code-hl-special-color: #ff9083;
+  --md-code-hl-function-color: #b5a9ff;
+}
+[data-md-color-scheme="slate"] .md-typeset .highlight .nb { color: #b5a9ff; }
+.rk-lab #options { min-height: 9rem; }
+.rk-lab #preview { min-height: 11rem; }

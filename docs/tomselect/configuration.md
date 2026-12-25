@@ -1,4 +1,5 @@
 ---
+description: Configure Tom Select search weights, sorting, option groups, item creation and event callbacks in C#.
 icon: material/code-json
 ---
 

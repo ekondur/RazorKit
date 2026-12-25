@@ -1,4 +1,5 @@
 ---
+description: Customize Chart.js line elements in Razor, including stroke width, dash patterns, fill and interpolation.
 icon: material/menu-right
 ---
 

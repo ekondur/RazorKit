@@ -1,4 +1,5 @@
 ---
+description: Configure font family, size, weight, style and line height for Chart.js labels in Razor views.
 icon: material/menu-right
 ---
 

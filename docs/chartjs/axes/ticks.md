@@ -1,4 +1,5 @@
 ---
+description: Control Chart.js tick density, rotation, padding and alignment for readable axis labels in Razor views.
 icon: material/menu-right
 ---
 

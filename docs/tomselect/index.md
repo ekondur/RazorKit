@@ -1,4 +1,7 @@
 ---
+search:
+  boost: 1.5
+description: Install RazorKit.TomSelect and create searchable, model-bound or standalone select controls in MVC views.
 icon: material/form-dropdown
 ---
 

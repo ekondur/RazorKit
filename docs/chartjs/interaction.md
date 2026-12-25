@@ -1,4 +1,5 @@
 ---
+description: Choose how Chart.js finds active points during hover and tooltip interactions using mode, axis and intersection settings.
 icon: material/menu-right
 ---
 

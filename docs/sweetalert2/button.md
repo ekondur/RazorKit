@@ -1,4 +1,5 @@
 ---
+description: Customize SweetAlert2 confirm, deny and cancel buttons, including labels, focus order and visual styling.
 icon: material/button-pointer
 ---
 

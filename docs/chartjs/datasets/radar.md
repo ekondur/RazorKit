@@ -1,4 +1,5 @@
 ---
+description: Compare multiple measures on radial axes with a Chart.js radar chart. Customize the dataset and point styles in Razor.
 icon: material/chart-line-stacked
 ---
 

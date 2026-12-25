@@ -1,4 +1,5 @@
 ---
+description: Configure DataTables Buttons for column visibility, printing and data exports from ASP.NET MVC.
 icon: material/menu-right
 ---
 

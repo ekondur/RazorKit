@@ -1,4 +1,7 @@
 ---
+search:
+  boost: 1.5
+description: Install RazorKit.DataTables, load the required scripts and try sorting, searching and paging local rows in ASP.NET MVC.
 icon: material/table-large
 ---
 

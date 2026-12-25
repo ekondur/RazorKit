@@ -1,4 +1,5 @@
 ---
+description: Connect Chart.js scale callbacks to JavaScript functions before and after updates, sizing and tick generation.
 icon: material/menu-right
 ---
 

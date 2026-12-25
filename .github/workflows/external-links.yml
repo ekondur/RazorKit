@@ -1,0 +1,37 @@
+name: External documentation links
+
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-docs.txt
+      - run: python -m pip install -r requirements-docs.txt
+      - run: python -m mkdocs build --strict
+      - name: Check external HTTP links in current guides
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: >-
+            --no-progress --exclude-all-private --scheme https --scheme http
+            --max-concurrency 6 --timeout 15 --max-retries 2
+            --exclude '^https://ekondur.github.io/RazorKit/'
+            --exclude '^https://github.com/ekondur/RazorKit/(edit|blob)/main/'
+            'site/**/index.html'
+          fail: true
+          jobSummary: true

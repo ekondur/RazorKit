@@ -1,4 +1,5 @@
 ---
+description: Enable the Chart.js Colors plugin and decide when it should override existing dataset colors.
 icon: material/menu-right
 ---
 

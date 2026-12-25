@@ -1,4 +1,7 @@
 ---
+search:
+  boost: 1.5
+description: Install RazorKit.SweetAlert2 and try confirmation dialogs, toast notifications and validated inputs in a Razor view.
 icon: material/message-alert-outline
 ---
 

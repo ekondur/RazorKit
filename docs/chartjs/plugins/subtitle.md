@@ -1,4 +1,5 @@
 ---
+description: Add a Chart.js subtitle with custom text, alignment, spacing and font settings in ASP.NET MVC.
 icon: material/menu-right
 ---
 

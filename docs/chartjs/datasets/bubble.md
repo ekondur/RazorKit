@@ -1,4 +1,5 @@
 ---
+description: Plot three-dimensional data as a bubble chart using x and y coordinates and a radius for each point.
 icon: material/chart-bubble
 ---
 

@@ -1,4 +1,5 @@
 ---
+description: Pass x and y coordinates to Chart.js scatter datasets and preview the result alongside Razor and JavaScript code.
 icon: material/chart-scatter-plot
 ---
 

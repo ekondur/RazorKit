@@ -1,4 +1,5 @@
 ---
+description: Add a DataTables row action with a click handler, icon, text and button styling in a Razor view.
 icon: material/cursor-default-click-outline
 ---
 

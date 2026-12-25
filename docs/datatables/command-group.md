@@ -1,4 +1,5 @@
 ---
+description: Group DataTables row commands and customize the action menu label, icon, width and button styling.
 icon: material/cursor-default-click
 ---
 

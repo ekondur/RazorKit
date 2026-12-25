@@ -1,4 +1,5 @@
 ---
+description: Choose when Chart.js draws filled areas and how the Filler plugin handles hidden dataset targets.
 icon: material/menu-right
 ---
 
