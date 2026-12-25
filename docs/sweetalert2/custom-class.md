@@ -1,4 +1,5 @@
 ---
+description: Assign CSS classes to individual SweetAlert2 popup elements, including the container, title, icon and actions.
 icon: material/language-css3
 ---
 

@@ -1,4 +1,5 @@
 ---
+description: Position and style the Chart.js legend and control its labels, alignment and dimensions from a Razor view.
 icon: material/menu-right
 ---
 

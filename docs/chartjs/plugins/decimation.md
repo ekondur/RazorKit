@@ -1,4 +1,5 @@
 ---
+description: Reduce the number of points rendered in a Chart.js line chart with decimation algorithms, sample counts and thresholds.
 icon: material/menu-right
 ---
 

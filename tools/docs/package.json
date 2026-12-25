@@ -1,0 +1,8 @@
+{
+  "name": "razorkit-docs-checks",
+  "private": true,
+  "devDependencies": {
+    "@lhci/cli": "0.18.0",
+    "axe-core": "4.14.1"
+  }
+}

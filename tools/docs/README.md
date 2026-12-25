@@ -68,3 +68,19 @@ The packaging step rebuilds stable `vX.Y.Z` tags reachable from HEAD starting at
 3. After publishing a stable tag, the NuGet workflow uploads `release.md` as a workflow artifact for use in a GitHub release. GitHub release creation remains a separate step. A successful NuGet workflow triggers a fresh Pages build from the default branch. Prereleases have no archive entry or notes artifact.
 
 The archive is tag-based. A tag remains eligible for later builds while reachable, even if its original package publication failed. Check the NuGet workflow before announcing a release.
+
+## SEO, accessibility and performance
+
+Give every new page a distinct English `description` in its front matter. The metadata hook renders a local 1200 × 630 PNG for each current page and writes Open Graph and Twitter metadata. The archive packager adds `noindex,follow` to archived pages. The link checker validates the current titles, descriptions, canonical URLs and image sizes.
+
+After the versioned build, run the browser checks above and the following commands from the repository root with Node.js 24. Lighthouse CI uses a local Chrome installation. Use `CHROME_PATH` for a nonstandard executable location.
+
+```sh
+npm ci --prefix tools/docs --ignore-scripts --no-audit --no-fund
+python tools/docs/accessibility.py
+tools/docs/node_modules/.bin/lhci autorun --config=tools/docs/lighthouserc.cjs
+```
+
+The axe-core scan covers ten representative pages in both themes using WCAG 2.0 and 2.1 A/AA rules. It complements manual keyboard and screen reader reviews. Lighthouse runs three mobile audits each for Home and Playground. Accessibility or SEO scores below 95 fail the check. Performance below 85 produces a warning because runner speed varies. Download the `lighthouse-reports` artifact for details.
+
+The External documentation links workflow uses lychee on the current site every Monday at 05:23 UTC or on manual dispatch. It excludes the site itself and generated GitHub source and edit URLs on main. Its results are independent of the Pages deployment.

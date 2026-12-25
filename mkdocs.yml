@@ -9,8 +9,13 @@ hooks:
     - tools/docs/dependencies.py
     - tools/docs/reference.py
     - tools/docs/releases.py
+    - tools/docs/metadata.py
+plugins:
+    - search:
+        separator: '[\s.()<>/,:#-]+'
 theme:
     name: material
+    font: false
     logo: rk-logo-m.png
     favicon: rk-icon.png
     icon:
@@ -32,6 +37,7 @@ theme:
         - content.action.edit
         - content.action.view
         - navigation.path
+        - navigation.prune
         - navigation.top
         - navigation.tracking
         - navigation.tabs.sticky

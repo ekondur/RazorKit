@@ -1,4 +1,5 @@
 ---
+description: Localize DataTables search labels, empty states, pagination controls and screen reader text from a Razor view.
 icon: material/flag-outline
 ---
 

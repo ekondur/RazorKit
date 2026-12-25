@@ -1,4 +1,7 @@
 ---
+search:
+  boost: 1.5
+description: Install RazorKit.ChartJs, configure Chart.js datasets in C# and preview a responsive sales chart in an MVC view.
 icon: material/chart-line
 ---
 

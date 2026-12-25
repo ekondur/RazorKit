@@ -1,4 +1,5 @@
 ---
+description: Group related DataTables rows by a data field and customize group headers and footers with RowGroup.
 icon: material/menu-right
 ---
 

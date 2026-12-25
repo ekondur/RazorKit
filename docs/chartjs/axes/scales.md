@@ -1,4 +1,5 @@
 ---
+description: Configure linear and cartesian scales in RazorKit.ChartJs. Choose ranges, axis positions and scale identifiers.
 icon: material/menu-right
 ---
 

@@ -1,4 +1,5 @@
 ---
+description: Map model properties to DataTables columns and configure headings, display formats, visibility and sorting.
 icon: material/table-column-plus-before
 ---
 

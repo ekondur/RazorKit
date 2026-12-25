@@ -1,4 +1,5 @@
 ---
+description: Set default bar element colors, border widths and corner radii for Chart.js in ASP.NET MVC.
 icon: material/menu-right
 ---
 

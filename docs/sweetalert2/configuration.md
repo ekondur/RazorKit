@@ -1,4 +1,5 @@
 ---
+description: Create SweetAlert2 dialogs in C# and choose how to render the configuration or open a popup in JavaScript.
 icon: material/code-json
 ---
 

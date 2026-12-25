@@ -1,4 +1,5 @@
 ---
+description: Adapt DataTables to narrow screens by configuring responsive breakpoints and how hidden columns appear in detail rows.
 icon: material/menu-right
 ---
 

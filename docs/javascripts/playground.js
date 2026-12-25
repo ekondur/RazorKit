@@ -4,8 +4,38 @@
     const options = document.querySelector("#options");
     const preview = document.querySelector("#preview");
     const source = document.querySelector("#razor-source");
+    const copy = document.querySelector("#copy-razor");
     const status = document.querySelector("#copy-status");
     const buttons = document.querySelectorAll(".rk-switch button");
+    const assets = JSON.parse(document.currentScript.dataset.assets);
+    const loaded = new Map();
+
+    function load(url) {
+        if (!loaded.has(url)) {
+            const promise = new Promise((resolve, reject) => {
+                const css = url.endsWith(".css");
+                const tag = document.createElement(css ? "link" : "script");
+                tag.onload = resolve;
+                tag.onerror = () => {
+                    loaded.delete(url);
+                    tag.remove();
+                    reject(new Error(url));
+                };
+                if (css) {
+                    tag.rel = "stylesheet";
+                    tag.href = url;
+                } else {
+                    // Preserve dependency order while fetching scripts in parallel.
+                    tag.async = false;
+                    tag.src = url;
+                }
+                document.head.append(tag);
+            });
+            loaded.set(url, promise);
+        }
+        return loaded.get(url);
+    }
+
     const packages = {
         datatables: {
             fields: {pageLength: ["Rows per page", [3, 5, 10]], searching: ["Search", true],
@@ -98,7 +128,7 @@ ${rows.map(([product, stock]) => `        new StockItem { Product = "${product}"
 
     function select({maxItems, create, closeAfterSelect, remove}) {
         const tags = ["Bug", "Design", "Testing", "Documentation"];
-        preview.innerHTML = '<div class="rk-select"><label for="tags">Issue labels</label><select id="tags" multiple></select></div>';
+        preview.innerHTML = '<div class="rk-select"><label for="tags">Issue labels</label><select id="tags" aria-label="Issue labels" multiple></select></div>';
         instance = new TomSelect("#tags", {
             options: tags.map(text => ({value: text, text})), placeholder: "Choose labels",
             maxItems, create, closeAfterSelect, plugins: remove ? ["remove_button"] : []
@@ -125,14 +155,30 @@ ${rows.map(([product, stock]) => `        new StockItem { Product = "${product}"
         source.textContent = "@using RazorKit\n\n" + current.render(values);
     }
 
-    function choose(key) {
+    let generation = 0;
+    async function choose(key, reset = false) {
+        if (!reset && current === packages[key] && options.childElementCount) return;
         current = packages[key];
+        instance?.destroy();
+        instance = null;
+        preview.replaceChildren();
         options.replaceChildren();
         for (const button of buttons) {
             const active = button.dataset.package === key;
             button.setAttribute("aria-pressed", String(active));
             if (active) document.querySelector("#preview-name").textContent = button.textContent;
         }
+        const requested = ++generation;
+        copy.disabled = true;
+        source.textContent = "";
+        status.textContent = "Loading…";
+        try {
+            await Promise.all(assets[key].map(load));
+        } catch {
+            if (requested === generation) status.textContent = "Loading failed. Choose the package again to retry.";
+            return;
+        }
+        if (requested !== generation) return;
         for (const [name, [caption, choices]] of Object.entries(current.fields)) {
             const label = document.createElement("label");
             label.textContent = caption;
@@ -148,6 +194,7 @@ ${rows.map(([product, stock]) => `        new StockItem { Product = "${product}"
             options.append(label);
         }
         render();
+        copy.disabled = false;
     }
 
     for (const button of buttons) button.onclick = () => {
@@ -159,9 +206,9 @@ ${rows.map(([product, stock]) => `        new StockItem { Product = "${product}"
     settings.onchange = render;
     settings.onreset = event => {
         event.preventDefault();
-        choose(document.querySelector(".rk-switch [aria-pressed=true]").dataset.package);
+        choose(document.querySelector(".rk-switch [aria-pressed=true]").dataset.package, true);
     };
-    document.querySelector("#copy-razor").onclick = async () => {
+    copy.onclick = async () => {
         try {
             await navigator.clipboard.writeText(source.textContent);
             status.textContent = "Copied";

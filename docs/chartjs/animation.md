@@ -1,4 +1,5 @@
 ---
+description: Animate a Chart.js line in Razor and configure timing, delay, easing and looping tension with the animation builder.
 icon: material/menu-right
 ---
 

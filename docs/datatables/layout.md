@@ -1,4 +1,5 @@
 ---
+description: Position DataTables controls around a grid with the layout builder and customize search and page length controls.
 icon: material/layers-outline
 ---
 

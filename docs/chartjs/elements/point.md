@@ -1,4 +1,5 @@
 ---
+description: Set Chart.js point shape, radius, border and hover styles across datasets with fluent C# options.
 icon: material/menu-right
 ---
 

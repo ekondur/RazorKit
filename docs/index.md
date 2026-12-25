@@ -1,4 +1,5 @@
 ---
+description: Build interactive tables, charts, dialogs and searchable selects with fluent C# in ASP.NET MVC. Try RazorKit examples and copy Razor code.
 title: RazorKit
 icon: material/home-outline
 hide:

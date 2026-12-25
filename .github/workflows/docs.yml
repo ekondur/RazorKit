@@ -51,11 +51,27 @@ jobs:
       - run: python -m mkdocs build --strict
       - run: python tools/docs/versions.py
       - run: python tools/docs/check.py
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tools/docs/package-lock.json
+      - run: npm ci --prefix tools/docs --ignore-scripts --no-audit --no-fund
       - name: Test interactive examples in Chromium
         run: |
           python -m pip install -r tools/docs/requirements-browser.txt
           python -m playwright install --with-deps --only-shell chromium
           python tools/docs/browser.py
+      - name: Check WCAG rules in both themes
+        run: python tools/docs/accessibility.py
+      - name: Audit mobile performance, SEO and accessibility
+        run: tools/docs/node_modules/.bin/lhci autorun --config=tools/docs/lighthouserc.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: artifacts/lighthouse
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

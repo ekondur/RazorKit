@@ -1,4 +1,5 @@
 ---
+description: Configure Chart.js grid lines, tick marks and chart area visibility for cartesian and circular scales.
 icon: material/menu-right
 ---
 

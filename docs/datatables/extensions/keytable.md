@@ -1,4 +1,5 @@
 ---
+description: Enable keyboard navigation between DataTables cells and configure focus behavior with KeyTable.
 icon: material/menu-right
 ---
 

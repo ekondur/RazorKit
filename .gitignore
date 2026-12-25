@@ -364,3 +364,5 @@ FodyWeavers.xsd
 /site
 /artifacts/
 !/docs/releases/
+
+/.lighthouseci/

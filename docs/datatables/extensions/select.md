@@ -1,4 +1,5 @@
 ---
+description: Configure how users select rows, columns or cells in DataTables using the Select extension.
 icon: material/menu-right
 ---
 

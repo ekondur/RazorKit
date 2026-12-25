@@ -1,4 +1,5 @@
 ---
+description: Try checkbox options and custom tags, enable Tom Select plugins and configure rendering templates in Razor.
 icon: material/puzzle-outline
 ---
 

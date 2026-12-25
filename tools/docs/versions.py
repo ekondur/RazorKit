@@ -79,6 +79,7 @@ def add_selector(site, versions):
                   f'<script defer src="{base}/javascripts/versions.js"></script>')
         html = html.replace("</head>", assets + "</head>", 1).replace(marker, selector + marker, 1)
         if active != "Current":
+            html = html.replace("</head>", '<meta name="robots" content="noindex,follow"></head>', 1)
             banner = (f'<aside class="rk-archive">Archived documentation for {active}. '
                       f'<a href="{link(path.parent, page, site)}">Open current documentation</a></aside>')
             html = html.replace('<article class="md-content__inner md-typeset">',

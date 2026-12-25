@@ -1,4 +1,5 @@
 ---
+description: Add a title to a Chart.js axis in C# and configure its text, alignment, color, font and padding.
 icon: material/menu-right
 ---
 

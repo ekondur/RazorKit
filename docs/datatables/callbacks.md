@@ -1,4 +1,5 @@
 ---
+description: Run JavaScript callbacks when DataTables creates rows, draws the table, formats numbers or updates the footer.
 icon: material/function
 ---
 

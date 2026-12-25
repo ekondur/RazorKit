@@ -1,4 +1,5 @@
 ---
+description: Control Chart.js layout spacing with automatic padding or explicit padding around the chart area.
 icon: material/menu-right
 ---
 

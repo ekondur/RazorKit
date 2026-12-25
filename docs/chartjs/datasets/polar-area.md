@@ -1,4 +1,5 @@
 ---
+description: Visualize values as a Chart.js polar area chart and customize the appearance of its arcs with RazorKit.
 icon: material/chart-donut-variant
 ---
 

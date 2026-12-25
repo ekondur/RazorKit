@@ -1,4 +1,5 @@
 ---
+description: Style Chart.js axis borders with RazorKit. Set visibility, color, width, dash patterns and drawing order.
 icon: material/menu-right
 ---
 

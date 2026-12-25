@@ -1,4 +1,5 @@
 ---
+description: Compare numeric, per-side and horizontal or vertical padding options in the RazorKit Chart.js builder.
 icon: material/menu-right
 ---
 

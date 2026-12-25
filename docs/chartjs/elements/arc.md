@@ -1,4 +1,5 @@
 ---
+description: Set default arc backgrounds, borders and hover styling for Chart.js datasets with the RazorKit element builder.
 icon: material/menu-right
 ---
 

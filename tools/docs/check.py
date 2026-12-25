@@ -1,15 +1,20 @@
 """Check generated local links, fragments and the inline scripts of live demos."""
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import subprocess
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
+
+from PIL import Image
 
 
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.links = []
+        self.meta = {}
+        self.canonical = None
         self.ids = set()
         self.scripts = []
         self.canvases = 0
@@ -27,6 +32,13 @@ class Page(HTMLParser):
             self.ids.add(attrs["id"])
         if tag == "a" and "href" in attrs:
             self.links.append(attrs["href"])
+        if tag == "meta":
+            self.meta[attrs.get("property") or attrs.get("name")] = attrs.get("content")
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonical = attrs["href"]
+        if "data-assets" in attrs:
+            for paths in json.loads(attrs["data-assets"]).values():
+                self.links.extend(paths)
         if tag == "canvas":
             self.canvases += 1
         if tag == "link" and attrs.get("rel") == "stylesheet":
@@ -53,8 +65,37 @@ def check(root):
         pages[url] = Page(path)
 
     errors = []
+    manifest = root / "versions.json"
+    archives = {v["version"] for v in json.loads(manifest.read_text())} if manifest.exists() else set()
+    if "/" not in pages or not pages["/"].canonical:
+        raise SystemExit("Missing documentation home page or canonical URL")
+    base = pages["/"].canonical
+    descriptions = set()
+    titles = set()
     charts = 0
     for url, page in pages.items():
+        meta = page.meta
+        if url.split("/")[1] in archives:
+            if "noindex" not in meta.get("robots", ""):
+                errors.append(f"{url} missing archive noindex directive")
+        else:
+            desc = meta.get("description")
+            if not desc or desc in descriptions or meta.get("og:description") != desc:
+                errors.append(f"{url} missing, duplicate or inconsistent page description")
+            descriptions.add(desc)
+            title = meta.get("og:title")
+            if not title or title in titles or meta.get("twitter:title") != title:
+                errors.append(f"{url} missing, duplicate or inconsistent sharing title")
+            titles.add(title)
+            if page.canonical != urljoin(base, url.lstrip("/")) or meta.get("og:url") != page.canonical:
+                errors.append(f"{url} invalid canonical URL or sharing metadata")
+            card = meta.get("og:image", "")
+            if not card.startswith(base + "assets/social/") or card != meta.get("twitter:image"):
+                errors.append(f"{url} invalid sharing image URL")
+            else:
+                with Image.open(root / card.removeprefix(base)) as image:
+                    if image.size != (1200, 630):
+                        errors.append(f"{url} unexpected sharing image dimensions")
         for link in page.links:
             dest = urlsplit(urljoin(url, link))
             if dest.scheme or dest.netloc:

@@ -1,4 +1,5 @@
 ---
+description: Display and position a Chart.js title with the RazorKit plugin builder and configure its appearance.
 icon: material/menu-right
 ---
 

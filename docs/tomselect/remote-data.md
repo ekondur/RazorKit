@@ -1,4 +1,5 @@
 ---
+description: Load Tom Select options over HTTP with RazorKit. Map response fields, throttle searches and handle errors and pagination.
 icon: material/cloud-download-outline
 ---
 

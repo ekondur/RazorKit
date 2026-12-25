@@ -1,4 +1,5 @@
 ---
+description: Set SweetAlert2 dialog titles, content, icons, position and input options using the RazorKit builder.
 icon: material/star-settings-outline
 ---
 
