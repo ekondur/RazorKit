@@ -24,6 +24,11 @@ jobs:
       - run: python -m pip install -r requirements-docs.txt
       - run: python -m mkdocs build --strict
       - run: python tools/docs/check.py
+      - name: Test interactive examples in Chromium
+        run: |
+          python -m pip install -r tools/docs/requirements-browser.txt
+          python -m playwright install --with-deps --only-shell chromium
+          python tools/docs/browser.py
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

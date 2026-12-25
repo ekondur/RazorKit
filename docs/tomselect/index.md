@@ -12,6 +12,8 @@ Type part of a language name and press Enter to add it. Use Backspace to remove 
 
 <!-- demo:select -->
 
+[Use this helper in a dashboard](../guides/dashboard.md) · [Troubleshoot Tom Select](../guides/troubleshooting.md#tomselect)
+
 ## Installation
 
 ```bash

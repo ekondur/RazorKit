@@ -46,6 +46,7 @@ extra_css:
 markdown_extensions:
     - def_list
     - admonition
+    - pymdownx.details
     - pymdownx.highlight:
         anchor_linenums: true
         line_spans: __span
@@ -76,6 +77,10 @@ extra:
     property: G-SNHZZKGMSL
 nav:
   - Home: index.md
+  - Guides:
+    - Quickstart: guides/index.md
+    - Inventory dashboard: guides/dashboard.md
+    - Troubleshooting: guides/troubleshooting.md
   - DataTables: 
     - DataTables: datatables/index.md
     - Options: datatables/options.md

@@ -1,0 +1,26 @@
+--8<-- "demos/table.cshtml"
+
+<label for="category">Category</label>
+@(Html.TomSelect("category").Multiple().MaxItems(1)
+    .Options(o => o.Add("Office", "Office").Add("Travel", "Travel").Add("Home", "Home"))
+    .Placeholder("All categories").Plugins(p => p.ClearButton()).Render())
+
+<div>
+    @(Html.Chart("inventory")
+        .Data(d => d.Labels("Office", "Travel", "Home")
+            .Datasets(ds => ds.Bar().Label("Units").Data(0, 0, 0)
+                .BackgroundColor("#7266ed")))
+        .Options(o => o.Scales(s => s.ScaleId("y").BeginAtZero(true)))
+        .Render())
+</div>
+
+<button id="resetStock" type="button">Clear filters</button>
+<output id="totalStock" aria-live="polite"></output>
+@{
+    var reset = Html.Swal().Title("Clear both filters?")
+        .ShowCancelButton(true).ConfirmButtonText("Clear").FocusCancel(true);
+}
+<script>
+    const resetOptions = @reset.Render();
+    --8<-- "demos/connect.js"
+</script>

@@ -13,6 +13,8 @@ Open the dialog and choose an action. The status changes locally without saving 
 
 <!-- demo:alert -->
 
+[Use this helper in a dashboard](../guides/dashboard.md) · [Troubleshoot SweetAlert2](../guides/troubleshooting.md#sweetalert2)
+
 ## Features
 - **Fluent Builder API:** Easily chain methods to configure alerts with minimal code.
 - **SweetAlert2 Integration:** Supports the full range of SweetAlert2 features, including icons, animations, input fields, and more.

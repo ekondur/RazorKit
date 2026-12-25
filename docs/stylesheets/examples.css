@@ -183,3 +183,5 @@ body.swal2-shown .swal2-container { z-index: 1000; font-size: 16px; }
   .rk-table .dt-container { font-size: .64rem; }
   .rk-demo input, .rk-select .ts-control input { font-size: 16px; }
 }
+.rk-dashboard .rk-table { margin-bottom: 1rem; }
+.rk-dashboard .rk-demo.rk-alert { padding-inline: 0; margin: 0; }
