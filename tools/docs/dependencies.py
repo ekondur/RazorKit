@@ -51,6 +51,11 @@ def on_page_markdown(markdown, page, config, files):
     markdown = markdown.replace("<!-- chartjs-runtime -->", runtime("chart", page))
     bundles = {}
     scripts = []
+    if "<!-- playground -->" in markdown:
+        markdown = markdown.replace("<!-- playground -->", (DEMOS / "playground.html").read_text(encoding="utf-8"))
+        bundles.update({key: runtime(key, page) for key in BUNDLES})
+        url = get_relative_url("javascripts/playground.js", page.url)
+        scripts.append(f'<script src="{url}"></script>')
 
     def demo(match):
         mode, name = match.groups()
@@ -59,7 +64,7 @@ def on_page_markdown(markdown, page, config, files):
             bundles[key] = runtime(key, page)
         markup = (DEMOS / f"{name}.html").read_text(encoding="utf-8").strip()
         scripts.append(f'<script data-rk-demo="{name}">\n--8<-- "demos/{name}.js"\n</script>')
-        preview = f'<div class="rk-demo rk-{bundle}">{markup}</div>'
+        preview = f'<div class="rk-demo rk-{bundle}">\n{markup}\n</div>'
         if mode == "preview":
             return preview
         tabs = ['=== "Preview"\n\n' + indent(preview, "    ")]

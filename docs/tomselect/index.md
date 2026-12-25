@@ -12,7 +12,7 @@ Type part of a language name and press Enter to add it. Use Backspace to remove 
 
 <!-- demo:select -->
 
-[API reference](../api/tomselect.md) · [Use this helper in a dashboard](../guides/dashboard.md) · [Troubleshoot Tom Select](../guides/troubleshooting.md#tomselect)
+[Playground](../playground/index.md?package=tomselect) · [API reference](../api/tomselect.md) · [Use this helper in a dashboard](../guides/dashboard.md) · [Troubleshoot Tom Select](../guides/troubleshooting.md#tomselect)
 
 ## Installation
 

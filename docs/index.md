@@ -16,7 +16,7 @@ hide:
 
 Build interactive tables, charts, dialogs and selects with fluent C# in your Razor views.
 
-[Try the demos :material-arrow-down:](#live-examples){ .md-button .md-button--primary }
+[Open Playground :material-arrow-right:](playground/index.md){ .md-button .md-button--primary }
 [Quickstart](guides/index.md){ .md-button }
 
 </div>
@@ -115,6 +115,8 @@ Search and select up to four languages.
 </div>
 
 ## Build with all four packages
+
+[Explore recipes](recipes/index.md) for editable tables, live chart updates, remote options and confirmation dialogs.
 
 [Build an inventory dashboard](guides/dashboard.md) that filters a table, updates a chart and asks before clearing the filters. See the [troubleshooting guide](guides/troubleshooting.md) if a control fails to load.
 

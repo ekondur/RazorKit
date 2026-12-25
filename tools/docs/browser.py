@@ -68,6 +68,78 @@ def reference(page):
         expect(page.locator("#" + anchor)).to_be_visible()
 
 
+def playground(page):
+    page.goto(BASE + "playground/")
+    code = page.locator("#razor-source")
+    expect(page.locator("#stock tbody tr")).to_have_count(3)
+    page.select_option('[name="pageLength"]', "5")
+    expect(page.locator("#stock tbody tr")).to_have_count(5)
+    expect(code).to_contain_text(".PageLength(5)")
+    page.uncheck('[name="searching"]')
+    expect(page.locator(".dt-search")).to_have_count(0)
+    page.click("#settings [type=reset]")
+    expect(page.locator("#stock tbody tr")).to_have_count(3)
+    expect(page.locator(".dt-search")).to_be_visible()
+    page.click('[data-package="chartjs"]')
+    page.select_option('[name="kind"]', "Bar")
+    expect(code).to_contain_text("ds.Bar()")
+    assert page.evaluate('Chart.getChart("sales").config.type') == "bar"
+    expect(page.locator("#preview canvas")).to_have_count(1)
+    page.click('[data-package="sweetalert2"]')
+    page.select_option('[name="icon"]', "success")
+    page.click("#open-alert")
+    expect(page.locator(".swal2-title")).to_have_text("Changes saved")
+    page.click(".swal2-confirm")
+    page.click('[data-package="tomselect"]')
+    page.check('[name="create"]')
+    expect(code).to_contain_text(".Create(true)")
+    page.fill("#preview .ts-control input", "Feature")
+    expect(page.locator("#preview .ts-dropdown .create")).to_contain_text("Feature")
+    page.keyboard.press("Enter")
+    expect(page.locator("#preview .ts-control .item")).to_contain_text("Feature")
+    page.keyboard.press("Escape")
+    page.click("#copy-razor")
+    expect(page.locator("#copy-status")).to_contain_text("Cop")
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
+
+
+def stock_editor(page):
+    total = page.locator("#totalStock")
+    expect(total).to_have_text("6 matching / 75 units")
+    page.fill("#product", "Maple")
+    page.fill("#units", "5")
+    page.click("#save")
+    expect(total).to_have_text("7 matching / 80 units")
+    page.select_option("#record", label="Maple")
+    page.select_option("#group", "Travel")
+    page.click("#save")
+    assert page.evaluate('Chart.getChart("inventory").data.datasets[0].data') == [23, 24, 33]
+    page.select_option("#record", label="Maple")
+    page.click("#delete")
+    page.click(".swal2-cancel")
+    expect(total).to_have_text("7 matching / 80 units")
+    page.click("#delete")
+    page.click(".swal2-confirm")
+    expect(total).to_have_text("6 matching / 75 units")
+
+
+def dependent(page):
+    expect(page.locator("#load-status")).to_have_text("2 products in Office")
+    page.select_option("#department", "Travel")
+    expect(page.locator("#load-status")).to_have_text("2 products in Travel")
+    assert page.evaluate('Object.keys(document.getElementById("item").tomselect.options)') == ["Breeze", "Delta"]
+
+
+def availability(page):
+    page.click("#check-name")
+    page.fill(".swal2-input", "Atlas")
+    page.click(".swal2-confirm")
+    expect(page.locator(".swal2-validation-message")).to_contain_text("already in use")
+    page.fill(".swal2-input", "Maple")
+    page.click(".swal2-confirm")
+    expect(page.locator("#availability")).to_have_text("Maple is available.")
+
+
 def check(root):
     errors = []
     with sync_playwright() as playwright:
@@ -108,10 +180,16 @@ def check(root):
         page.locator("details summary").first.click()
         expect(page.locator("details[open]")).to_have_count(1)
         reference(page)
+        playground(page)
+        page.goto(BASE + "recipes/stock/")
+        stock_editor(page)
+        page.goto(BASE + "recipes/remote/")
+        dependent(page)
+        availability(page)
         browser.close()
     if errors:
         raise RuntimeError("\n".join(errors))
-    print("Chromium passed home, mobile tabs, inventory dashboard and API reference checks.")
+    print("Chromium passed home, mobile tabs, inventory dashboard, API reference, playground and recipe checks.")
 
 
 if __name__ == "__main__":

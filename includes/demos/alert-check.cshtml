@@ -1,0 +1,12 @@
+@using RazorKit
+@{
+    var prompt = Html.Swal().TitleText("Product name").Input("text")
+        .ShowCancelButton(true).ShowLoaderOnConfirm(true)
+        .PreConfirm("checkName");
+}
+--8<-- "demos/alert-check.html"
+<script>
+    const namesUrl = '@Url.Content("~/products.json")';
+    const nameOptions = @prompt.Render();
+    --8<-- "demos/check-name.js"
+</script>

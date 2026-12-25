@@ -1,0 +1,2 @@
+--8<-- "demos/dashboard.js"
+--8<-- "demos/editor.js"

@@ -78,6 +78,12 @@ extra:
     property: G-SNHZZKGMSL
 nav:
   - Home: index.md
+  - Playground: playground/index.md
+  - Recipes:
+    - Overview: recipes/index.md
+    - Stock editor: recipes/stock.md
+    - Server-side tables: recipes/server.md
+    - Remote controls: recipes/remote.md
   - Guides:
     - Quickstart: guides/index.md
     - Inventory dashboard: guides/dashboard.md
