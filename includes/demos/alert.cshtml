@@ -1,0 +1,17 @@
+@using RazorKit
+@{
+    var prompt = Html.Swal().Title("Save this draft?")
+        .Text("This example only changes the status on this page.")
+        .Icon("question").ShowDenyButton(true).ShowCancelButton(true)
+        .ConfirmButtonText("Save").DenyButtonText("Discard")
+        .CancelButtonText("Keep editing").FocusCancel(true);
+}
+<button type="button" id="draft">Review draft</button>
+<output id="decision" aria-live="polite">No changes yet</output>
+<script>
+    document.getElementById("draft").addEventListener("click", async () => {
+        const result = await Swal.fire(@prompt.Render());
+        document.getElementById("decision").textContent =
+            result.isConfirmed ? "Draft saved" : result.isDenied ? "Draft discarded" : "Still editing";
+    });
+</script>

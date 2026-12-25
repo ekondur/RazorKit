@@ -6,6 +6,12 @@ icon: material/chart-line
 
 [RazorKit.ChartJs](https://www.nuget.org/packages/RazorKit.ChartJs) is a powerful library that simplifies the integration of the [Chart.js](https://www.chartjs.org/) library into Razor views. With a fluent builder style, developers can effortlessly create highly functional and customizable charts.
 
+## Live example
+
+Toggle Online or Retail in the legend, or use the series buttons below the chart. Use the Razor tab in an MVC view or combine the HTML and JavaScript tabs for a standalone example. Load the dependencies in the [setup instructions](#setup) first.
+
+<!-- demo:chart -->
+
 ## Features
 - **Fluent API:** Create charts using an intuitive builder pattern.
 - **Customization:** Easily configure datasets, options, and advanced features.

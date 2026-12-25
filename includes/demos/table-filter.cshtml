@@ -1,0 +1,27 @@
+@using RazorKit
+@functions {
+    public class Member
+    {
+        public string Name { get; set; }
+        public string Department { get; set; }
+    }
+}
+<label for="department">Department</label>
+<select id="department">
+    <option value="">All departments</option>
+    <option>Engineering</option>
+    <option>Support</option>
+</select>
+@(Html.DataTable<Member>().Name("team")
+    .Columns(c => c.Field(m => m.Name).Field(m => m.Department))
+    .DataSource(new object[] {
+        new Member { Name = "Ada", Department = "Support" },
+        new Member { Name = "Deniz", Department = "Engineering" },
+        new Member { Name = "Elif", Department = "Support" },
+        new Member { Name = "Noah", Department = "Engineering" }
+    }).Paging(false).Render())
+<script>
+    document.getElementById("department").onchange = event => {
+        $("#team").DataTable().column(1).search(event.target.value, {exact: true}).draw();
+    };
+</script>

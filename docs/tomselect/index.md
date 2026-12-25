@@ -6,6 +6,12 @@ icon: material/form-dropdown
 
 RazorKit.TomSelect brings fluent C# configuration and Razor model binding to [Tom Select](https://tom-select.js.org/). It targets MVC 5 on .NET Framework 4.8 and ASP.NET Core MVC on .NET 8 and .NET 10. Examples and browser tests use Tom Select **{{version:tomselect}}**.
 
+## Live example
+
+Type part of a language name and press Enter to add it. Use Backspace to remove a selection. Use the Razor tab in an MVC view or combine the HTML and JavaScript tabs for a standalone example. Load the dependencies in the [setup instructions](#installation) first.
+
+<!-- demo:select -->
+
 ## Installation
 
 ```bash

@@ -1,0 +1,14 @@
+@using RazorKit
+
+@(Html.Chart("sales")
+    .Data(d => d.Labels("Jan", "Feb", "Mar", "Apr", "May", "Jun")
+        .Datasets(ds =>
+        {
+            ds.Line().Label("Online").Data(24, 38, 32, 64, 52, 78)
+                .BorderColor("#7266ed").BackgroundColor("#7266ed24")
+                .Fill(true).Tension(0.35);
+            ds.Line().Label("Retail").Data(12, 21, 17, 34, 29, 46)
+                .BorderColor("#079b86").BorderDash(6, 4).Tension(0.35);
+        }))
+    .Options(o => o.Scales(s => s.ScaleId("y").BeginAtZero(true)))
+    .Render())

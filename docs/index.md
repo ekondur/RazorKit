@@ -1,49 +1,117 @@
 ---
+title: RazorKit
 icon: material/home-outline
+hide:
+  - navigation
+  - toc
 ---
 
-# Welcome to RazorKit
+<div class="rk-home" markdown>
+<div class="rk-hero" markdown>
+<div markdown>
 
-RazorKit is a collection of lightweight, fluent-style Razor HTML helpers that make it easy for developers to integrate popular JavaScript libraries into their ASP.NET applications. 
-With RazorKit, you can quickly implement features from libraries like [Chart.js](https://ekondur.github.io/RazorKit/chartjs/) and [DataTables](https://ekondur.github.io/RazorKit/datatables/), without the hassle of writing complex JavaScript or HTML code manually.
+<span class="rk-kicker">ASP.NET MVC &nbsp; / &nbsp; ASP.NET Core</span>
 
-<div class="grid cards" markdown>
+# RazorKit <small>v{{version:razorkit}}</small> { #welcome-to-razorkit }
 
--   :octicons-table-24:{ .lg .middle } __DataTables__
+Build interactive tables, charts, dialogs and selects with fluent C# in your Razor views.
 
-    ---
+[Try the demos :material-arrow-down:](#live-examples){ .md-button .md-button--primary }
+[Compatibility](#compatibility){ .md-button }
 
-    ```RazorKit.DataTables``` is a powerful library that simplifies the integration of the jQuery DataTables
-	library into Razor views. With a fluent builder style, developers can effortlessly create highly functional and customizable data tables.
+</div>
+<div class="rk-editor" markdown>
 
-    [:octicons-arrow-right-24: Getting started](datatables/index.md)
+<span class="rk-file">Sales.cshtml</span>
 
--   :simple-chartdotjs:{ .lg .middle } __ChartJs__
+```cshtml
+@using RazorKit
 
-    ---
+@(Html.Chart("sales")
+    .Data(d => d.Labels("Jan", "Feb", "Mar")
+        .Datasets(ds => ds.Line()
+            .Data(24, 38, 32)))
+    .Render())
+```
 
-    ```RazorKit.ChartJs``` is a powerful library that simplifies the integration of the Chart.js library into Razor views. 
-	With a fluent builder style, developers can effortlessly create highly functional and customizable charts.
+</div>
+</div>
 
-    [:octicons-arrow-right-24: Getting started](chartjs/index.md)
+## Live examples
 
--   :material-disc-alert:{ .lg .middle } __SweetAlert2__
+Try each control here, then open its guide for the Razor and JavaScript code. All examples run in your browser with sample data.
 
-    ---
+<div class="rk-grid" markdown>
 
-    ```RazorKit.SweetAlert2``` is a lightweight and intuitive library that allows developers to create and configure beautiful SweetAlert2
-	alerts directly in Razor views using a fluent builder style. Simplify the process of creating highly customizable and interactive alerts in your ASP.NET MVC projects!
+<section class="rk-card rk-table-card" markdown>
 
-    [:octicons-arrow-right-24: Getting started](sweetalert2/index.md)
+### :octicons-table-24: DataTables
 
--   :material-form-select:{ .lg .middle } __Tom Select__
+Sort by stock or search for Travel.
 
-    ---
+<!-- preview:table -->
 
-    `RazorKit.TomSelect` adds model-bound selects, remote search, tags, templates and all bundled Tom Select plugins through a fluent Razor API.
+<div class="rk-links" markdown>
 
-    [:octicons-arrow-right-24: Getting started](tomselect/index.md)
+[View code :material-arrow-right:](datatables/index.md#live-example)
+[Setup](datatables/index.md#setup)
+[NuGet :material-open-in-new:](https://www.nuget.org/packages/RazorKit.DataTables/{{version:razorkit}})
 
+</div>
+</section>
+
+<section class="rk-card rk-chart-card" markdown>
+
+### :simple-chartdotjs: Chart.js
+
+Compare monthly sales. Toggle a series in the legend.
+
+<!-- preview:chart -->
+
+<div class="rk-links" markdown>
+
+[View code :material-arrow-right:](chartjs/index.md#live-example)
+[Setup](chartjs/index.md#setup)
+[NuGet :material-open-in-new:](https://www.nuget.org/packages/RazorKit.ChartJs/{{version:razorkit}})
+
+</div>
+</section>
+
+<section class="rk-card rk-alert-card" markdown>
+
+### :material-message-alert-outline: SweetAlert2
+
+Save, discard or keep editing a sample draft.
+
+<!-- preview:alert -->
+
+<div class="rk-links" markdown>
+
+[View code :material-arrow-right:](sweetalert2/index.md#live-example)
+[Setup](sweetalert2/index.md#setup)
+[NuGet :material-open-in-new:](https://www.nuget.org/packages/RazorKit.SweetAlert2/{{version:razorkit}})
+
+</div>
+</section>
+
+<section class="rk-card rk-select-card" markdown>
+
+### :material-form-select: Tom Select
+
+Search and select up to four languages.
+
+<!-- preview:select -->
+
+<div class="rk-links" markdown>
+
+[View code :material-arrow-right:](tomselect/index.md#live-example)
+[Setup](tomselect/index.md#installation)
+[NuGet :material-open-in-new:](https://www.nuget.org/packages/RazorKit.TomSelect/{{version:razorkit}})
+
+</div>
+</section>
+
+</div>
 </div>
 
 ## Compatibility
@@ -57,4 +125,4 @@ RazorKit **{{version:razorkit}}** supports MVC 5 on .NET Framework 4.8 and ASP.N
 | [RazorKit.SweetAlert2](https://www.nuget.org/packages/RazorKit.SweetAlert2/{{version:razorkit}}) | SweetAlert2 {{version:sweetalert2}} | [Alerts](sweetalert2/index.md#setup) |
 | [RazorKit.TomSelect](https://www.nuget.org/packages/RazorKit.TomSelect/{{version:razorkit}}) | Tom Select {{version:tomselect}} | [Select controls](tomselect/index.md#installation) |
 
-[Third-party licenses](assets/vendor/THIRD-PARTY-NOTICES.txt)
+[Third-party licenses](assets/vendor/THIRD-PARTY-NOTICES.txt) · [jQuery license](assets/lib/jquery/LICENSE.txt) · [Tom Select license](assets/lib/tom-select/LICENSE)

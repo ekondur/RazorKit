@@ -1,0 +1,25 @@
+@using RazorKit
+@functions {
+    public class StockItem
+    {
+        public string Product { get; set; }
+        public string Category { get; set; }
+        public int Stock { get; set; }
+    }
+}
+@{
+    var stock = new[] {
+        new StockItem { Product = "Atlas", Category = "Office", Stock = 18 },
+        new StockItem { Product = "Breeze", Category = "Travel", Stock = 7 },
+        new StockItem { Product = "Cedar", Category = "Home", Stock = 24 },
+        new StockItem { Product = "Delta", Category = "Travel", Stock = 12 },
+        new StockItem { Product = "Ember", Category = "Home", Stock = 9 },
+        new StockItem { Product = "Flint", Category = "Office", Stock = 5 }
+    };
+}
+@(Html.DataTable<StockItem>().Name("stock")
+    .Columns(c => c.Field(x => x.Product).Field(x => x.Category).Field(x => x.Stock))
+    .DataSource(stock)
+    .PageLength(3)
+    .Layout(l => l.Set("topStart", null).Set("bottomStart", null))
+    .Render())
