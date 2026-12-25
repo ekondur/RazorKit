@@ -26,6 +26,14 @@ namespace RazorKit.ChartJs.Builders
             Chart = new Chart();
         }
 
+        /// <summary>Choose the root chart defaults without overriding individual dataset types.</summary>
+        public ChartBuilder Type(ChartType type)
+        {
+            if (!Enum.IsDefined(typeof(ChartType), type)) throw new ArgumentOutOfRangeException(nameof(type));
+            Chart.Type = type;
+            return this;
+        }
+
         /// <summary>
         /// Configure data.
         /// </summary>

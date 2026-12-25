@@ -7,7 +7,6 @@ namespace RazorKit.ChartJs.Models
     {
         public InterpolationMode? CubicInterpolationMode { get; set; }
         public bool? DrawActiveElementsOnTop { get; set; }
-        public IndexAxis? IndexAxis { get; set; }
 
         [JsonConverter(typeof(NoQuotesStringConverter))]
         public string Segment { get; set; }

@@ -16,6 +16,13 @@ namespace RazorKit.ChartJs.Builders
             _options = options;
         }
 
+        /// <summary>Set the default index axis for datasets and named scales.</summary>
+        public OptionsBuilder IndexAxis(IndexAxis axis)
+        {
+            _options.IndexAxis = axis;
+            return this;
+        }
+
         /// <summary>
         /// Resizes the chart canvas when its container does. Default true
         /// </summary>

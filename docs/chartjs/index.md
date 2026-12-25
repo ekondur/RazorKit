@@ -26,7 +26,7 @@ PM> Install-Package RazorKit.ChartJs
 Add needed script and style links to layout: [Reference:](https://www.chartjs.org/docs/latest/getting-started/installation.html)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"></script>
 ```
 
 ## Usage
@@ -47,3 +47,26 @@ It is easy to implement with html helper:
     .Render()
 )
 ```
+
+## Chart defaults in 2.2.1
+
+RazorKit infers the root chart type when every dataset uses the same type. Pie, doughnut and polar area charts now use Chart.js defaults for category legends and aspect ratio. Mixed charts keep per-dataset defaults. Use `.Type(ChartType.Bar)` to select root defaults explicitly without changing individual dataset types.
+
+When every dataset specifies the same index axis, RazorKit also uses it for named scales. Set `.Options(o => o.IndexAxis(IndexAxis.Y))` to choose an explicit default.
+
+The following horizontal bar example uses index interaction on the category axis.
+
+```cshtml
+@using RazorKit
+
+@(Html.Chart("sales")
+    .Type(ChartType.Bar)
+    .Data(d => d.Labels("January", "February")
+        .Datasets(ds => ds.Bar().IndexAxis(IndexAxis.Y).Data(65, 59)))
+    .Options(o => o
+        .Interaction(i => i.Mode(InteractionMode.Index).Axis(Axis.Y))
+        .Plugins(p => p.Tooltip(t => t.BackgroundColor("#243450").BorderColor("#88bbef").BorderWidth(1))))
+    .Render())
+```
+
+Canvas IDs and chart data are encoded during rendering. Callback and segment expressions are executable JavaScript. Supply only trusted application code to those methods. A literal closing script tag inside an expression is rejected.

@@ -12,8 +12,11 @@ namespace RazorKit.ChartJs.Converters
 
         public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
         {
-            // Write the string value without quotes
-            writer.WriteRawValue(value.ToString());
+            // Callbacks are trusted JavaScript expressions, never ordinary chart data.
+            var expression = (string)value;
+            if (expression.IndexOf("</script", StringComparison.OrdinalIgnoreCase) >= 0)
+                throw new JsonSerializationException("Chart callbacks cannot contain a closing script tag.");
+            writer.WriteRawValue(expression);
         }
 
         public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)

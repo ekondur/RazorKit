@@ -22,6 +22,7 @@ namespace RazorKit.ChartJs.Converters
                 // Use StringEnumConverter to serialize the enum
                 var stringEnumConverter = new StringEnumConverter();
                 stringEnumConverter.WriteJson(writer, e, serializer);
+                return;
             }
             if (value is string s)
             {

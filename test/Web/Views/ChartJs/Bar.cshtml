@@ -1,5 +1,5 @@
 @{
-    ViewData["Title"] = "Bar Chart";
+    ViewData["Title"] = "Horizontal Bar Chart";
 }
 
 <script src="~/vendor/chart.umd.min.js"></script>
@@ -11,13 +11,18 @@
     .Labels("January", "February", "March", "April", "May", "June", "July")
     .Datasets(ds =>
         ds.Bar()
-        .Label("Bar Chart")
+        .IndexAxis(IndexAxis.Y)
+        .BorderSkipped(Skipped.Start)
+        .Label("Horizontal Bar Chart")
         .Data(65, 59, 80, 81, 56, 55, 40)
         .BackgroundColors("rgba(255, 99, 132, 0.2)", "rgba(255, 159, 64, 0.2)")
         .BorderWidth(1)
     ))
 .Options(o => o
+    .Interaction(i => i.Mode(InteractionMode.Index).Axis(Axis.Y))
+    .Plugins(p => p.Tooltip(t => t.BackgroundColor("#243450").BorderColor("#88bbef").BorderWidth(1)))
     .Scales(s => s
-        .ScaleId("y")
+        .ScaleId("x")
+        .Ticks(t => t.Align(TicksAlign.Inner).CrossAlign(TicksCrossAlign.Far))
         .BeginAtZero(true)))
 .Render())

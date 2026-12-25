@@ -26,6 +26,8 @@ jobs:
         run: dotnet build RazorKit.sln -c Release -p:GeneratePackageOnBuild=false
       - name: Unit tests on all target frameworks
         run: |
+          dotnet test test/ChartJs.UnitTests -c Release --no-build --logger trx --results-directory artifacts/test-results/chartjs
+          if ($LASTEXITCODE -ne 0) { throw "Chart.js tests failed." }
           dotnet test test/DataTables.UnitTests -c Release --no-build --logger trx --results-directory artifacts/test-results/datatables
           if ($LASTEXITCODE -ne 0) { throw 'DataTables tests failed.' }
           dotnet test test/TomSelect.UnitTests -c Release --no-build --logger trx --results-directory artifacts/test-results/tomselect

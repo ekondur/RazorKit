@@ -6,6 +6,9 @@ namespace RazorKit.ChartJs.Models
 {
     class Options
     {
+        internal Options Copy() => (Options)MemberwiseClone();
+
+        public IndexAxis? IndexAxis { get; set; }
         public bool? Responsive { get; set; }
         public bool? MaintainAspectRatio { get; set; }
         public int? AspectRatio { get; set; }

@@ -23,6 +23,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RazorKit.TomSelect.UnitTest
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RazorKit.UiTests", "test\UiTests\RazorKit.UiTests.csproj", "{10EBE769-1C52-4AEC-819C-31B782A28288}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RazorKit.ChartJs.UnitTests", "test\ChartJs.UnitTests\RazorKit.ChartJs.UnitTests.csproj", "{644D9C91-663A-4015-A8E0-4AF90D3FF279}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -129,6 +131,18 @@ Global
 		{10EBE769-1C52-4AEC-819C-31B782A28288}.Release|x64.Build.0 = Release|Any CPU
 		{10EBE769-1C52-4AEC-819C-31B782A28288}.Release|x86.ActiveCfg = Release|Any CPU
 		{10EBE769-1C52-4AEC-819C-31B782A28288}.Release|x86.Build.0 = Release|Any CPU
+		{644D9C91-663A-4015-A8E0-4AF90D3FF279}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{644D9C91-663A-4015-A8E0-4AF90D3FF279}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{644D9C91-663A-4015-A8E0-4AF90D3FF279}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{644D9C91-663A-4015-A8E0-4AF90D3FF279}.Debug|x64.Build.0 = Debug|Any CPU
+		{644D9C91-663A-4015-A8E0-4AF90D3FF279}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{644D9C91-663A-4015-A8E0-4AF90D3FF279}.Debug|x86.Build.0 = Debug|Any CPU
+		{644D9C91-663A-4015-A8E0-4AF90D3FF279}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{644D9C91-663A-4015-A8E0-4AF90D3FF279}.Release|Any CPU.Build.0 = Release|Any CPU
+		{644D9C91-663A-4015-A8E0-4AF90D3FF279}.Release|x64.ActiveCfg = Release|Any CPU
+		{644D9C91-663A-4015-A8E0-4AF90D3FF279}.Release|x64.Build.0 = Release|Any CPU
+		{644D9C91-663A-4015-A8E0-4AF90D3FF279}.Release|x86.ActiveCfg = Release|Any CPU
+		{644D9C91-663A-4015-A8E0-4AF90D3FF279}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -142,6 +156,7 @@ Global
 		{F6BCC314-EE14-48E5-8590-23388D018F74} = {3CC9869D-3AC1-480D-9EB6-E45B27B32F5B}
 		{1CE519C9-3571-4A47-9093-2A076600FF14} = {3CC9869D-3AC1-480D-9EB6-E45B27B32F5B}
 		{10EBE769-1C52-4AEC-819C-31B782A28288} = {3CC9869D-3AC1-480D-9EB6-E45B27B32F5B}
+		{644D9C91-663A-4015-A8E0-4AF90D3FF279} = {3CC9869D-3AC1-480D-9EB6-E45B27B32F5B}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {ED16D522-8B24-4E3F-820A-5D1FBAE99C81}

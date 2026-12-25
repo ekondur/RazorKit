@@ -55,7 +55,7 @@ namespace RazorKit.ChartJs.Builders
         /// <returns></returns>
         public FontBuilder Weight(FontWeight weight)
         {
-            _font.Weight = weight.ToString().ToLower();
+            _font.Weight = weight.ToString().ToLowerInvariant();
             return this;
         }
 

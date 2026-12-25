@@ -6,6 +6,7 @@ using System;
 using System.Web.Mvc;
 #endif
 
+using System.Net;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 using RazorKit.ChartJs.Builders;
@@ -66,15 +67,18 @@ namespace RazorKit
                 NamingStrategy = new CamelCaseNamingStrategy()
             };
 
-            var canvas = $@"<canvas id=""{builder.CanvasId}""></canvas>";
-
+            var settings = new JsonSerializerSettings
+            {
+                NullValueHandling = NullValueHandling.Ignore,
+                ContractResolver = contractResolver,
+                StringEscapeHandling = StringEscapeHandling.EscapeHtml
+            };
+            var canvas = $@"<canvas id=""{WebUtility.HtmlEncode(builder.CanvasId)}""></canvas>";
+            var id = JsonConvert.SerializeObject(builder.CanvasId, settings);
+            var config = JsonConvert.SerializeObject(builder.Chart.ForRender(), Formatting.Indented, settings);
             var script = $@"
 <script>
-    new Chart(document.getElementById('{builder.CanvasId}'),
-            {JsonConvert.SerializeObject(builder.Chart, Formatting.Indented, 
-                new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore, ContractResolver = contractResolver })
-            }
-    );
+    new Chart(document.getElementById({id}), {config});
 </script>
 ";
 #if NETCOREAPP
