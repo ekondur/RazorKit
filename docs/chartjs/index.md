@@ -12,7 +12,7 @@ Toggle Online or Retail in the legend, or use the series buttons below the chart
 
 <!-- demo:chart -->
 
-[Use this helper in a dashboard](../guides/dashboard.md) · [Troubleshoot Chart.js](../guides/troubleshooting.md#chartjs)
+[API reference](../api/chartjs.md) · [Use this helper in a dashboard](../guides/dashboard.md) · [Troubleshoot Chart.js](../guides/troubleshooting.md#chartjs)
 
 ## Features
 - **Fluent API:** Create charts using an intuitive builder pattern.

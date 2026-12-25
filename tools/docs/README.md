@@ -34,3 +34,9 @@ python tools/docs/browser.py
 Set `CHROMIUM_PATH` to use an existing Chromium executable instead of installing one. The tests serve generated files through Playwright under the Pages URL prefix, block external requests and run without a separate web server. Pass the build directory as the first argument if it differs from `site`.
 
 The Documentation workflow checks pull requests. A successful main build publishes its artifact to GitHub Pages using GitHub Actions as the Pages source. To republish, run the workflow manually on main.
+
+## API reference
+
+The MkDocs hook in `tools/docs/reference.py` reads public C# methods from each package's `Builders` directory and top-level `*Extensions.cs` files. The pinned Tree-sitter grammar parses declarations without running the .NET build. Source links retain the original line numbers when the hook selects the `NETCOREAPP` branches. Other conditional directives need explicit support.
+
+Edit the page introductions under `docs/api`. Method lists are generated on each build. Restart `mkdocs serve` or rebuild after changing C# files outside the docs directory. Link to a method group with the lowercase declaring class and method name, for example `api/chartjs.md#linedatasetbuilder-data`. Overloads share a target and partial declarations share a class heading.

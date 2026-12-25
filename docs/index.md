@@ -39,7 +39,7 @@ Build interactive tables, charts, dialogs and selects with fluent C# in your Raz
 
 ## Live examples
 
-Try each control here, then open its guide for the Razor and JavaScript code. All examples run in your browser with sample data. Check [compatible versions](#compatibility) before installing.
+Try each control here, then open its guide for the Razor and JavaScript code. All examples run in your browser with sample data. Browse the [API reference](api/index.md) or check [compatible versions](#compatibility) before installing.
 
 <div class="rk-grid" markdown>
 

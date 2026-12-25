@@ -46,6 +46,28 @@ def dashboard(page):
     assert page.evaluate('Chart.getChart("inventory").data.datasets[0].data') == [23, 19, 33]
 
 
+def reference(page):
+    for package, query, anchor in [
+        ("datatables", "DataSource action", "datatablebuilder-datasource"),
+        ("chartjs", "linedatasetbuilder double[]", "linedatasetbuilder-data"),
+        ("sweetalert2", "ConfirmButtonText", "swalbuilder-confirmbuttontext"),
+        ("tomselect", "TomSelectFor", "rkhelperextensions-tomselectfor"),
+    ]:
+        page.goto(BASE + "api/" + package + "/")
+        assert page.evaluate("document.body.scrollWidth <= innerWidth"), package
+        field = page.locator("#api-query")
+        field.fill("no-method-with-this-name")
+        expect(page.locator(".rk-api li:visible")).to_have_count(0)
+        expect(page.locator(".rk-filter output")).to_contain_text("No matches")
+        field.fill(query)
+        rows = page.locator(".rk-api li:visible")
+        expect(rows.first).to_be_visible()
+        expect(rows.first.locator("a").first).to_have_attribute("href", "#" + anchor)
+        field.press("Escape")
+        expect(field).to_have_value("")
+        expect(page.locator("#" + anchor)).to_be_visible()
+
+
 def check(root):
     errors = []
     with sync_playwright() as playwright:
@@ -85,10 +107,11 @@ def check(root):
         page.goto(BASE + "guides/troubleshooting/")
         page.locator("details summary").first.click()
         expect(page.locator("details[open]")).to_have_count(1)
+        reference(page)
         browser.close()
     if errors:
         raise RuntimeError("\n".join(errors))
-    print("Chromium passed home, mobile tabs and inventory dashboard checks.")
+    print("Chromium passed home, mobile tabs, inventory dashboard and API reference checks.")
 
 
 if __name__ == "__main__":

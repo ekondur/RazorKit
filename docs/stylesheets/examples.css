@@ -185,3 +185,39 @@ body.swal2-shown .swal2-container { z-index: 1000; font-size: 16px; }
 }
 .rk-dashboard .rk-table { margin-bottom: 1rem; }
 .rk-dashboard .rk-demo.rk-alert { padding-inline: 0; margin: 0; }
+
+/* API reference */
+.rk-filter, .md-typeset .rk-api li {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .72rem;
+}
+.rk-filter {
+  flex-wrap: wrap;
+  padding: .8rem;
+  border-radius: .5rem;
+  background: var(--rk-tint);
+}
+.rk-filter input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding: .45rem;
+  border: 1px solid var(--rk-muted);
+  border-radius: .3rem;
+  background: var(--rk-surface);
+  color: inherit;
+  font-size: 16px;
+}
+.rk-filter input:focus-visible { outline: 2px solid var(--rk-brand); }
+.md-typeset ul.rk-api { margin-left: 0; }
+.md-typeset .rk-api li {
+  margin: 0;
+  padding: .5rem .2rem;
+  border-bottom: 1px solid var(--rk-rule);
+  scroll-margin-top: 7rem;
+}
+.md-typeset .rk-api li:target { background: var(--rk-tint); }
+.md-typeset .rk-api li code { background: transparent; overflow-wrap: anywhere; min-width: 0; }
+.rk-api li a:last-child { margin-left: auto; }
+.rk-filter[hidden], .md-typeset .rk-api li[hidden] { display: none; }
