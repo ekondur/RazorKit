@@ -19,4 +19,18 @@ Use `<!-- demo:table-filter -->` for Preview, Razor, HTML and JavaScript tabs or
 
 Put chart initializers in `includes/charts`. Include the same snippet in the demo and its JavaScript tab. Place `<!-- chartjs-runtime -->` before the first demo on each page. Keep executable script blocks outside Markdown tabs.
 
+The dashboard loads all four bundles. Its Razor and JavaScript tabs share `includes/demos/connect.js` through nested snippets. Keep the table column indexes in sync with the stock example.
+
+## Browser checks
+
+After building the site, run these commands in the same virtual environment.
+
+```sh
+python -m pip install -r tools/docs/requirements-browser.txt
+python -m playwright install --only-shell chromium
+python tools/docs/browser.py
+```
+
+Set `CHROMIUM_PATH` to use an existing Chromium executable instead of installing one. The tests serve generated files through Playwright under the Pages URL prefix, block external requests and run without a separate web server. Pass the build directory as the first argument if it differs from `site`.
+
 The Documentation workflow checks pull requests. A successful main build publishes its artifact to GitHub Pages using GitHub Actions as the Pages source. To republish, run the workflow manually on main.

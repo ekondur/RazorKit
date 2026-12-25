@@ -55,7 +55,8 @@ def on_page_markdown(markdown, page, config, files):
     def demo(match):
         mode, name = match.groups()
         bundle = name.split("-")[0]
-        bundles[bundle] = runtime(bundle, page)
+        for key in (BUNDLES if bundle == "dashboard" else [bundle]):
+            bundles[key] = runtime(key, page)
         markup = (DEMOS / f"{name}.html").read_text(encoding="utf-8").strip()
         scripts.append(f'<script data-rk-demo="{name}">\n--8<-- "demos/{name}.js"\n</script>')
         preview = f'<div class="rk-demo rk-{bundle}">{markup}</div>'

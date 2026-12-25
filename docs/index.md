@@ -17,7 +17,7 @@ hide:
 Build interactive tables, charts, dialogs and selects with fluent C# in your Razor views.
 
 [Try the demos :material-arrow-down:](#live-examples){ .md-button .md-button--primary }
-[Compatibility](#compatibility){ .md-button }
+[Quickstart](guides/index.md){ .md-button }
 
 </div>
 <div class="rk-editor" markdown>
@@ -39,7 +39,7 @@ Build interactive tables, charts, dialogs and selects with fluent C# in your Raz
 
 ## Live examples
 
-Try each control here, then open its guide for the Razor and JavaScript code. All examples run in your browser with sample data.
+Try each control here, then open its guide for the Razor and JavaScript code. All examples run in your browser with sample data. Check [compatible versions](#compatibility) before installing.
 
 <div class="rk-grid" markdown>
 
@@ -113,6 +113,10 @@ Search and select up to four languages.
 
 </div>
 </div>
+
+## Build with all four packages
+
+[Build an inventory dashboard](guides/dashboard.md) that filters a table, updates a chart and asks before clearing the filters. See the [troubleshooting guide](guides/troubleshooting.md) if a control fails to load.
 
 ## Compatibility
 
