@@ -6,6 +6,8 @@ namespace RazorKit.ChartJs.Models
 {
     class Options
     {
+        public double? DevicePixelRatio { get; set; }
+        public bool? Normalized { get; set; }
         internal Options Copy() => (Options)MemberwiseClone();
 
         public IndexAxis? IndexAxis { get; set; }

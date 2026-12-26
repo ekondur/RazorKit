@@ -110,6 +110,7 @@ nav:
         - AutoFill: datatables/extensions/autofill.md
         - Buttons: datatables/extensions/buttons.md
         - ColReorder: datatables/extensions/colreorder.md
+        - ColumnControl: datatables/extensions/columncontrol.md
         - FixedColumns: datatables/extensions/fixedcolumns.md
         - FixedHeader: datatables/extensions/fixedheader.md
         - KeyTable: datatables/extensions/keytable.md

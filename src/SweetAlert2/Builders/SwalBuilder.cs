@@ -9,6 +9,36 @@ namespace RazorKit.SweetAlert2.Builders
     /// </summary>
     public class SwalBuilder
     {
+        internal Swal Defaults { get; private set; }
+        internal string ResultHandler { get; private set; }
+
+        /// <summary>Set shared defaults for Fire using Swal.mixin.</summary>
+        public SwalBuilder Mixin(Action<SwalBuilder> configure)
+        {
+            if (configure == null) throw new ArgumentNullException(nameof(configure));
+            var defaults = new SwalBuilder();
+            configure(defaults);
+            Defaults = defaults.Swal;
+            return this;
+        }
+
+        /// <summary>Pass the resolved SweetAlertResult to a named JavaScript function.</summary>
+        public SwalBuilder Then(string functionName)
+        {
+            if (functionName == null || !System.Text.RegularExpressions.Regex.IsMatch(functionName,
+                @"^[a-zA-Z_$][a-zA-Z0-9_$]*(\.[a-zA-Z_$][a-zA-Z0-9_$]*)*\z"))
+                throw new ArgumentException("Expected a JavaScript function name.", nameof(functionName));
+            ResultHandler = functionName;
+            return this;
+        }
+
+        /// <summary>Display the popup in the browser top layer when supported.</summary>
+        public SwalBuilder TopLayer(bool enabled)
+        {
+            Swal.TopLayer = enabled;
+            return this;
+        }
+
         internal Swal Swal { get; private set; }
 
         internal SwalBuilder()

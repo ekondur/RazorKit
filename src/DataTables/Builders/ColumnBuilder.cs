@@ -12,6 +12,20 @@ namespace RazorKit.DataTables.Builders
     /// </summary>
     public class ColumnBuilder<T>
     {
+        /// <summary>Attach ColumnControl actions, e.g. order and searchDropdown. Requires the extension.</summary>
+        public ColumnBuilder<T> ColumnControl(params string[] actions)
+        {
+            _column.ColumnControl = ColumnControlOptions.Actions(actions);
+            return this;
+        }
+
+        /// <summary>Configure a target row and an optional nested dropdown of actions.</summary>
+        public ColumnBuilder<T> ColumnControl(int target, string[] content, params string[] dropdown)
+        {
+            _column.ColumnControl = ColumnControlOptions.Row(target, content, dropdown);
+            return this;
+        }
+
         private readonly DatatableJs _dataTable;
         private Column _column;
 

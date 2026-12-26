@@ -6,6 +6,7 @@ namespace RazorKit.SweetAlert2.Models
 {
     internal class Swal
     {
+        public bool? TopLayer { get; set; }
         public string Title { get; set; }
         public string TitleText { get; set; }
         public string Html { get; set; }

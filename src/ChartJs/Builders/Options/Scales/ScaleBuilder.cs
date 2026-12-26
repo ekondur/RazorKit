@@ -9,6 +9,38 @@ namespace RazorKit.ChartJs.Builders
     /// </summary>
     public class ScaleBuilder
     {
+        /// <summary>Sets a fractional SuggestedMax bound.</summary>
+        public ScaleBuilder SuggestedMax(double value)
+        {
+            if (double.IsNaN(value) || double.IsInfinity(value)) throw new ArgumentOutOfRangeException(nameof(value));
+            _scale.SuggestedMax = value;
+            return this;
+        }
+
+        /// <summary>Sets a fractional SuggestedMin bound.</summary>
+        public ScaleBuilder SuggestedMin(double value)
+        {
+            if (double.IsNaN(value) || double.IsInfinity(value)) throw new ArgumentOutOfRangeException(nameof(value));
+            _scale.SuggestedMin = value;
+            return this;
+        }
+
+        /// <summary>Sets a fractional Max bound.</summary>
+        public ScaleBuilder Max(double value)
+        {
+            if (double.IsNaN(value) || double.IsInfinity(value)) throw new ArgumentOutOfRangeException(nameof(value));
+            _scale.Max = value;
+            return this;
+        }
+
+        /// <summary>Sets a fractional Min bound.</summary>
+        public ScaleBuilder Min(double value)
+        {
+            if (double.IsNaN(value) || double.IsInfinity(value)) throw new ArgumentOutOfRangeException(nameof(value));
+            _scale.Min = value;
+            return this;
+        }
+
         private Scale _scale;
         private readonly Dictionary<string, Scale> _scales;
 

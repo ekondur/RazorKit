@@ -7,6 +7,18 @@ namespace RazorKit.ChartJs.UnitTests;
 
 public class RenderingTests
 {
+    [Fact]
+    public void FractionalScalesAndCanvasOptions()
+    {
+        var options = Config(Chart().Options(o => o.DevicePixelRatio(1.5).Normalized(false)
+            .Scales(s => s.ScaleId("y").Min(-0.25).Max(1.75).SuggestedMax(1.5).SuggestedMin(0.1))))["options"];
+        Assert.Equal(1.5, (double)options["devicePixelRatio"]);
+        Assert.False((bool)options["normalized"]);
+        Assert.Equal(-0.25, (double)options.SelectToken("scales.y.min"));
+        Assert.Equal(1.5, (double)options.SelectToken("scales.y.suggestedMax"));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Chart().Options(o => o.DevicePixelRatio(0)));
+    }
+
     private static ChartBuilder Chart() => RKHelperExtensions.Chart(null, "sales");
 
     private static JObject Config(ChartBuilder builder)

@@ -6,6 +6,19 @@ namespace RazorKit.TomSelect.UnitTests;
 
 public class ConfigurationTests
 {
+    [Fact]
+    public void ScrollRequestsUsePluginPagination()
+    {
+        var js = Select().Plugins(p => p.ClearButton()).DataSource(d => d.Url("/items")
+            .ResultsField("items").NextUrlField("links.next")).ToConfiguration();
+        Assert.Contains("self.getUrl(query)", js);
+        Assert.Contains("self.setNextUrl(query", js);
+        Assert.Contains("links.next", js);
+        Assert.Contains("virtual_scroll", js);
+        Assert.Contains("clear_button", js);
+        Assert.Throws<InvalidOperationException>(() => Select().DataSource(d => d.Url("/items").Method("POST").NextUrlField("next")));
+    }
+
     private static TomSelectBuilder Select() => new("test");
     private static JObject Config(TomSelectBuilder builder) => JObject.Parse(builder.ToConfiguration());
 

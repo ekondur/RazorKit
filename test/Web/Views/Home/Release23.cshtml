@@ -1,0 +1,41 @@
+@using RazorKit
+@{ ViewData["Title"] = "RazorKit 2.3"; }
+@section Styles {
+    <link rel="stylesheet" href="~/vendor/columncontrol/dataTables.dataTables.min.css" />
+    <link rel="stylesheet" href="~/vendor/columncontrol/columnControl.dataTables.min.css" />
+    <link rel="stylesheet" href="~/lib/tom-select/tom-select.default.min.css" />
+}
+<script src="~/vendor/columncontrol/dataTables.min.js"></script>
+<script src="~/vendor/columncontrol/dataTables.columnControl.min.js"></script>
+<script src="~/vendor/chart.umd.min.js"></script>
+<script src="~/vendor/sweetalert2.all.min.js"></script>
+<script src="~/lib/tom-select/tom-select.complete.min.js"></script>
+
+<h1>RazorKit 2.3</h1>
+<h2>Column ordering</h2>
+@(Html.DataTable<Person>().Name("people").ServerSide(false)
+    .Columns(c => c.Field(p => p.Name).ColumnControl(0, new[] { "order" }, "orderAsc", "orderDesc"))
+    .DataSource(new object[] { new { name = "Ada" }, new { name = "Ben" } }).Render())
+
+<h2>Paginated options</h2>
+<label for="products">Search products</label>
+@(Html.TomSelect("products")
+    .DataSource(d => d.Url("/products1.json").MinimumQueryLength(0).ResultsField("items").NextUrlField("next")).Render())
+
+<h2>Confirmation defaults</h2>
+<button id="save" type="button">Save</button>
+<output id="result"></output>
+<script>
+    function saved(result) {
+        document.querySelector("#result").textContent = result.isConfirmed ? "Saved" : "Cancelled";
+    }
+    document.querySelector("#save").onclick = function () {
+        @(Html.Swal().Mixin(d => d.ConfirmButtonText("Yes")).TitleText("Save changes?").Then("saved").Fire())
+    };
+</script>
+
+<h2>Fractional bounds</h2>
+<div style="max-width: 480px">
+@(Html.Chart("trend").Data(d => d.Labels("Jan", "Feb").Datasets(ds => ds.Line().Data(1, 2)))
+    .Options(o => o.Normalized(true).DevicePixelRatio(1.5).Scales(s => s.ScaleId("y").Min(0.5).Max(2.5))).Render())
+</div>

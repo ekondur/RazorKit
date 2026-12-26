@@ -7,6 +7,7 @@ namespace RazorKit.DataTables.Models
 {
     internal class DatatableJs
     {
+        public object ColumnControl { get; set; }
         internal DatatableJs CopyForRender()
         {
             // Rendering only modifies the Ajax callback and the column list.

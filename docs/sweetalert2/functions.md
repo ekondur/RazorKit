@@ -77,3 +77,16 @@ In previous versions, this hook was named ```onDestroy```.
 ```csharp
 .DidDestroy("functionName")
 ```
+## Mixins and results
+
+```cshtml
+<script>
+    function onDecision(result) {
+        if (result.isConfirmed) console.log("Confirmed");
+    }
+    @(Html.Swal().Mixin(d => d.ConfirmButtonText("Yes"))
+        .TitleText("Continue?").TopLayer(true).Then("onDecision").Fire())
+</script>
+```
+
+`Fire()` applies the defaults via `Swal.mixin`, then passes the resolved result to a named JavaScript function. Use a trusted function name. `Render()` returns just the popup options. Enable `TopLayer` with a compatible SweetAlert2 release such as 11.26.3.

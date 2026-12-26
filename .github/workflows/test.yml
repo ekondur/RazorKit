@@ -53,6 +53,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'DataTables tests failed.' }
           dotnet test test/TomSelect.UnitTests -c Release --no-build --logger trx --results-directory artifacts/test-results/tomselect
           if ($LASTEXITCODE -ne 0) { throw 'Tom Select tests failed.' }
+          dotnet test test/SweetAlert2.UnitTests -c Release --no-build --logger trx --results-directory artifacts/test-results/sweetalert2
+          if ($LASTEXITCODE -ne 0) { throw "SweetAlert2 tests failed." }
       - name: Install Chromium and Firefox
         run: ./test/UiTests/bin/Release/net8.0/playwright.ps1 install chromium firefox
       - name: Browser tests

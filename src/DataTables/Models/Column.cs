@@ -6,6 +6,7 @@ namespace RazorKit.DataTables.Models
 {
     internal class Column
     {
+        public object ColumnControl { get; set; }
         internal Builders.ColumnFilterBuilder Filter { get; set; }
         internal Column Copy() => (Column)MemberwiseClone();
 

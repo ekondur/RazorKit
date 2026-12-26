@@ -6,6 +6,15 @@ namespace RazorKit.TomSelect.Builders
     /// <summary>Builds a fetch-based data source; responses may be arrays or nested result envelopes.</summary>
     public sealed class DataSourceBuilder
     {
+        private string _next;
+        /// <summary>Read a same-origin next-page URL from a response field. Automatically enables the VirtualScroll plugin.</summary>
+        public DataSourceBuilder NextUrlField(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path)) throw new ArgumentException("Missing field path.", nameof(path));
+            _next = path;
+            return this;
+        }
+
         private string _url;
         private string _method = "GET";
         private string _query = "q";
@@ -58,7 +67,13 @@ namespace RazorKit.TomSelect.Builders
         {
             if (string.IsNullOrWhiteSpace(_url)) throw new InvalidOperationException("A data source URL is required.");
             if (string.IsNullOrWhiteSpace(_query)) throw new InvalidOperationException("A query parameter name is required.");
-            var config = ScriptJson.Serialize(new { url = _url, method = _method, query = _query, results = _results, groups = _groups, credentials = _credentials, headers = _headers, parameters = _parameters });
+            if (_next != null)
+            {
+                if (_method != "GET") throw new InvalidOperationException("Virtual scrolling requires GET.");
+                owner.FirstUrl("function(){return " + ScriptJson.Serialize(_url) + ";}");
+            }
+            owner.RequiresVirtualScroll = _next != null;
+            var config = ScriptJson.Serialize(new { next = _next, url = _url, method = _method, query = _query, results = _results, groups = _groups, credentials = _credentials, headers = _headers, parameters = _parameters });
             var transform = _transform == null ? "null" : _transform.Expression;
             var error = _error == null ? "null" : _error.Expression;
             owner.ShouldLoad("function(query){return query.length >= " + _minimum + ";}");
@@ -66,7 +81,7 @@ namespace RazorKit.TomSelect.Builders
                 var self = this, config, transform = " + transform + @", onError = " + error + @";
                 Promise.resolve().then(function() {
                     config = " + config + @";
-                    var url = new URL(config.url, document.baseURI);
+                    var url = new URL(config.next ? self.getUrl(query) : config.url, document.baseURI);
                     var data = Object.assign({}, config.parameters);
                     data[config.query] = query;
                     var request = { method: config.method, credentials: config.credentials, headers: config.headers };
@@ -86,10 +101,21 @@ namespace RazorKit.TomSelect.Builders
                     function read(path) { return path ? path.split('.').reduce(function(value, key) { return value == null ? undefined : value[key]; }, data) : data; }
                     var options = read(config.results), groups = config.groups ? read(config.groups) : undefined;
                     if (!Array.isArray(options) || (groups !== undefined && !Array.isArray(groups))) throw new Error('Tom Select response must contain arrays.');
+                    if (config.next) {
+                        var next = read(config.next);
+                        if (next) {
+                            if (typeof next !== 'string') throw new Error('Expected next page URL.');
+                            var page = new URL(next, document.baseURI);
+                            if (page.origin !== new URL(config.url, document.baseURI).origin) throw new Error('Unexpected page origin.');
+                            next = page.href;
+                        }
+                        self.setNextUrl(query, next || false);
+                    }
                     return {options: options, groups: groups};
                 }).then(function(result) {
                     callback(result.options, result.groups);
                 }, function(error) {
+                    if (config && config.next && self.clearPagination) self.clearPagination();
                     delete self.loadedSearches[query];
                     callback();
                     if (onError) onError.call(self, error, query);

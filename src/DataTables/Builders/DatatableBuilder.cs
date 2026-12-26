@@ -10,6 +10,20 @@ namespace RazorKit.DataTables.Builders
     /// </summary>
     public class DatatableBuilder<T>
     {
+        /// <summary>Attach ColumnControl actions, e.g. order and searchDropdown. Requires the extension.</summary>
+        public DatatableBuilder<T> ColumnControl(params string[] actions)
+        {
+            Datatable.ColumnControl = ColumnControlOptions.Actions(actions);
+            return this;
+        }
+
+        /// <summary>Configure a target row and an optional nested dropdown of actions.</summary>
+        public DatatableBuilder<T> ColumnControl(int target, string[] content, params string[] dropdown)
+        {
+            Datatable.ColumnControl = ColumnControlOptions.Row(target, content, dropdown);
+            return this;
+        }
+
         internal DatatableJs Datatable { get; set; }
 
         internal DatatableBuilder()

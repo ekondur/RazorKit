@@ -48,9 +48,18 @@ GET adds URL-encoded query parameters while preserving the URL's existing parame
 
 Network failures, unsuccessful HTTP responses and malformed option/group arrays release Tom Select's loading state by calling its completion callback, then invoke the optional error handler. The handler receives the error and query, with the control as `this`.
 
+## Virtual scrolling with GET
+
+```csharp
+.Plugins(p => p.VirtualScroll())
+.DataSource(d => d.Url("/products").ResultsField("items").NextUrlField("links.next"))
+```
+
+Return an envelope such as `{"items":[{"value":"1","text":"Tea"}],"links":{"next":"/products?page=2"}}`. Set the next link to null on the last page. Use root-relative links or absolute URLs on the initial endpoint’s origin. Each request includes the search term and configured parameters. NextUrlField enables the virtual scroll plugin automatically and preserves explicit plugin settings. Load the complete Tom Select bundle.
+
 ## Custom loading and pagination
 
-`Load`, `ShouldLoad`, `FirstUrl` and `ShouldLoadMore` accept trusted functions. They let you implement custom transports, cancellation, dependent selects and [virtual scrolling](https://tom-select.js.org/plugins/virtual_scroll/). `DataSource` implements ordinary GET/POST loading, not automatic pagination; later `Load`/`ShouldLoad` calls override its generated callbacks.
+`Load`, `ShouldLoad`, `FirstUrl` and `ShouldLoadMore` accept trusted functions. They let you implement custom transports, cancellation, dependent selects and [virtual scrolling](https://tom-select.js.org/plugins/virtual_scroll/). `DataSource` uses ordinary GET/POST loading by default; later `Load`/`ShouldLoad` calls override its generated callbacks.
 
 ```csharp
 .Plugins(p => p.VirtualScroll())

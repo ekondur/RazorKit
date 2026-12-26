@@ -9,6 +9,21 @@ namespace RazorKit.ChartJs.Builders
     /// </summary>
     public class OptionsBuilder
     {
+        /// <summary>Set a positive canvas pixel ratio for export or high resolution displays.</summary>
+        public OptionsBuilder DevicePixelRatio(double ratio)
+        {
+            if (!(ratio > 0) || double.IsInfinity(ratio)) throw new ArgumentOutOfRangeException(nameof(ratio));
+            _options.DevicePixelRatio = ratio;
+            return this;
+        }
+
+        /// <summary>Set true only for unique, sorted indices consistent across datasets.</summary>
+        public OptionsBuilder Normalized(bool value)
+        {
+            _options.Normalized = value;
+            return this;
+        }
+
         private readonly Options _options;
 
         internal OptionsBuilder(Options options)
