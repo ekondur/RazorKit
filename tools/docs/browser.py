@@ -170,6 +170,14 @@ def check(root):
         page.route("**/*", lambda route: serve(route, root))
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(BASE)
+        for width in (360, 390, 768, 1280):
+            page.set_viewport_size({"width": width, "height": 900})
+            hero = page.locator(".rk-hero").bounding_box()
+            home = page.locator(".rk-home").bounding_box()
+            assert abs(hero["width"] - home["width"]) < 1, (width, hero, home)
+            for button in page.locator(".md-content__button:visible").all():
+                box = button.bounding_box()
+                assert box["y"] + box["height"] <= hero["y"], (width, box, hero)
         expect(page.locator(".rk-card")).to_have_count(4)
         expect(page.locator("#stock tbody tr")).to_have_count(3)
         expect(page.locator(".ts-control")).to_be_visible()
