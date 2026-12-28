@@ -20,6 +20,7 @@ namespace RazorKit.Web.Test.Controllers
         }
 
         public IActionResult DataTables() => View();
+        public IActionResult Release23() => View();
         
         public IActionResult SweetAlert2()
         {

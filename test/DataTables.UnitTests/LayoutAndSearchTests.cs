@@ -8,6 +8,14 @@ namespace RazorKit.DataTables.UnitTests;
 public class LayoutAndSearchTests
 {
     [Fact]
+    public void ColumnControlSupportsOrderingMenuAndColumnOverrides()
+    {
+        var config = Configuration(Table().ColumnControl(0, new[] { "order" }, "orderAsc", "orderDesc"));
+        AssertJson("[\"order\",[\"orderAsc\",\"orderDesc\"]]", config["columnControl"]["content"]);
+        Assert.Throws<ArgumentOutOfRangeException>(() => Table().ColumnControl(-1, new[] { "order" }));
+    }
+
+    [Fact]
     public void BuiltInButtonsCanBeTheFirstAndOnlyLayoutConfiguration()
     {
         var config = Configuration(Table().Layout(layout =>

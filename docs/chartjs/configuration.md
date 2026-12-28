@@ -133,3 +133,12 @@ Parsing with x and y axis keys.
 .Options(o => o.Parsing("xKey", "yKey"))
 ```
 
+
+## Canvas resolution and fractional bounds
+
+```csharp
+.Options(o => o.DevicePixelRatio(1.5).Normalized(true)
+    .Scales(s => s.ScaleId("y").Min(-0.25).Max(1.75)))
+```
+
+Use a higher pixel ratio for sharper exports at the cost of more canvas memory. Enable `Normalized` only when index values are unique, sorted and consistent across datasets. For flexible bounds use `SuggestedMin` and `SuggestedMax` with fractional values.

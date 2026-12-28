@@ -49,11 +49,16 @@ namespace RazorKit
                 NamingStrategy = new CamelCaseNamingStrategy()
             };
 
-            var script = $@"
-    Swal.fire(
-            {JsonConvert.SerializeObject(builder.Swal, Formatting.Indented,
-                new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore, ContractResolver = contractResolver })}
-    );";
+            var settings = new JsonSerializerSettings
+            {
+                NullValueHandling = NullValueHandling.Ignore, ContractResolver = contractResolver,
+                StringEscapeHandling = StringEscapeHandling.EscapeHtml
+            };
+            var receiver = builder.Defaults == null ? "Swal" :
+                "Swal.mixin(" + JsonConvert.SerializeObject(builder.Defaults, settings) + ")";
+            var script = receiver + ".fire(" + JsonConvert.SerializeObject(builder.Swal, Formatting.Indented, settings) + ")";
+            if (builder.ResultHandler != null) script += ".then(" + builder.ResultHandler + ")";
+            script += ";";
 
 #if NETCOREAPP
             return new HtmlString(script);
@@ -80,7 +85,7 @@ namespace RazorKit
             };
 
             var script = JsonConvert.SerializeObject(builder.Swal, Formatting.Indented,
-        new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore, ContractResolver = contractResolver });
+        new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore, ContractResolver = contractResolver, StringEscapeHandling = StringEscapeHandling.EscapeHtml });
 
 #if NETCOREAPP
             return new HtmlString(script);

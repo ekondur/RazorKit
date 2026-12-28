@@ -13,6 +13,9 @@
   --rk-tint: #23283a;
   --rk-surface: #292f44;
 }
+/* Keep Material's floated edit and source links above the full-width home card. */
+.rk-home { clear: both; }
+
 .md-typeset .rk-hero {
   display: grid;
   grid-template-columns: 1fr 1fr;

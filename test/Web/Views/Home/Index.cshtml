@@ -1,6 +1,7 @@
 @{ ViewData["Title"] = "RazorKit examples"; }
 <h1>RazorKit examples</h1>
 <p>Explore and test all RazorKit helpers in one application.</p>
+<p><a asp-action="Release23">Explore RazorKit 2.3 features</a></p>
 <div class="row g-3">
     @foreach (var example in new[] {
         new { Controller = "Home", Action = "DataTables", Title = "DataTables", Description = "Server-side data, filtering, ordering and export buttons." },

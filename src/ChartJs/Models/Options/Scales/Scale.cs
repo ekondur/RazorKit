@@ -9,12 +9,12 @@
         public ScaleBorder Border { get; set; }
         public object Display { get; set; }
         public Grid Grid { get; set; }
-        public int? Min { get; set; }
-        public int? Max { get; set; }
+        public object Min { get; set; }
+        public object Max { get; set; }
         public bool? Reverse { get; set; }
         public object Stacked { get; set; }
-        public int? SuggestedMax { get; set; }
-        public int? SuggestedMin { get; set; }
+        public object SuggestedMax { get; set; }
+        public object SuggestedMin { get; set; }
         public Ticks Ticks { get; set; }
         public int? Weight { get; set; }
 

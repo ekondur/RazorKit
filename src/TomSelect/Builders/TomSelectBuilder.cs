@@ -135,10 +135,24 @@ namespace RazorKit.TomSelect.Builders
             return html.Append("</select>").ToString();
         }
 
+        internal bool RequiresVirtualScroll { get; set; }
+
         /// <summary>Returns the JavaScript settings object. Explicit null values and functions are preserved.</summary>
         public string ToConfiguration()
         {
             var settings = new Dictionary<string, object>(Settings);
+            if (RequiresVirtualScroll)
+            {
+                var plugins = new Dictionary<string, object>();
+                if (settings.TryGetValue("plugins", out var configured))
+                {
+                    if (!(configured is IDictionary<string, object> existing))
+                        throw new InvalidOperationException("Use Plugins() to configure virtual scrolling.");
+                    plugins = new Dictionary<string, object>(existing);
+                }
+                if (!plugins.ContainsKey("virtual_scroll")) plugins.Add("virtual_scroll", new object());
+                settings["plugins"] = plugins;
+            }
             if (ModelBound) settings.Remove("items");
             // These events are emitted by Tom Select but are not constructor callback settings.
             settings.Remove("onItemSelect");
