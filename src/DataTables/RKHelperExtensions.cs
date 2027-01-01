@@ -125,10 +125,42 @@ namespace RazorKit
                 return reader.ReadToEnd();
         });
 
+        private static string AjaxEvents(DatatableJs table, JsonSerializerSettings settings)
+        {
+            var ajax = table.Ajax;
+            if (ajax == null || (ajax.ReloadElement == null && ajax.ErrorHandler == null)) return string.Empty;
+            var config = JsonConvert.SerializeObject(new
+            {
+                id = table.Name, source = ajax.ReloadElement, reset = ajax.ResetPaging, handleError = ajax.ErrorHandler != null
+            }, settings);
+            return @"(function(config) {
+                const table = $(document.getElementById(config.id));
+                const input = config.source && document.getElementById(config.source);
+                const refresh = () => table.DataTable().ajax.reload(null, config.reset);
+                const handled = (event, settings, json) => json === null ? true : undefined;
+                if (input) input.addEventListener('change', refresh);
+                if (config.handleError) table.on('xhr.dt', handled);
+                table.one('destroy.dt', function() {
+                    if (input) input.removeEventListener('change', refresh);
+                    table.off('xhr.dt', handled);
+                });
+            })(" + config + ");";
+        }
+
         private static string RenderScriptString(DatatableJs table)
         {
             if (table.Ajax != null)
+            {
                 table.Ajax.Data = GetDataStr(table);
+                var ajax = table.Ajax;
+                if (ajax.CancelPrevious || ajax.ErrorHandler != null)
+                {
+                    var cancel = ajax.CancelPrevious ? "if (previous && previous.readyState !== 4) previous.abort(); previous = xhr;" : "";
+                    var fail = ajax.ErrorHandler == null ? "" :
+                        "xhr.fail(function(x, status, error) { if (status !== 'abort') " + ajax.ErrorHandler + "(x, status, error); });";
+                    ajax.BeforeSend = "(function(){ var previous; return function(xhr) { " + cancel + fail + " }; })()";
+                }
+            }
 
             var settings = new JsonSerializerSettings
             {
@@ -137,6 +169,7 @@ namespace RazorKit
                 StringEscapeHandling = StringEscapeHandling.EscapeHtml
             };
 
+            var events = AjaxEvents(table, settings);
             var options = JsonConvert.SerializeObject(table, Formatting.Indented, settings);
             var controls = table.Columns.Where(c => c.Filter != null).Select(c => new
             {
@@ -147,12 +180,12 @@ namespace RazorKit
                 if (table.Searching == false && table.ServerSide != true)
                     throw new InvalidOperationException("Local column filters require DataTables searching.");
                 var config = JsonConvert.SerializeObject(new { table.Name, table.ClearFiltersText, controls }, settings);
-                return $"<script>({ColumnFiltersScript.Value})({config}, {options});</script>";
+                return $"<script>{events}({ColumnFiltersScript.Value})({config}, {options});</script>";
             }
 
             return $@"
             <script>
-                $('#{table.Name}').DataTable(
+                {events}$('#{table.Name}').DataTable(
                         {options}
                 );
             </script>";
@@ -161,7 +194,8 @@ namespace RazorKit
         private static string GetDataStr(DatatableJs table)
         {
             var callback = table.Ajax.Data;
-            if (table.Filters.Count == 0 && string.IsNullOrEmpty(callback)) return null;
+            var parameters = table.Ajax.Parameters;
+            if (table.Filters.Count == 0 && string.IsNullOrEmpty(callback) && parameters.Count == 0) return null;
 
             var filters = table.Filters.Count == 0 ? string.Empty : "d.filters = " +
                 JsonConvert.SerializeObject(table.Filters, new JsonSerializerSettings
@@ -169,6 +203,11 @@ namespace RazorKit
                     StringEscapeHandling = StringEscapeHandling.EscapeHtml
                 }) + ";";
             var data = string.IsNullOrEmpty(callback) ? string.Empty : $"d.data = {callback}();";
+            foreach (var pair in parameters)
+            {
+                var key = JsonConvert.ToString(pair.Key, '"', StringEscapeHandling.EscapeHtml);
+                data += $"d[{key}] = {pair.Value}(d);";
+            }
             return $"function (d) {{ {filters} {data} }}";
         }
 

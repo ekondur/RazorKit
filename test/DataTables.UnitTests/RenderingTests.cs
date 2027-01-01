@@ -10,6 +10,22 @@ namespace RazorKit.DataTables.UnitTests;
 
 public class RenderingTests
 {
+    [Fact]
+    public void RequestOptionsKeepExistingDataCallbackAndEscapeNames()
+    {
+        var table = Table().DataSource(d => d.URL("/api").Data("extra").Parameter("a</script>", "getRegion")
+            .Timeout(1000).CancelPrevious().OnError("app.failed"));
+        var js = table.RenderScript().ToString();
+        Assert.Equal(js, table.RenderScript().ToString());
+        Assert.Contains("d.data = extra();", js);
+        Assert.Contains("getRegion(d)", js);
+        Assert.Contains("previous.abort()", js);
+        Assert.DoesNotContain("a</script>", js);
+        Assert.Contains("app.failed", js);
+        Assert.Throws<ArgumentException>(() => Table().DataSource(d => d.OnError("bad()")));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Table().DataSource(d => d.Timeout(0)));
+    }
+
     private class Row
     {
         public string Name { get; set; }

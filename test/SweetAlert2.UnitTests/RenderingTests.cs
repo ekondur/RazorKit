@@ -5,6 +5,19 @@ namespace RazorKit.SweetAlert2.UnitTests;
 public class RenderingTests
 {
     [Fact]
+    public void AjaxUsesSafeJsonAndSupportsExplicitLoaderOverride()
+    {
+        var alert = RKHelperExtensions.Swal(null).AjaxConfirm("/confirm", "</script>", "token");
+        var js = alert.Render().ToString();
+        Assert.DoesNotContain("</script>", js);
+        Assert.Contains("RequestVerificationToken", js);
+        Assert.Contains("mode: 'same-origin'", js);
+        Assert.Contains("\"showLoaderOnConfirm\": true", js);
+        Assert.Contains("\"showLoaderOnConfirm\": false", alert.ShowLoaderOnConfirm(false).Render().ToString());
+        Assert.Throws<ArgumentException>(() => alert.AjaxConfirm(""));
+    }
+
+    [Fact]
     public void FireCombinesDefaultsAndResultHandler()
     {
         var alert = RKHelperExtensions.Swal(null).Mixin(d => d.Toast(true)).TitleText("Done").Then("app.done");

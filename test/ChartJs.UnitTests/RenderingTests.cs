@@ -8,6 +8,20 @@ namespace RazorKit.ChartJs.UnitTests;
 public class RenderingTests
 {
     [Fact]
+    public void RemoteChartMappingIsOptIn()
+    {
+        Assert.DoesNotContain("fetch(", Chart().Render().ToString());
+        var html = Chart().Type(ChartType.Line).DataSource(d => d.Url("/api?q=</script>")
+            .LabelsField("sales.months").DatasetsField("sales.lines").OnError("app.error")).Render().ToString();
+        Assert.Contains("sales.months", html);
+        Assert.Contains("sales.lines", html);
+        Assert.DoesNotContain("q=</script>", html);
+        Assert.Contains("chart.reloadData", html);
+        Assert.Throws<InvalidOperationException>(() => Chart().DataSource(d => d.Url(" ")));
+        Assert.Throws<ArgumentException>(() => Chart().DataSource(d => d.OnError("alert(1)")));
+    }
+
+    [Fact]
     public void FractionalScalesAndCanvasOptions()
     {
         var options = Config(Chart().Options(o => o.DevicePixelRatio(1.5).Normalized(false)

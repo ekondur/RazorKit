@@ -8,6 +8,19 @@ namespace RazorKit.ChartJs.Builders
     /// </summary>
     public class ChartBuilder
     {
+        internal RemoteDataBuilder Remote { get; private set; }
+
+        /// <summary>Load chart data from a JSON endpoint and expose reloadData on the chart instance.</summary>
+        public ChartBuilder DataSource(Action<RemoteDataBuilder> configure)
+        {
+            var source = new RemoteDataBuilder();
+            if (configure == null) throw new ArgumentNullException(nameof(configure));
+            configure(source);
+            if (string.IsNullOrWhiteSpace(source.Endpoint)) throw new InvalidOperationException("A URL is required.");
+            Remote = source;
+            return this;
+        }
+
         internal Chart Chart { get; private set; }
         internal string CanvasId { get; private set; }
         internal bool UseCanvas { get; private set; }

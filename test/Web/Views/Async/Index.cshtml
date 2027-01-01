@@ -1,0 +1,60 @@
+@using RazorKit
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    ViewData["Title"] = "Asynchronous helpers";
+    var token = Antiforgery.GetAndStoreTokens(Context).RequestToken;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/vendor/dataTables.dataTables.min.css" />
+    <link rel="stylesheet" href="~/lib/tom-select/tom-select.default.min.css" />
+}
+<script src="~/vendor/dataTables.min.js"></script>
+<script src="~/vendor/chart.umd.min.js"></script>
+<script src="~/vendor/sweetalert2.all.min.js"></script>
+<script src="~/lib/tom-select/tom-select.complete.min.js"></script>
+<h1>Asynchronous helpers</h1>
+<h2>People by region</h2>
+<label for="region">Region</label>
+<select id="region"><option value="west">West</option><option value="east">East</option></select>
+<output id="table-error"></output>
+<script>
+    function regionValue() { return document.querySelector('#region').value; }
+    function tableError(xhr) { document.querySelector('#table-error').textContent = 'HTTP ' + xhr.status; }
+</script>
+@(Html.DataTable<Person>().Name("people").ServerSide(false).Columns(c => c.Field(p => p.Name))
+    .DataSource(d => d.URL("/Async/People").Method("GET").Parameter("region", "regionValue")
+        .ReloadOnChange("region").CancelPrevious().Timeout(10000).OnError("tableError")).Render())
+
+<h2>Sales</h2>
+<button id="reload">Reload chart</button>
+<output id="chart-error"></output>
+<script>
+    function chartError(error) { document.querySelector('#chart-error').textContent = error.message; }
+    document.querySelector('#reload').onclick = () => Chart.getChart('sales').reloadData();
+</script>
+<div style="max-width:480px">
+@(Html.Chart("sales").Type(ChartType.Line).DataSource(d => d.Url("/Async/Series")
+    .LabelsField("report.months").DatasetsField("report.lines").OnError("chartError")).Render())
+</div>
+
+<h2>Search</h2>
+<label for="items">Type a term</label>
+<output id="search-error"></output>
+<script>
+    function searchError(error) { document.querySelector('#search-error').textContent = error.message; }
+</script>
+@(Html.TomSelect("items").LoadThrottle(null).DataSource(d => d.Url("/Async/Search")
+    .CancelPrevious().Timeout(3000).Cache(30000).OnError("searchError")).Render())
+
+<h2>Server validation</h2>
+<button id="confirm">Confirm changes</button>
+<output id="decision"></output>
+<script>
+    function completed(result) {
+        document.querySelector('#decision').textContent = result.isConfirmed ? 'Confirmed' : 'Cancelled';
+    }
+    document.querySelector('#confirm').onclick = function () {
+        @(Html.Swal().TitleText("Type SAVE").Input("text")
+            .AjaxConfirm("/Async/Confirm", "Enter SAVE to confirm.", token).Then("completed").Fire())
+    };
+</script>

@@ -1,4 +1,5 @@
 ﻿using RazorKit.DataTables.Models;
+using System;
 
 namespace RazorKit.DataTables.Builders
 {
@@ -7,6 +8,54 @@ namespace RazorKit.DataTables.Builders
     /// </summary>
     public class DataSourceBuilder
     {
+        /// <summary>Reload the table when the specified element changes. Reset paging by default.</summary>
+        public DataSourceBuilder ReloadOnChange(string elementId, bool resetPaging = true)
+        {
+            if (string.IsNullOrWhiteSpace(elementId)) throw new ArgumentException("Expected an element ID.", nameof(elementId));
+            _ajaxSource.ReloadElement = elementId;
+            _ajaxSource.ResetPaging = resetPaging;
+            return this;
+        }
+
+        private static string Handler(string name)
+        {
+            if (name == null || !System.Text.RegularExpressions.Regex.IsMatch(name,
+                @"^[a-zA-Z_$][a-zA-Z0-9_$]*(\.[a-zA-Z_$][a-zA-Z0-9_$]*)*\z"))
+                throw new ArgumentException("Expected a JavaScript function name.", nameof(name));
+            return name;
+        }
+
+        /// <summary>Set a top-level parameter via a named JavaScript function called on each draw.</summary>
+        public DataSourceBuilder Parameter(string name, string functionName)
+        {
+            if (string.IsNullOrWhiteSpace(name) || name == "__proto__")
+                throw new ArgumentException("Invalid parameter name.", nameof(name));
+            _ajaxSource.Parameters[name] = Handler(functionName);
+            return this;
+        }
+
+        /// <summary>Abort the preceding AJAX request when a new one starts.</summary>
+        public DataSourceBuilder CancelPrevious(bool enabled = true)
+        {
+            _ajaxSource.CancelPrevious = enabled;
+            return this;
+        }
+
+        /// <summary>Set the jQuery AJAX timeout in milliseconds.</summary>
+        public DataSourceBuilder Timeout(int milliseconds)
+        {
+            if (milliseconds <= 0) throw new ArgumentOutOfRangeException(nameof(milliseconds));
+            _ajaxSource.Timeout = milliseconds;
+            return this;
+        }
+
+        /// <summary>Handle failed requests with a named function receiving xhr, status and error.</summary>
+        public DataSourceBuilder OnError(string functionName)
+        {
+            _ajaxSource.ErrorHandler = Handler(functionName);
+            return this;
+        }
+
         private readonly AjaxSource _ajaxSource;
 
         internal DataSourceBuilder(AjaxSource ajaxSource)
