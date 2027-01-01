@@ -69,3 +69,20 @@ Pass an object list to render the rows with the table. The last call to `DataSou
 - A positive page size applies even when `Draw` is zero. An explicit zero length returns an empty page. Client-side Ajax calls can omit all paging fields.
 - Invalid order entries are skipped. With no usable order, the first sortable model column is used when available. A column alias can use its `Data` property to identify the model field.
 - Scope the query to records the user may access before calling `ToDataResult`. Project only the fields the client needs and enforce application-specific limits before running the query.
+
+## Refreshing remote rows
+
+```csharp
+.DataSource(d => d.URL("/Async/People").Method("GET")
+    .Parameter("region", "regionValue")
+    .ReloadOnChange("region").CancelPrevious().Timeout(10000).OnError("tableError"))
+```
+
+```javascript
+function regionValue(request) { return document.querySelector("#region").value; }
+function tableError(xhr, status, error) {
+    document.querySelector("#table-error").textContent = status;
+}
+```
+
+Each draw calls the named function with the current request. Choose parameter names that do not overlap DataTables fields such as `draw` or `order`. The existing `Data()` helper still populates `request.data`. Render the region input before the table. Use `ReloadOnChange("region", false)` to preserve the page, or call `$("#people").DataTable().ajax.reload(null, false)` manually. Timeout values are positive milliseconds. Cancelling a previous request does not call the error handler.

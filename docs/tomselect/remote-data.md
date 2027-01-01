@@ -79,3 +79,14 @@ Return an envelope such as `{"items":[{"value":"1","text":"Tea"}],"links":{"next
 ```
 
 The paged endpoint returns a next-page URL or `null`. Set the next URL before calling the completion callback. The shared test application contains a working 80-person paged endpoint and a scroll test.
+
+## Request cancellation and caching
+
+```csharp
+.DataSource(d => d.Url("/Async/Search")
+    .CancelPrevious().Timeout(3000).Cache(30000).OnError("searchFailed"))
+```
+
+Durations are positive milliseconds. When a new load begins, `CancelPrevious()` aborts the preceding request and ignores its result. Cancellations are silent. Timeouts release the loading indicator and call the error handler with the error and query.
+
+`Cache()` stores up to 50 successful GET responses per control using the complete request URL, including query parameters and page links. Include dependent field values in the request parameters. Cached responses run through the transform again. The cache lifetime applies to responses, not to selected items or options already held by Tom Select.

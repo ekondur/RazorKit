@@ -9,6 +9,39 @@ namespace RazorKit.SweetAlert2.Builders
     /// </summary>
     public class SwalBuilder
     {
+        /// <summary>POST the input value as JSON and resolve a confirmation with the response.
+        /// Invalid responses keep the popup open. An optional MVC antiforgery token is sent only to the current origin.</summary>
+        public SwalBuilder AjaxConfirm(string url, string errorMessage = "Could not confirm. Please retry.", string antiforgeryToken = null)
+        {
+            if (string.IsNullOrWhiteSpace(url)) throw new ArgumentException("A URL is required.", nameof(url));
+            var config = Newtonsoft.Json.JsonConvert.SerializeObject(new { url, errorMessage, antiforgeryToken },
+                new Newtonsoft.Json.JsonSerializerSettings { StringEscapeHandling = Newtonsoft.Json.StringEscapeHandling.EscapeHtml });
+            Swal.ShowLoaderOnConfirm = true;
+            Swal.PreConfirm = @"async function(value) {
+                const config = " + config + @";
+                const popup = Swal.getPopup();
+                try {
+                    const headers = {'Content-Type': 'application/json'};
+                    if (config.antiforgeryToken) headers.RequestVerificationToken = config.antiforgeryToken;
+                    const response = await fetch(config.url, {
+                        method: 'POST', mode: 'same-origin', redirect: 'error', headers, body: JSON.stringify({value})
+                    });
+                    if (!response.ok) throw new Error();
+                    const result = await response.json();
+                    if (!result || result.valid === false) throw new Error();
+                    return result;
+                } catch {
+                    if (popup === Swal.getPopup()) {
+                        const text = document.createElement('span');
+                        text.textContent = config.errorMessage;
+                        Swal.showValidationMessage(text.innerHTML);
+                    }
+                    return false;
+                }
+            }";
+            return this;
+        }
+
         internal Swal Defaults { get; private set; }
         internal string ResultHandler { get; private set; }
 

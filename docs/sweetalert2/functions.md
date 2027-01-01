@@ -90,3 +90,20 @@ In previous versions, this hook was named ```onDestroy```.
 ```
 
 `Fire()` applies the defaults via `Swal.mixin`, then passes the resolved result to a named JavaScript function. Use a trusted function name. `Render()` returns just the popup options. Enable `TopLayer` with a compatible SweetAlert2 release such as 11.26.3.
+
+## Confirming with a server
+
+```cshtml
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+<script>
+    function completed(result) {
+        if (result.isConfirmed) console.log(result.value);
+    }
+    @(Html.Swal().TitleText("Type SAVE").Input("text")
+        .AjaxConfirm("/Async/Confirm", "Enter SAVE to confirm.",
+            Antiforgery.GetAndStoreTokens(Context).RequestToken)
+        .Then("completed").Fire())
+</script>
+```
+
+The helper sets `preConfirm` and enables the loading indicator. It posts `{"value":"SAVE"}` as JSON to the same origin, with the optional MVC token in the `RequestVerificationToken` header. Validate the token and input on the server. Return a JSON object such as `{"valid":true}` for success. An HTTP failure, invalid JSON or `{"valid":false}` keeps the dialog open with your plain-text error message. A later `PreConfirm()` replaces the generated callback.

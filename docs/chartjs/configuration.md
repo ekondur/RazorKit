@@ -142,3 +142,20 @@ Parsing with x and y axis keys.
 ```
 
 Use a higher pixel ratio for sharper exports at the cost of more canvas memory. Enable `Normalized` only when index values are unique, sorted and consistent across datasets. For flexible bounds use `SuggestedMin` and `SuggestedMax` with fractional values.
+
+## Loading remote data
+
+```cshtml
+@(Html.Chart("sales").Type(ChartType.Line)
+    .DataSource(d => d.Url("/Async/Series").LabelsField("report.months")
+        .DatasetsField("report.lines").OnError("reportFailure"))
+    .Render())
+```
+
+Define the named error handler before rendering. It receives the error and the chart. Set a chart type when the chart starts empty. The example reads this JSON response.
+
+```json
+{"report":{"months":["May","June"],"lines":[{"label":"Sales","data":[4,7]}]}}
+```
+
+The first GET runs automatically. To refresh, call `await Chart.getChart("sales").reloadData()`. It cancels the previous fetch and resolves to true after an update. HTTP errors and malformed arrays leave the last successful result visible. Without field mappings, the response must contain `labels` and `datasets` arrays at the root. Each dataset must have a `data` array.

@@ -7,6 +7,18 @@ namespace RazorKit.TomSelect.UnitTests;
 public class ConfigurationTests
 {
     [Fact]
+    public void RequestPolicyRejectsInvalidDurationsAndPostCaching()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => Select().DataSource(d => d.Timeout(0)));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Select().DataSource(d => d.Cache(-1)));
+        Assert.Throws<InvalidOperationException>(() => Select().DataSource(d => d.Url("/").Method("POST").Cache(100)));
+        var script = Select().DataSource(d => d.Url("/").CancelPrevious().Cache(2000).Timeout(800)).ToConfiguration();
+        Assert.Contains("\"timeout\":800", script);
+        Assert.Contains("\"cache\":2000", script);
+        Assert.Contains("\"cancel\":true", script);
+    }
+
+    [Fact]
     public void ScrollRequestsUsePluginPagination()
     {
         var js = Select().Plugins(p => p.ClearButton()).DataSource(d => d.Url("/items")

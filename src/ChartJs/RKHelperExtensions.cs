@@ -76,7 +76,7 @@ namespace RazorKit
             var canvas = $@"<canvas id=""{WebUtility.HtmlEncode(builder.CanvasId)}""></canvas>";
             var id = JsonConvert.SerializeObject(builder.CanvasId, settings);
             var config = JsonConvert.SerializeObject(builder.Chart.ForRender(), Formatting.Indented, settings);
-            var script = $@"
+            var script = builder.Remote != null ? builder.Remote.Render(id, config, settings) : $@"
 <script>
     new Chart(document.getElementById({id}), {config});
 </script>
